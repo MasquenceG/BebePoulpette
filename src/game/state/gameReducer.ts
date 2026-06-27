@@ -173,6 +173,56 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     case 'DEV_SET_TIMESCALE':
       return { ...state, timeScale: Math.max(1, action.scale) };
 
+    case 'DEV_ADD_DIRT':
+      return { ...state, pet: { ...state.pet, dirt: Math.min(100, state.pet.dirt + 40) } };
+
+    case 'DEV_ADD_SICKNESS':
+      return {
+        ...state,
+        pet: {
+          ...state.pet,
+          sickness: state.pet.sickness ?? { kind: 'cold', dosesRequired: 2, dosesGiven: 0 },
+        },
+      };
+
+    case 'DEV_DRAIN_STATS':
+      return {
+        ...state,
+        pet: {
+          ...state.pet,
+          stats: { hunger: 10, energy: 10, happiness: 10, love: 10, health: 10 },
+        },
+      };
+
+    case 'DEV_FILL_STATS':
+      return {
+        ...state,
+        pet: {
+          ...state.pet,
+          stats: { hunger: 100, energy: 100, happiness: 100, love: 100, health: 100 },
+          dirt: 0,
+          sickness: null,
+        },
+      };
+
+    case 'DEV_NEXT_STAGE': {
+      const order = ['egg', 'baby', 'child', 'teen', 'adult'] as const;
+      const idx = order.indexOf(state.pet.stage as typeof order[number]);
+      const next = order[Math.min(idx + 1, order.length - 1)];
+      return {
+        ...state,
+        pet: {
+          ...state.pet,
+          stage: next ?? state.pet.stage,
+          stageAgeMs: 0,
+          happinessAccum: { sum: 0, samples: 0 },
+        },
+      };
+    }
+
+    case 'DEV_ADD_CURRENCY':
+      return { ...state, currency: state.currency + action.amount };
+
     case 'RESET':
       return createInitialState(Date.now());
 

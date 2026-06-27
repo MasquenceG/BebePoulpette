@@ -3,6 +3,12 @@
     "rewrite": "/index.html",
     "exclude": ["/assets/*", "*.svg", "*.png", "*.ico", "*.json"]
   },
+  "routes": [
+    {
+      "route": "/debug",
+      "rewrite": "/index.html"
+    }
+  ],
   "mimeTypes": {
     ".json": "application/json",
     ".svg": "image/svg+xml"

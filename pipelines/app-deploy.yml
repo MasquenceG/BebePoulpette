@@ -19,8 +19,7 @@ pool:
   vmImage: ubuntu-latest
 
 variables:
-  # ⚙️ À adapter au projet Azure DevOps :
-  azureServiceConnection: 'AzureServiceConnection' # service connection existante
+  azureServiceConnection: 'rg-minisites'
   resourceGroup: 'rg-minisites'
   staticWebAppName: 'swa-bebepoulpette'
   nodeVersion: '20.x'

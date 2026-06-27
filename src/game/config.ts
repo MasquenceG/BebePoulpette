@@ -1,7 +1,7 @@
 // Configuration globale / flags d'environnement.
 
-/** Vrai en `vite dev`, faux en build de prod. */
-export const IS_DEV = import.meta.env.DEV;
+/** Vrai quand l'URL contient /debug (fonctionne en dev ET en prod). */
+export const IS_DEBUG = window.location.pathname.includes('/debug');
 
 /** Échelle de temps par défaut (1 = temps réel). */
 export const DEFAULT_TIME_SCALE = 1;

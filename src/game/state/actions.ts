@@ -14,4 +14,10 @@ export type GameAction =
   | { type: 'SPAWN_EVENT'; event: GameEvent }
   | { type: 'DISMISS_EVENT' }
   | { type: 'RESET' }
-  | { type: 'DEV_SET_TIMESCALE'; scale: number };
+  | { type: 'DEV_SET_TIMESCALE'; scale: number }
+  | { type: 'DEV_ADD_DIRT' }
+  | { type: 'DEV_ADD_SICKNESS' }
+  | { type: 'DEV_DRAIN_STATS' }
+  | { type: 'DEV_FILL_STATS' }
+  | { type: 'DEV_NEXT_STAGE' }
+  | { type: 'DEV_ADD_CURRENCY'; amount: number };
