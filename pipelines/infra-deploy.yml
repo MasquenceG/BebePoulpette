@@ -18,8 +18,7 @@ pool:
   vmImage: ubuntu-latest
 
 variables:
-  # ⚙️ À adapter au projet Azure DevOps :
-  azureServiceConnection: 'AzureServiceConnection' # nom de la service connection existante
+  azureServiceConnection: 'rg-minisites' 
   resourceGroup: 'rg-minisites'
   location: 'westeurope'
 

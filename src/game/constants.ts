@@ -14,7 +14,7 @@ export const STAT_MAX = 100;
 
 /** Durée de chaque stade (temps de jeu). Adulte = ad vitam. */
 export const STAGE_DURATIONS_MS: Record<LifeStage, number> = {
-  egg: 1 * DAY,
+  egg: 4 * HOUR,
   baby: 3 * DAY,
   child: 5 * DAY,
   teen: 7 * DAY,
