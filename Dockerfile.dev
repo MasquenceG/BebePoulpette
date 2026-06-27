@@ -1,0 +1,13 @@
+# Image de DÉVELOPPEMENT uniquement (HMR Vite).
+# Le déploiement Azure n'utilise PAS Docker (build sur agent + Static Web App).
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Les deps sont installées au démarrage du container (volume node_modules),
+# pour rester synchro avec package.json sans rebuild d'image.
+EXPOSE 5173
+
+ENV VITE_USE_POLLING=true
+
+CMD ["sh", "-c", "npm install && npm run dev -- --host 0.0.0.0 --port 5173"]

@@ -1,0 +1,48 @@
+// Styles partagés pour tous les boutons d'action unitaires.
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.actionBtn {
+  @include flex-col;
+  @include tap-target;
+  align-items: center;
+  gap: 3px;
+  font-size: 26px;
+  padding: $space-2;
+  min-width: 64px;
+  border-radius: $radius-md;
+  background: $color-white;
+  box-shadow: $shadow-card;
+  transition: transform 0.1s, background 0.15s;
+  position: relative;
+
+  &:active { transform: scale(0.92); }
+  &:disabled { opacity: 0.38; }
+}
+
+.label {
+  font-size: 10px;
+  font-weight: 700;
+  color: $color-ink-soft;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.active {
+  background: $color-sea-100;
+  box-shadow: inset 0 0 0 2px $color-sea-400;
+}
+
+.alert {
+  &::after {
+    content: '';
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: $color-danger;
+    animation: pulse-soft 1.5s ease-in-out infinite;
+  }
+}

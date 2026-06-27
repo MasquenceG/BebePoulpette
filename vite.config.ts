@@ -1,0 +1,34 @@
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import { fileURLToPath, URL } from 'node:url';
+
+const stylesDir = fileURLToPath(new URL('./src/styles', import.meta.url));
+
+// Azure Static Web Apps sert depuis la racine → base par défaut '/'.
+export default defineConfig({
+  plugins: [react()],
+  base: '/',
+  server: {
+    host: true, // écoute 0.0.0.0 → accessible depuis l'hôte quand on tourne en container
+    port: 5173,
+    strictPort: true,
+    watch: {
+      // Le bind-mount Docker sur Windows ne propage pas les événements fs natifs → polling.
+      usePolling: process.env.VITE_USE_POLLING === 'true',
+    },
+  },
+  resolve: {
+    alias: {
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
+    },
+  },
+  css: {
+    preprocessorOptions: {
+      scss: {
+        // loadPaths permet `@use 'variables' as *;` depuis n'importe quel module SCSS,
+        // sans chemins relatifs fragiles (et sans auto-import via additionalData).
+        loadPaths: [stylesDir],
+      },
+    },
+  },
+});

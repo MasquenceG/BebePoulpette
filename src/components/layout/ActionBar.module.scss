@@ -1,0 +1,16 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.bar {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: $space-3;
+  padding: $space-3 $space-4 calc($space-4 + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid $color-sea-100;
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+}

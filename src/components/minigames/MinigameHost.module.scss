@@ -1,0 +1,46 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.actionBtn {
+  @include flex-col;
+  @include tap-target;
+  align-items: center;
+  gap: 3px;
+  font-size: 26px;
+  padding: $space-2;
+  min-width: 64px;
+  border-radius: $radius-md;
+  background: $color-white;
+  box-shadow: $shadow-card;
+  transition: transform 0.1s;
+
+  &:active { transform: scale(0.92); }
+}
+
+.label {
+  font-size: 10px;
+  font-weight: 700;
+  color: $color-ink-soft;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-3;
+}
+
+.gameCard {
+  @include flex-col;
+  @include tap-target;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-3;
+  border-radius: $radius-md;
+  background: $color-sea-50;
+  transition: background 0.15s;
+
+  &:hover { background: $color-sea-100; }
+}
+
+.gameIcon { font-size: 36px; }
+.gameName { font-size: 13px; font-weight: 700; }

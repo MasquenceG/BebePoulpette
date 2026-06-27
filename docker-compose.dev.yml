@@ -1,0 +1,22 @@
+# Dev local uniquement — `docker compose -f docker-compose.dev.yml up`
+# (lancé automatiquement par la tâche VS Code « Lancer BebePoulpette », Ctrl+Maj+B).
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: bebepoulpette-dev
+    ports:
+      - '5173:5173'
+    volumes:
+      # Code source monté en live (HMR) ...
+      - .:/app
+      # ... mais node_modules isolé dans un volume nommé (perfs + pas de conflit OS hôte).
+      - bebepoulpette_node_modules:/app/node_modules
+    environment:
+      - VITE_USE_POLLING=true
+    stdin_open: true
+    tty: true
+
+volumes:
+  bebepoulpette_node_modules:

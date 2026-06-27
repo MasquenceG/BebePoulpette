@@ -1,0 +1,82 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.wrapper {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + #{$space-2});
+  right: $space-2;
+  z-index: 50;
+  @include flex-col;
+  align-items: flex-end;
+  gap: $space-2;
+}
+
+.toggle {
+  @include flex-center;
+  width: 36px;
+  height: 36px;
+  border-radius: $radius-pill;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: $shadow-card;
+  font-size: 18px;
+}
+
+.panel {
+  @include card;
+  @include flex-col;
+  gap: $space-3;
+  padding: $space-3;
+  width: 220px;
+  font-size: 12px;
+}
+
+.title {
+  font-weight: 700;
+  color: $color-octopus-dark;
+}
+
+.scales {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-1;
+
+  button {
+    padding: $space-1 $space-2;
+    border-radius: $radius-sm;
+    background: $color-sea-100;
+    font-size: 12px;
+  }
+
+  .active {
+    background: $color-octopus;
+    color: $color-white;
+    font-weight: 700;
+  }
+}
+
+.debug {
+  display: grid;
+  gap: 2px;
+
+  div {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  dt {
+    color: $color-ink-soft;
+  }
+
+  dd {
+    font-weight: 600;
+  }
+}
+
+.reset {
+  align-self: stretch;
+  padding: $space-2;
+  border-radius: $radius-sm;
+  background: $color-danger;
+  color: $color-white;
+  font-weight: 700;
+}

@@ -1,0 +1,49 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 59, 79, 0.45);
+  @include flex-center;
+  z-index: 30;
+  animation: fade-in 0.15s ease;
+  padding: $space-4;
+}
+
+.panel {
+  @include card;
+  @include flex-col;
+  width: 100%;
+  max-width: 360px;
+  animation: pop-in 0.2s ease;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $space-3 $space-4;
+  border-bottom: 1px solid $color-sea-100;
+}
+
+.title {
+  font-size: 16px;
+  color: $color-octopus-dark;
+}
+
+.close {
+  @include tap-target;
+  @include flex-center;
+  width: 32px;
+  height: 32px;
+  border-radius: $radius-pill;
+  color: $color-ink-soft;
+  font-size: 14px;
+
+  &:hover { background: $color-sea-100; }
+}
+
+.body {
+  padding: $space-4;
+}

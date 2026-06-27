@@ -1,0 +1,21 @@
+@use 'variables' as *;
+
+.toast {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  background: $color-sea-900;
+  color: $color-white;
+  padding: $space-2 $space-4;
+  border-radius: $radius-pill;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: $shadow-soft;
+  max-width: 90vw;
+  text-align: center;
+  animation: pop-in 0.2s ease;
+  white-space: pre-wrap;
+  cursor: pointer;
+}

@@ -1,0 +1,55 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.game {
+  @include flex-col;
+  align-items: center;
+  gap: $space-4;
+}
+
+.score {
+  font-size: 14px;
+  font-weight: 700;
+  color: $color-ink-soft;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $space-2;
+  width: 100%;
+}
+
+.card {
+  @include tap-target;
+  @include flex-center;
+  aspect-ratio: 1;
+  border-radius: $radius-sm;
+  background: $color-sea-100;
+  font-size: 26px;
+  transition: transform 0.15s, background 0.15s;
+  min-width: 0;
+
+  &:active:not(:disabled) { transform: scale(0.9); }
+}
+
+.revealed {
+  background: $color-white;
+  box-shadow: $shadow-card;
+}
+
+.matched {
+  background: rgba(90, 208, 122, 0.18);
+  border: 2px solid $color-health;
+}
+
+.face {
+  transition: opacity 0.15s;
+}
+
+.cancel {
+  font-size: 12px;
+  color: $color-ink-soft;
+  text-decoration: underline;
+  @include tap-target;
+}

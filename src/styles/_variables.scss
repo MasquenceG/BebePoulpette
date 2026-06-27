@@ -1,0 +1,56 @@
+// ===== Palette BebePoulpette =====
+// Pieuvre orange + ambiance sous-marine douce / cozy.
+$color-octopus: #ff8c42;
+$color-octopus-light: #ffb38a;
+$color-octopus-dark: #e9722a;
+$color-blush: #ff9eb5;
+
+$color-sea-50: #eef7fb;
+$color-sea-100: #d7edf6;
+$color-sea-200: #aad8ea;
+$color-sea-400: #5cb0d4;
+$color-sea-700: #2a6c8c;
+$color-sea-900: #143b4f;
+
+$color-ink: #2b2b2b;
+$color-ink-soft: #5a5a5a;
+$color-white: #ffffff;
+
+// Jauges
+$color-hunger: #ffb347;
+$color-energy: #8e7cff;
+$color-happiness: #ffd23f;
+$color-love: #ff6f91;
+$color-health: #5ad07a;
+$color-gauge-track: rgba(20, 59, 79, 0.12);
+
+// États
+$color-warning: #f5a623;
+$color-danger: #ec5b5b;
+
+// ===== Espacements / rayons =====
+$space-1: 4px;
+$space-2: 8px;
+$space-3: 12px;
+$space-4: 16px;
+$space-5: 24px;
+$space-6: 32px;
+
+$radius-sm: 8px;
+$radius-md: 14px;
+$radius-lg: 22px;
+$radius-pill: 999px;
+
+$shadow-soft: 0 6px 18px rgba(20, 59, 79, 0.15);
+$shadow-card: 0 2px 10px rgba(20, 59, 79, 0.1);
+
+// ===== Typo =====
+$font-base:
+  'Nunito', 'Quicksand', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+// ===== Breakpoints =====
+$bp-mobile: 480px;
+$bp-tablet: 768px;
+
+// ===== Layout =====
+$app-max-width: 480px;

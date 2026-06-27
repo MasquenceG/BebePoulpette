@@ -1,0 +1,193 @@
+import type { Emotion } from '@/game/types';
+
+// Repères faciaux dans le viewBox 0 0 200 200 de l'OctopusSvg.
+const LEFT = 78;
+const RIGHT = 122;
+const EYE_Y = 84;
+const MOUTH_Y = 112;
+
+const INK = '#2b2b2b';
+const WHITE = '#ffffff';
+const BLUSH = '#ff7a9c';
+
+function RoundEye({ x, droop = false }: { x: number; droop?: boolean }) {
+  const py = droop ? EYE_Y + 3 : EYE_Y - 1;
+  return (
+    <g>
+      <ellipse cx={x} cy={EYE_Y} rx={9} ry={10} fill={WHITE} stroke={INK} strokeWidth={1.5} />
+      <circle cx={x} cy={py} r={4.6} fill={INK} />
+      <circle cx={x - 1.6} cy={py - 1.8} r={1.6} fill={WHITE} />
+    </g>
+  );
+}
+
+function ClosedEye({ x, up }: { x: number; up: boolean }) {
+  // up = sourire des yeux (‿) ; sinon paupière fermée (⌒)
+  const d = up
+    ? `M${x - 9} ${EYE_Y + 2} q9 -9 18 0`
+    : `M${x - 9} ${EYE_Y} q9 8 18 0`;
+  return <path d={d} stroke={INK} strokeWidth={2.6} fill="none" strokeLinecap="round" />;
+}
+
+function HeartEye({ x }: { x: number }) {
+  return (
+    <path
+      d={`M${x} ${EYE_Y + 6}
+          c -6 -6 -11 -10 -11 -15
+          a 5.5 5.5 0 0 1 11 -2
+          a 5.5 5.5 0 0 1 11 2
+          c 0 5 -5 9 -11 15 Z`}
+      fill={BLUSH}
+    />
+  );
+}
+
+function SwirlEye({ x }: { x: number }) {
+  return (
+    <path
+      d={`M${x} ${EYE_Y} m -7 0 a 7 7 0 1 1 7 7 a 4 4 0 1 1 -4 -4`}
+      stroke={INK}
+      strokeWidth={2}
+      fill="none"
+      strokeLinecap="round"
+    />
+  );
+}
+
+function Tear({ x }: { x: number }) {
+  return (
+    <path
+      d={`M${x} ${EYE_Y + 8} q -4 7 0 11 q 4 -4 0 -11 Z`}
+      fill="#7ec8e3"
+      opacity={0.9}
+    />
+  );
+}
+
+function Mouth({ emotion }: { emotion: Emotion }) {
+  switch (emotion) {
+    case 'happy':
+    case 'love':
+      return (
+        <path
+          d={`M86 ${MOUTH_Y} q14 16 28 0`}
+          stroke={INK}
+          strokeWidth={3}
+          fill="none"
+          strokeLinecap="round"
+        />
+      );
+    case 'hungry':
+      return <ellipse cx={100} cy={MOUTH_Y + 3} rx={7} ry={9} fill={INK} />;
+    case 'sad':
+    case 'despair':
+      return (
+        <path
+          d={`M86 ${MOUTH_Y + 6} q14 -12 28 0`}
+          stroke={INK}
+          strokeWidth={3}
+          fill="none"
+          strokeLinecap="round"
+        />
+      );
+    case 'sick':
+      return (
+        <path
+          d={`M86 ${MOUTH_Y + 2} q7 6 14 0 q7 -6 14 0`}
+          stroke={INK}
+          strokeWidth={2.6}
+          fill="none"
+          strokeLinecap="round"
+        />
+      );
+    case 'sleeping':
+      return <ellipse cx={100} cy={MOUTH_Y} rx={4} ry={3} fill={INK} opacity={0.7} />;
+    case 'dirty':
+    case 'neutral':
+    default:
+      return (
+        <path
+          d={`M90 ${MOUTH_Y + 2} q10 6 20 0`}
+          stroke={INK}
+          strokeWidth={2.6}
+          fill="none"
+          strokeLinecap="round"
+        />
+      );
+  }
+}
+
+function Eyes({ emotion }: { emotion: Emotion }) {
+  switch (emotion) {
+    case 'happy':
+      return (
+        <>
+          <ClosedEye x={LEFT} up />
+          <ClosedEye x={RIGHT} up />
+        </>
+      );
+    case 'sleeping':
+      return (
+        <>
+          <ClosedEye x={LEFT} up={false} />
+          <ClosedEye x={RIGHT} up={false} />
+        </>
+      );
+    case 'love':
+      return (
+        <>
+          <HeartEye x={LEFT} />
+          <HeartEye x={RIGHT} />
+        </>
+      );
+    case 'sick':
+      return (
+        <>
+          <SwirlEye x={LEFT} />
+          <SwirlEye x={RIGHT} />
+        </>
+      );
+    case 'sad':
+    case 'hungry':
+      return (
+        <>
+          <RoundEye x={LEFT} droop />
+          <RoundEye x={RIGHT} droop />
+        </>
+      );
+    case 'despair':
+      return (
+        <>
+          <RoundEye x={LEFT} droop />
+          <RoundEye x={RIGHT} droop />
+          <Tear x={LEFT} />
+          <Tear x={RIGHT} />
+        </>
+      );
+    case 'dirty':
+    case 'neutral':
+    default:
+      return (
+        <>
+          <RoundEye x={LEFT} />
+          <RoundEye x={RIGHT} />
+        </>
+      );
+  }
+}
+
+export function Face({ emotion }: { emotion: Emotion }) {
+  const showBlush = emotion === 'happy' || emotion === 'love';
+  return (
+    <g>
+      {showBlush && (
+        <>
+          <circle cx={62} cy={100} r={8} fill={BLUSH} opacity={0.55} />
+          <circle cx={138} cy={100} r={8} fill={BLUSH} opacity={0.55} />
+        </>
+      )}
+      <Eyes emotion={emotion} />
+      <Mouth emotion={emotion} />
+    </g>
+  );
+}

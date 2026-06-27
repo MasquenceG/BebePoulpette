@@ -1,0 +1,11 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.app {
+  position: relative;
+  @include flex-col;
+  align-items: center;
+  width: 100%;
+  max-width: $app-max-width;
+  min-height: 100dvh;
+}

@@ -1,0 +1,111 @@
+// Dégradation des jauges + apparition aléatoire de saleté/maladie.
+// Fonctions PURES : (pet, Δms de jeu) → pet. Pas d'effet de bord, pas de Date.
+import {
+  DECAY_PER_HOUR,
+  DIRT_DISCOMFORT,
+  DIRT_EVENT_AMOUNT,
+  DIRT_EVENT_CHANCE_PER_HOUR,
+  ENERGY_REGEN_PER_HOUR,
+  HAPPINESS_PENALTY_PER_HOUR,
+  HEALTH_PENALTY_PER_HOUR,
+  HEALTH_REGEN_PER_HOUR,
+  HOUR,
+  LOW_THRESHOLD,
+  SICKNESS_CHANCE_PER_HOUR,
+  SICKNESS_DOSES,
+  SLEEP_DECAY_FACTOR,
+  STAGE_DECAY_MULTIPLIER,
+  STAT_MAX,
+  STAT_MIN,
+} from '@/game/constants';
+import type { PetState, SicknessKind, Stats } from '@/game/types';
+
+export type Rng = () => number;
+
+export const clampStat = (v: number): number =>
+  Math.max(STAT_MIN, Math.min(STAT_MAX, v));
+
+/** Nombre d'événements discrets attendus sur la période (gère petit ET grand Δt). */
+function rollEvents(expected: number, rng: Rng): number {
+  if (expected <= 0) return 0;
+  let n = Math.floor(expected);
+  if (rng() < expected - n) n += 1;
+  return n;
+}
+
+function pickSickness(rng: Rng): SicknessKind {
+  const kinds: SicknessKind[] = ['cold', 'tummy', 'gloom'];
+  return kinds[Math.floor(rng() * kinds.length)] ?? 'cold';
+}
+
+/**
+ * Applique la dégradation des jauges + saleté + maladie sur `gameElapsedMs`.
+ * Ne gère PAS le vieillissement/évolution (cf. evolution.ts).
+ */
+export function applyDecay(pet: PetState, gameElapsedMs: number, rng: Rng = Math.random): PetState {
+  if (gameElapsedMs <= 0) return pet;
+
+  const hours = gameElapsedMs / HOUR;
+  const mult = STAGE_DECAY_MULTIPLIER[pet.stage];
+
+  // L'œuf incube : il vieillit mais n'a pas de besoins.
+  if (mult === 0) return pet;
+
+  const sleepFactor = pet.isSleeping ? SLEEP_DECAY_FACTOR : 1;
+  const s = pet.stats;
+
+  // --- Faim / amour : dégradation simple ---
+  const hunger = clampStat(s.hunger - DECAY_PER_HOUR.hunger * hours * mult * sleepFactor);
+  const love = clampStat(s.love - DECAY_PER_HOUR.love * hours * mult * sleepFactor);
+
+  // --- Énergie : régénère en dormant, baisse éveillée ---
+  const energy = clampStat(
+    pet.isSleeping
+      ? s.energy + ENERGY_REGEN_PER_HOUR * hours
+      : s.energy - DECAY_PER_HOUR.energyAwake * hours * mult,
+  );
+
+  // --- Saleté : salissures aléatoires (sauf pendant le sommeil) ---
+  let dirt = pet.dirt;
+  if (!pet.isSleeping) {
+    const dirtEvents = rollEvents(DIRT_EVENT_CHANCE_PER_HOUR * hours, rng);
+    dirt = clampStat(pet.dirt + dirtEvents * DIRT_EVENT_AMOUNT);
+  }
+
+  // --- Bonheur : base + pénalités selon les besoins négligés ---
+  let happiness = s.happiness - DECAY_PER_HOUR.happiness * hours * mult * sleepFactor;
+  if (s.hunger < LOW_THRESHOLD) happiness -= HAPPINESS_PENALTY_PER_HOUR.hungry * hours;
+  if (s.energy < LOW_THRESHOLD) happiness -= HAPPINESS_PENALTY_PER_HOUR.tired * hours;
+  if (dirt > DIRT_DISCOMFORT) happiness -= HAPPINESS_PENALTY_PER_HOUR.dirty * hours;
+  if (pet.sickness) happiness -= HAPPINESS_PENALTY_PER_HOUR.sick * hours;
+  happiness = clampStat(happiness);
+
+  // --- Santé : pénalités si conditions mauvaises, sinon régénération douce ---
+  let healthDelta = 0;
+  if (pet.sickness) healthDelta -= HEALTH_PENALTY_PER_HOUR.sick * hours;
+  if (s.hunger < 10) healthDelta -= HEALTH_PENALTY_PER_HOUR.starving * hours;
+  if (dirt > 80) healthDelta -= HEALTH_PENALTY_PER_HOUR.filthy * hours;
+  if (healthDelta === 0 && s.hunger > LOW_THRESHOLD) {
+    healthDelta += HEALTH_REGEN_PER_HOUR * hours;
+  }
+  const health = clampStat(s.health + healthDelta);
+
+  // --- Maladie : déclenchement aléatoire si pas déjà malade et conditions mauvaises ---
+  let sickness = pet.sickness;
+  if (!sickness) {
+    const atRisk = health < LOW_THRESHOLD || hunger < LOW_THRESHOLD || dirt > 80;
+    if (atRisk && rollEvents(SICKNESS_CHANCE_PER_HOUR * hours, rng) > 0) {
+      const kind = pickSickness(rng);
+      sickness = { kind, dosesRequired: SICKNESS_DOSES[kind], dosesGiven: 0 };
+    }
+  }
+
+  // --- Échantillonnage du bonheur (pondéré par le temps) pour l'évolution ---
+  const happinessAccum = {
+    sum: pet.happinessAccum.sum + happiness * hours,
+    samples: pet.happinessAccum.samples + hours,
+  };
+
+  const stats: Stats = { hunger, energy, happiness, love, health };
+  return { ...pet, stats, dirt, sickness, happinessAccum };
+}

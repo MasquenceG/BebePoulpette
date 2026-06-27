@@ -1,0 +1,47 @@
+# ===========================================================================
+# Pipeline INFRA — provisionne l'Azure Static Web App via Bicep.
+# À lancer manuellement (ou sur changement de l'infra) — pas à chaque commit.
+# Le projet Azure DevOps fournit déjà la service connection Azure.
+# ===========================================================================
+name: infra-$(Date:yyyyMMdd)-$(Rev:r)
+
+trigger:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - infra/**
+      - pipelines/infra-deploy.yml
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  # ⚙️ À adapter au projet Azure DevOps :
+  azureServiceConnection: 'AzureServiceConnection' # nom de la service connection existante
+  resourceGroup: 'rg-minisites'
+  location: 'westeurope'
+
+stages:
+  - stage: DeployInfra
+    displayName: 'Déploiement infrastructure (Bicep)'
+    jobs:
+      - job: Bicep
+        displayName: 'Provisionner Static Web App'
+        steps:
+          - checkout: self
+
+          - task: AzureCLI@2
+            displayName: 'az deployment (Bicep)'
+            inputs:
+              azureSubscription: $(azureServiceConnection)
+              scriptType: bash
+              scriptLocation: inlineScript
+              inlineScript: |
+                set -euo pipefail
+                # Le resource group rg-minisites existe déjà — on skipe la création.
+                az deployment group create \
+                  --resource-group "$(resourceGroup)" \
+                  --template-file infra/main.bicep \
+                  --parameters infra/main.bicepparam

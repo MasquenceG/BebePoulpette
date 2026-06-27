@@ -1,0 +1,39 @@
+@use 'variables' as *;
+
+.wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+// Animations par émotion
+.anim-happy,
+.anim-love {
+  animation: float 3s ease-in-out infinite;
+}
+
+.anim-neutral,
+.anim-dirty {
+  animation: breathe 5s ease-in-out infinite;
+}
+
+.anim-sleeping {
+  animation: breathe 5s ease-in-out infinite;
+  opacity: 0.85;
+}
+
+.anim-sad,
+.anim-hungry {
+  animation: wiggle 4s ease-in-out infinite;
+}
+
+.anim-sick {
+  animation: pulse-soft 2.5s ease-in-out infinite;
+}
+
+.anim-despair {
+  animation: pulse-soft 3.5s ease-in-out infinite;
+  filter: saturate(0.4);
+}

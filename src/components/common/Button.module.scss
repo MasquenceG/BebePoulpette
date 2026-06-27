@@ -1,0 +1,43 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.btn {
+  @include flex-center;
+  @include tap-target;
+  border-radius: $radius-pill;
+  font-weight: 700;
+  transition: transform 0.1s ease, opacity 0.15s ease;
+  user-select: none;
+
+  &:active {
+    transform: scale(0.94);
+  }
+
+  &:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
+}
+
+// Tailles
+.sm  { padding: $space-1 $space-3; font-size: 13px; }
+.md  { padding: $space-2 $space-4; font-size: 15px; }
+.lg  { padding: $space-3 $space-5; font-size: 17px; }
+
+// Variantes
+.primary {
+  background: $color-octopus;
+  color: $color-white;
+  box-shadow: 0 3px 10px rgba(255, 140, 66, 0.4);
+}
+
+.ghost {
+  background: $color-white;
+  color: $color-ink;
+  box-shadow: $shadow-card;
+}
+
+.danger {
+  background: $color-danger;
+  color: $color-white;
+}

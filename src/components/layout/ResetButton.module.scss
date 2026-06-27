@@ -1,0 +1,14 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.btn {
+  @include tap-target;
+  font-size: 11px;
+  color: $color-ink-soft;
+  text-decoration: underline;
+  opacity: 0.6;
+  padding: $space-2 $space-3;
+  transition: opacity 0.15s;
+
+  &:hover { opacity: 1; }
+}

@@ -1,0 +1,10 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.panel {
+  @include flex-col;
+  @include card;
+  gap: $space-2;
+  padding: $space-3 $space-4;
+  width: 100%;
+}

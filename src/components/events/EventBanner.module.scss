@@ -1,0 +1,40 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.banner {
+  @include flex-col;
+  @include card;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-3 $space-4;
+  background: linear-gradient(135deg, #fff8f0, #fff3e0);
+  border: 2px solid $color-octopus-light;
+  animation: pop-in 0.3s ease;
+  text-align: center;
+}
+
+.message {
+  font-size: 15px;
+  font-weight: 700;
+  color: $color-octopus-dark;
+}
+
+.reward {
+  font-size: 13px;
+  color: $color-ink-soft;
+  font-weight: 600;
+}
+
+.claim {
+  @include tap-target;
+  padding: $space-2 $space-4;
+  border-radius: $radius-pill;
+  background: $color-octopus;
+  color: $color-white;
+  font-weight: 800;
+  font-size: 14px;
+  box-shadow: 0 3px 10px rgba(255, 140, 66, 0.4);
+  transition: transform 0.1s;
+
+  &:active { transform: scale(0.93); }
+}

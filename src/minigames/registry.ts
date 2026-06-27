@@ -1,0 +1,28 @@
+import type { MinigameDefinition } from './types';
+import { CoinFlipGame } from './CoinFlip/CoinFlipGame';
+import { MemoryMatchGame } from './MemoryMatch/MemoryMatchGame';
+
+export const MINIGAMES: MinigameDefinition[] = [
+  {
+    id: 'coinflip',
+    name: 'Pile ou Face',
+    icon: '🪙',
+    Component: CoinFlipGame,
+    computeReward: ({ score, maxScore }) => ({
+      happiness: Math.round((score / maxScore) * 20),
+      love: score === maxScore ? 8 : 3,
+      currency: score,
+    }),
+  },
+  {
+    id: 'memory',
+    name: 'Memory',
+    icon: '🧠',
+    Component: MemoryMatchGame,
+    computeReward: ({ score, maxScore }) => ({
+      happiness: Math.round((score / maxScore) * 25),
+      love: Math.round((score / maxScore) * 10),
+      currency: score * 2,
+    }),
+  },
+];
