@@ -8,7 +8,7 @@ name: infra-$(Date:yyyyMMdd)-$(Rev:r)
 trigger:
   branches:
     include:
-      - main
+      - master
   paths:
     include:
       - infra/**

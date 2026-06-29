@@ -8,7 +8,7 @@ name: app-$(Date:yyyyMMdd)-$(Rev:r)
 trigger:
   branches:
     include:
-      - main
+      - master
   paths:
     exclude:
       - infra/**
