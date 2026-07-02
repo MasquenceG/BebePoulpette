@@ -1,7 +1,7 @@
 import { useState, useCallback } from 'react';
 import { useGameState } from '@/hooks/useGame';
 import { useNeglectCheck } from '@/hooks/useNeglectCheck';
-import { FeedMenu } from '@/components/actions/FeedMenu';
+import { FeedMealButton, FeedTreatButton } from '@/components/actions/FeedMenu';
 import { SleepToggle } from '@/components/actions/SleepToggle';
 import { CuddleButton } from '@/components/actions/CuddleButton';
 import { MinigameHost } from '@/components/minigames/MinigameHost';
@@ -26,7 +26,8 @@ export function ActionBar() {
           <SleepToggle />
         ) : (
           <>
-            <FeedMenu />
+            <FeedMealButton />
+            <FeedTreatButton />
             <SleepToggle />
             <CuddleButton />
             <MinigameHost />

@@ -21,4 +21,5 @@ export type GameAction =
   | { type: 'DEV_DRAIN_STATS' }
   | { type: 'DEV_FILL_STATS' }
   | { type: 'DEV_NEXT_STAGE' }
-  | { type: 'DEV_ADD_CURRENCY'; amount: number };
+  | { type: 'DEV_ADD_CURRENCY'; amount: number }
+  | { type: 'DEV_SET_STAT'; stat: 'hunger' | 'energy' | 'happiness' | 'love' | 'health' | 'dirt'; value: number };

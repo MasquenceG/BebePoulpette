@@ -52,6 +52,34 @@ export function DevPanel() {
             </dl>
           </section>
 
+          {/* Sliders jauges */}
+          <section className={styles.section}>
+            <p className={styles.sectionLabel}>🎚 Jauges</p>
+            <div className={styles.sliders}>
+              {([
+                { stat: 'hunger',    label: '🍽 Faim',    val: pet.stats.hunger    },
+                { stat: 'energy',    label: '⚡ Énergie',  val: pet.stats.energy    },
+                { stat: 'happiness', label: '😊 Bonheur', val: pet.stats.happiness },
+                { stat: 'love',      label: '❤️ Amour',   val: pet.stats.love      },
+                { stat: 'health',    label: '💚 Santé',   val: pet.stats.health    },
+                { stat: 'dirt',      label: '💩 Saleté',  val: pet.dirt            },
+              ] as const).map(({ stat, label, val }) => (
+                <label key={stat} className={styles.sliderRow}>
+                  <span className={styles.sliderLabel}>{label}</span>
+                  <input
+                    type="range"
+                    min={0}
+                    max={100}
+                    value={Math.round(val)}
+                    onChange={(e) => dispatch({ type: 'DEV_SET_STAT', stat, value: Number(e.target.value) })}
+                    className={styles.slider}
+                  />
+                  <span className={styles.sliderVal}>{Math.round(val)}</span>
+                </label>
+              ))}
+            </div>
+          </section>
+
           {/* Actions de debug */}
           <section className={styles.section}>
             <p className={styles.sectionLabel}>🎮 Actions</p>

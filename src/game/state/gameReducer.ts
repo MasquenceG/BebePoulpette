@@ -249,6 +249,16 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     case 'DEV_ADD_CURRENCY':
       return { ...state, currency: state.currency + action.amount };
 
+    case 'DEV_SET_STAT': {
+      if (action.stat === 'dirt') {
+        return { ...state, pet: { ...state.pet, dirt: action.value } };
+      }
+      return {
+        ...state,
+        pet: { ...state.pet, stats: { ...state.pet.stats, [action.stat]: action.value } },
+      };
+    }
+
     case 'RESET':
       return createInitialState(Date.now());
 
