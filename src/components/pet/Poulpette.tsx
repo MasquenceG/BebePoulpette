@@ -1,6 +1,7 @@
 import { memo, useRef, useState } from 'react';
 import { deriveEmotion } from '@/game/engine/mood';
 import { getEvolutionTier } from '@/game/engine/evolution';
+import { useGameDispatch } from '@/hooks/useGame';
 import type { PetState } from '@/game/types';
 import { EggSvg } from './svg/EggSvg';
 import { OctopusSvg } from './svg/OctopusSvg';
@@ -8,6 +9,13 @@ import styles from './Poulpette.module.scss';
 import heartStyles from './HeartBurst.module.scss';
 
 const HEART_EMOJIS = ['❤️', '🧡', '💛', '💚', '💙', '💜', '🩷', '🩵', '🤍', '💕', '💗', '💓', '💞', '💝', '😘', '🥰', '😍', '💋'];
+
+// Positions fixes des cacas : bords de la zone, jamais au centre où vit la pieuvre.
+const POOP_POSITIONS = [
+  { left: '4%',  bottom: '8%'  },
+  { right: '4%', bottom: '12%' },
+  { left: '10%', bottom: '30%' },
+] as const;
 
 interface Particle { id: number; emoji: string; x: number; y: number; rotate: number }
 let _id = 0;
@@ -21,7 +29,10 @@ function PoulpetteBase({ pet, size = 180 }: PoulpetteProps) {
   const emotion = deriveEmotion(pet);
   const tier = getEvolutionTier(pet.evolutionScore);
   const wrapperRef = useRef<HTMLDivElement>(null);
+  const petRef = useRef<HTMLDivElement>(null);
   const [particles, setParticles] = useState<Particle[]>([]);
+  const [dragOver, setDragOver] = useState(false);
+  const dispatch = useGameDispatch();
 
   function spawnHeart(clientX: number, clientY: number) {
     const rect = wrapperRef.current?.getBoundingClientRect();
@@ -35,27 +46,110 @@ function PoulpetteBase({ pet, size = 180 }: PoulpetteProps) {
     setTimeout(() => setParticles((p) => p.filter((h) => h.id !== id)), 900);
   }
 
+  function handlePoopClick(e: React.MouseEvent | React.TouchEvent, index: number) {
+    e.stopPropagation();
+    // Chaque caca nettoyé retire ~35 de saleté (DIRT_EVENT_AMOUNT)
+    dispatch({ type: 'CLEAN_ONE', index });
+  }
+
+  // Drag-and-drop médicament → pieuvre (HTML5 DnD + fallback touch)
+  function handleMedDragStart(e: React.DragEvent) {
+    e.dataTransfer.setData('text/plain', 'medicine');
+    e.dataTransfer.effectAllowed = 'move';
+  }
+
+  function handlePetDragOver(e: React.DragEvent) {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+    setDragOver(true);
+  }
+
+  function handlePetDragLeave() { setDragOver(false); }
+
+  function handlePetDrop(e: React.DragEvent) {
+    e.preventDefault();
+    setDragOver(false);
+    if (e.dataTransfer.getData('text/plain') === 'medicine') {
+      dispatch({ type: 'HEAL' });
+    }
+  }
+
+  // Touch DnD pour mobile : on track le doigt et on vérifie si il finit sur la pieuvre
+  const touchStartPos = useRef<{ x: number; y: number } | null>(null);
+
+  function handleMedTouchStart(e: React.TouchEvent) {
+    const t = e.touches[0];
+    if (t) touchStartPos.current = { x: t.clientX, y: t.clientY };
+  }
+
+  function handleMedTouchEnd(e: React.TouchEvent) {
+    const t = e.changedTouches[0];
+    if (!t || !petRef.current) return;
+    const petRect = petRef.current.getBoundingClientRect();
+    const inPet =
+      t.clientX >= petRect.left && t.clientX <= petRect.right &&
+      t.clientY >= petRect.top  && t.clientY <= petRect.bottom;
+    if (inPet) dispatch({ type: 'HEAL' });
+    touchStartPos.current = null;
+  }
+
   const poopCount = pet.dirt >= 90 ? 3 : pet.dirt >= 60 ? 2 : pet.dirt >= 30 ? 1 : 0;
 
   return (
     <div
       ref={wrapperRef}
-      className={`${styles.wrapper} ${styles[`anim-${emotion}`] ?? ''}`}
+      className={styles.wrapper}
       style={{ width: size, height: size }}
       aria-label={`bebePoulpette — ${pet.stage} — ${emotion}`}
-      role="button"
-      tabIndex={0}
-      onClick={(e) => spawnHeart(e.clientX, e.clientY)}
-      onTouchStart={(e) => { const t = e.touches[0]; if (t) spawnHeart(t.clientX, t.clientY); }}
     >
-      {pet.stage === 'egg' ? <EggSvg /> : <OctopusSvg emotion={emotion} stage={pet.stage} tier={tier} />}
-      {poopCount > 0 && (
-        <div className={styles.poopLayer} aria-hidden="true">
-          {poopCount >= 1 && <span className={styles.poop} style={{ left: '8%',  animationDelay: '0s'    }}>💩</span>}
-          {poopCount >= 2 && <span className={styles.poop} style={{ right: '6%', animationDelay: '1.5s'  }}>💩</span>}
-          {poopCount >= 3 && <span className={styles.poop} style={{ left: '38%', animationDelay: '0.8s'  }}>💩</span>}
+      {/* Bebepoulpette — drop target pour le médicament */}
+      <div
+        ref={petRef}
+        className={`${styles.petArea} ${styles[`anim-${emotion}`] ?? ''} ${dragOver ? styles.dragOver : ''}`}
+        role="button"
+        tabIndex={0}
+        onClick={(e) => spawnHeart(e.clientX, e.clientY)}
+        onTouchStart={(e) => { const t = e.touches[0]; if (t) spawnHeart(t.clientX, t.clientY); }}
+        onDragOver={handlePetDragOver}
+        onDragLeave={handlePetDragLeave}
+        onDrop={handlePetDrop}
+      >
+        {pet.stage === 'egg' ? <EggSvg /> : <OctopusSvg emotion={emotion} stage={pet.stage} tier={tier} />}
+      </div>
+
+      {/* Cacas cliquables */}
+      {poopCount > 0 && POOP_POSITIONS.slice(0, poopCount).map((pos, i) => (
+        <button
+          key={i}
+          className={styles.poop}
+          style={{ ...pos, animationDelay: `${i * 0.7}s` }}
+          onClick={(e) => handlePoopClick(e, i)}
+          onTouchEnd={(e) => handlePoopClick(e, i)}
+          aria-label="Nettoyer"
+        >
+          💩
+        </button>
+      ))}
+
+      {/* Médicament draggable */}
+      {pet.sickness && (
+        <div
+          className={styles.medicine}
+          draggable
+          onDragStart={handleMedDragStart}
+          onTouchStart={handleMedTouchStart}
+          onTouchEnd={handleMedTouchEnd}
+          aria-label={`Médicament (${pet.sickness.dosesGiven}/${pet.sickness.dosesRequired})`}
+          title="Glisse sur bébé Poulpette pour soigner"
+        >
+          💊
+          <span className={styles.medicineDoses}>
+            {pet.sickness.dosesGiven}/{pet.sickness.dosesRequired}
+          </span>
         </div>
       )}
+
+      {/* Particules cœur */}
       {particles.map((p) => (
         <span
           key={p.id}

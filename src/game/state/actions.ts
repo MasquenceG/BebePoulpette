@@ -8,6 +8,7 @@ export type GameAction =
   | { type: 'FEED_TREAT' }
   | { type: 'TOGGLE_SLEEP' }
   | { type: 'CLEAN' }
+  | { type: 'CLEAN_ONE'; index: number }
   | { type: 'HEAL' }
   | { type: 'CUDDLE' }
   | { type: 'MINIGAME_REWARD'; reward: MinigameReward }

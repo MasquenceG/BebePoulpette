@@ -147,6 +147,23 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         },
       };
 
+    case 'CLEAN_ONE': {
+      if (state.pet.stage === 'egg') return state;
+      // Seuils d'apparition : index 0 → 30, 1 → 60, 2 → 90.
+      // Cliquer sur le caca d'index N fait passer dirt juste sous le seuil de ce caca.
+      const thresholds = [30, 60, 90];
+      const threshold = thresholds[action.index] ?? 30;
+      const newDirt = Math.min(state.pet.dirt, threshold - 1);
+      return {
+        ...state,
+        pet: {
+          ...state.pet,
+          dirt: newDirt,
+          stats: addStats(state.pet.stats, { happiness: newDirt === 0 ? 4 : 1 }),
+        },
+      };
+    }
+
     case 'HEAL':
       if (state.pet.stage === 'egg') return state;
       return { ...state, pet: heal(state.pet) };

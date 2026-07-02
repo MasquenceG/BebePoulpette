@@ -6,25 +6,24 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
   user-select: none;
 }
 
-// Cacas dans la scène
-.poopLayer {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
+// Zone de la pieuvre — cible de drop pour le médicament
+.petArea {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  border-radius: 50%;
+  transition: filter 0.2s;
+
+  &:focus-visible { outline: 2px dashed $lcd-ink; outline-offset: 4px; }
 }
 
-.poop {
-  position: absolute;
-  bottom: 0;
-  font-size: 22px;
-  line-height: 1;
-  animation: float 4s ease-in-out infinite;
-  filter: drop-shadow(0 2px 2px rgba(0,0,0,0.2));
+.dragOver {
+  filter: brightness(1.12) drop-shadow(0 0 10px rgba(255, 200, 50, 0.7));
 }
 
 // Animations par émotion
@@ -55,4 +54,57 @@
 .anim-despair {
   animation: pulse-soft 3.5s ease-in-out infinite;
   filter: saturate(0.4);
+}
+
+// Cacas — boutons cliquables positionnés en absolu dans la scène
+.poop {
+  position: absolute;
+  font-size: 26px;
+  line-height: 1;
+  background: none;
+  border: none;
+  padding: 6px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  animation: float 4s ease-in-out infinite;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25));
+  transition: transform 0.1s, filter 0.1s;
+  touch-action: manipulation;
+  min-width: 44px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover  { transform: scale(1.2); filter: brightness(1.1) drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+  &:active { transform: scale(0.85); }
+}
+
+// Médicament — draggable, positionné en haut à droite de la scène
+.medicine {
+  position: absolute;
+  top: 6%;
+  right: 6%;
+  font-size: 28px;
+  line-height: 1;
+  cursor: grab;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+  animation: pulse-soft 2s ease-in-out infinite;
+  touch-action: none;
+
+  &:active { cursor: grabbing; transform: scale(1.15); }
+}
+
+.medicineDoses {
+  font-family: $font-pixel;
+  font-size: 7px;
+  color: $lcd-ink;
+  line-height: 1;
+  white-space: nowrap;
 }
