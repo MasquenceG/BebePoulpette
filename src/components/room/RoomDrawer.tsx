@@ -49,7 +49,7 @@ const STAGE_LABELS: Record<LifeStage, string> = {
 
 function isNightTime(): boolean {
   const h = new Date().getHours();
-  return h >= 22 || h < 6;
+  return h >= 20 || h < 7;
 }
 
 function buildPhrases(
@@ -61,15 +61,15 @@ function buildPhrases(
   if (pet.isSleeping)              { phrases.push('Zzz... 💤', '...zZz...', 'Ne me réveille pas... 😴'); }
   if (pet.sickness)                { phrases.push("J'me sens pas bien... 🤒", 'J\'ai besoin de médicaments...'); }
   if (pet.sulking)                 { phrases.push('Hmph.', 'Je suis pas contente. 😤', '...'); }
-  if (pet.stats.hunger < 30)       { phrases.push('J\'ai faim... 🍽️', 'Mon ventre gargouille !', 'Je voudrais manger quelque chose...'); }
-  if (pet.stats.happiness > 80)    { phrases.push('Je suis trop heureuse !', 'C\'est la meilleure journée !', 'Je t\'adore ! 💜'); }
+  if (pet.stats.hunger < 30)       { phrases.push('J\'ai faim... 🍽️', 'Mon ventre gargouille !', 'On mange quoi ?'); }
+  if (pet.stats.happiness > 80)    { phrases.push('Trop fort choupisson !', 'C\'est la meilleure journée !', 'Je t\'aime chatChoux ! 💜'); }
   if (pet.stats.love > 75)         { phrases.push('Tu penses à moi ! 🥰', 'Je t\'aime fort fort fort !'); }
   if (pet.stats.energy < 25)       { phrases.push('Je suis fatiguée... 😪', 'J\'ai envie de dormir...'); }
-  if (plushItems.length > 0)       { phrases.push(`J'adore mon ${plushItems[0]!.name} !`, 'Mes doudous sont trop mignons 🥰', 'Je peux pas dormir sans eux !'); }
+  if (plushItems.length > 0)       { phrases.push('Trop bien mes doudous 🥰', 'Gros dodo avec mon doudous'); }
   if (toyItems.length > 0)         { phrases.push('On joue ? 🎯', `Mon ${toyItems[0]!.name} est trop cool !`, 'Je veux jouer !'); }
-  if (plushItems.length >= 4)      { phrases.push('Ma collection est trop bien !', 'J\'en veux encore plus... 👀'); }
+  if (plushItems.length >= 4)      { phrases.push('J\'ai plein de truc', 'J\'en veux encore plus... 👀'); }
   // fallback universel
-  phrases.push('Ma chambre est trop jolie !', 'Je t\'aime ! 💜', '...', 'Qu\'est-ce qu\'on fait ?', 'Bou !');
+  phrases.push('Ma chambre est trop belle !', 'Je t\'aime ! 💜', 'Gros dodo après', 'On fait quoi ???', 'Bou !', 'Coucou chatChoux', 'Regarde c\'est ma chambre');
   return phrases;
 }
 
