@@ -8,6 +8,7 @@
   max-width: $app-max-width;
   min-height: 100dvh;
   padding: $space-4;
+  padding-top: max(#{$space-4}, calc(#{$space-4} + env(safe-area-inset-top)));
 }
 
 .topBar {
