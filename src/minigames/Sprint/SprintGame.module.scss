@@ -1,0 +1,166 @@
+﻿@use 'variables' as *;
+@use 'mixins' as *;
+
+.game {
+  @include flex-col;
+  align-items: center;
+  gap: $space-4;
+  width: 100%;
+}
+
+// ── Scoreboard ─────────────────────────────────────────────────────────────
+
+.scoreboard {
+  display: flex;
+  align-items: center;
+  gap: $space-4;
+  font-family: $font-pixel;
+  font-size: 18px;
+}
+
+.scoreMe  { color: $color-octopus; }
+.scoreSep { color: $lcd-ink; opacity: 0.4; }
+.scoreCpu { color: $lcd-ink; }
+
+.roundLabel {
+  font-family: $font-pixel;
+  font-size: 8px;
+  color: $lcd-ink;
+  opacity: 0.6;
+}
+
+// ── Compte a rebours ────────────────────────────────────────────────────────
+
+.countdown {
+  font-family: $font-pixel;
+  font-size: 56px;
+  color: $lcd-ink;
+  animation: pop-in 0.25s ease-out;
+  padding: $space-4;
+}
+
+// ── Pistes ───────────────────────────────────────────────────────────────────
+
+.tracks {
+  @include flex-col;
+  gap: $space-3;
+  width: 100%;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+}
+
+.trackLabel {
+  font-size: 18px;
+  width: 28px;
+  text-align: center;
+}
+
+.trackBar {
+  flex: 1;
+  position: relative;
+  height: 20px;
+  background: $lcd-bg-dark;
+  border: 2px solid $lcd-ink;
+  border-radius: $radius-pill;
+  overflow: hidden;
+}
+
+.trackFill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: $lcd-ink;
+  border-radius: $radius-pill;
+  transition: width 0s;
+}
+
+.cpuFill {
+  background: rgba(26, 46, 10, 0.45);
+}
+
+.runner {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  line-height: 1;
+  transition: left 0s;
+}
+
+.trackPct {
+  font-family: $font-pixel;
+  font-size: 7px;
+  color: $lcd-ink;
+  width: 30px;
+  text-align: right;
+}
+
+// ── Bouton Tap ────────────────────────────────────────────────────────────────
+
+.tapBtn {
+  @include tap-target;
+  font-family: $font-pixel;
+  font-size: 14px;
+  padding: $space-4 $space-6;
+  background: $lcd-ink;
+  color: $lcd-bg;
+  border-radius: $radius-md;
+  width: 100%;
+  animation: pulse-hard 0.5s ease-in-out infinite;
+
+  &:active { transform: scale(0.9); }
+}
+
+@keyframes pulse-hard {
+  0%, 100% { box-shadow: 0 0 0 0   rgba(26, 46, 10, 0.5); }
+  50%       { box-shadow: 0 0 0 8px rgba(26, 46, 10, 0);   }
+}
+
+// ── Round result ────────────────────────────────────────────────────────────
+
+.roundResult {
+  @include flex-col;
+  align-items: center;
+  gap: $space-3;
+}
+
+.nextBtn {
+  @include tap-target;
+  font-family: $font-pixel;
+  font-size: 9px;
+  padding: $space-2 $space-5;
+  background: $lcd-ink;
+  color: $lcd-bg;
+  border-radius: $radius-md;
+}
+
+// ── Fin ──────────────────────────────────────────────────────────────────────
+
+.msg {
+  font-family: $font-pixel;
+  font-size: 14px;
+  text-align: center;
+  animation: pop-in 0.2s ease-out;
+}
+
+.win  { color: $color-health; }
+.lose { color: $color-danger; }
+
+@keyframes pop-in {
+  from { transform: scale(0.5); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+.cancel {
+  font-size: 10px;
+  font-family: $font-pixel;
+  color: $lcd-ink;
+  text-decoration: underline;
+  @include tap-target;
+  opacity: 0.6;
+}

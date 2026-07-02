@@ -1,0 +1,186 @@
+﻿@use 'variables' as *;
+@use 'mixins' as *;
+
+.game {
+  @include flex-col;
+  align-items: center;
+  gap: $space-3;
+  width: 100%;
+}
+
+// ── Header ────────────────────────────────────────────────────────────────────
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 $space-2;
+}
+
+.scoreInfo,
+.lenInfo {
+  font-family: $font-pixel;
+  font-size: 9px;
+  color: $lcd-ink;
+}
+
+.lenInfo { opacity: 0.6; }
+
+// ── Timer ────────────────────────────────────────────────────────────────────
+
+.timerTrack {
+  width: 100%;
+  height: 8px;
+  background: $lcd-bg-dark;
+  border: 2px solid $lcd-ink;
+  border-radius: $radius-pill;
+  overflow: hidden;
+}
+
+.timerBar {
+  height: 100%;
+  background: $lcd-ink;
+  border-radius: $radius-pill;
+  transition: width 0.05s linear, background 0.2s;
+}
+
+.timerDanger {
+  background: $color-danger;
+}
+
+// ── Zone signal ───────────────────────────────────────────────────────────────
+
+.signalArea {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(220px, 70vw);
+  height: min(130px, 32vw);
+  border: 3px solid $lcd-ink;
+  border-radius: $radius-md;
+  background: $lcd-bg;
+  transition: background 0.12s;
+}
+
+.correct { background: #c8e6c9; }
+.wrong   { background: #ffcdd2; }
+
+.arrow {
+  font-size: 54px;
+  line-height: 1;
+  animation: arrow-pop 0.15s ease-out;
+}
+
+@keyframes arrow-pop {
+  from { transform: scale(0.6); opacity: 0.4; }
+  to   { transform: scale(1);   opacity: 1;   }
+}
+
+.blankDot {
+  font-size: 32px;
+  color: $lcd-ink;
+  opacity: 0.2;
+}
+
+.inputPrompt {
+  font-family: $font-pixel;
+  font-size: 48px;
+  color: $lcd-ink;
+  animation: blink 0.6s step-end infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.resultIcon {
+  font-size: 52px;
+  animation: pop-in 0.18s ease-out;
+}
+
+@keyframes pop-in {
+  from { transform: scale(0.4); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+// ── Progress ──────────────────────────────────────────────────────────────────
+
+.progress {
+  display: flex;
+  gap: $space-1;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.dot {
+  font-family: $font-pixel;
+  font-size: 9px;
+  color: $lcd-ink;
+  opacity: 0.35;
+  transition: opacity 0.1s;
+}
+
+.dotDone {
+  opacity: 1;
+  color: $color-health;
+}
+
+.dotCurrent {
+  opacity: 1;
+  animation: blink 0.5s step-end infinite;
+}
+
+// ── Hint ──────────────────────────────────────────────────────────────────────
+
+.hint {
+  font-family: $font-pixel;
+  font-size: 8px;
+  color: $lcd-ink;
+  text-align: center;
+  min-height: 16px;
+}
+
+// ── Boutons ───────────────────────────────────────────────────────────────────
+
+.buttons {
+  display: flex;
+  gap: $space-3;
+  justify-content: center;
+  width: 100%;
+}
+
+.arrowBtn {
+  @include tap-target;
+  font-family: $font-pixel;
+  font-size: 22px;
+  flex: 1;
+  max-width: 80px;
+  padding: $space-3;
+  border: 2px solid $lcd-ink;
+  border-radius: $radius-md;
+  background: $lcd-bg-dark;
+  transition: transform 0.08s, background 0.1s;
+
+  &:active { transform: scale(0.88); background: $lcd-ink; color: $lcd-bg; }
+}
+
+// ── Fin ───────────────────────────────────────────────────────────────────────
+
+.msg {
+  font-family: $font-pixel;
+  font-size: 13px;
+  text-align: center;
+  animation: pop-in 0.2s ease-out;
+}
+
+.win  { color: $color-health; }
+.lose { color: $color-danger; }
+
+.cancel {
+  font-size: 10px;
+  font-family: $font-pixel;
+  color: $lcd-ink;
+  text-decoration: underline;
+  @include tap-target;
+  opacity: 0.6;
+}

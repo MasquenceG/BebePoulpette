@@ -1,0 +1,155 @@
+﻿@use 'variables' as *;
+@use 'mixins' as *;
+
+.game {
+  @include flex-col;
+  align-items: center;
+  gap: $space-3;
+  width: 100%;
+}
+
+.score {
+  font-family: $font-pixel;
+  font-size: 10px;
+  color: $lcd-ink;
+}
+
+// ── Terrain ──────────────────────────────────────────────────────────────────
+
+.field {
+  position: relative;
+  width: min(260px, 84vw);
+  height: min(200px, 50vw);
+  border: 3px solid $lcd-ink;
+  border-radius: $radius-md;
+  background: $lcd-bg;
+  overflow: hidden;
+  transition: background 0.1s;
+}
+
+.flashGood { background: #c8e6c9; }
+.flashBad  { background: #ffcdd2; }
+
+// ── Balle ────────────────────────────────────────────────────────────────────
+
+.ball {
+  position: absolute;
+  font-size: 28px;
+  line-height: 1;
+  transform: translateX(-50%);
+  transition: top 0s;
+  will-change: top, left;
+}
+
+// ── Ligne de frappe ──────────────────────────────────────────────────────────
+
+.strikeZone {
+  position: absolute;
+  bottom: 15%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: $lcd-frame;
+  opacity: 0.45;
+}
+
+// ── Joueur ───────────────────────────────────────────────────────────────────
+
+.playerRow {
+  position: absolute;
+  bottom: 4%;
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  height: 12%;
+}
+
+.playerCell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.player {
+  font-size: 26px;
+  line-height: 1;
+  transition: transform 0.1s;
+  display: block;
+}
+
+.jumping {
+  animation: jump 0.35s ease-out;
+}
+
+@keyframes jump {
+  0%   { transform: translateY(0); }
+  40%  { transform: translateY(-22px); }
+  100% { transform: translateY(0); }
+}
+
+// ── Message fin ──────────────────────────────────────────────────────────────
+
+.msg {
+  font-family: $font-pixel;
+  font-size: 13px;
+  text-align: center;
+  animation: pop-in 0.2s ease-out;
+}
+
+.win  { color: $color-health; }
+.lose { color: $color-danger; }
+
+@keyframes pop-in {
+  from { transform: scale(0.4); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+// ── Contrôles ────────────────────────────────────────────────────────────────
+
+.controls {
+  display: flex;
+  gap: $space-2;
+  align-items: center;
+  width: 100%;
+  justify-content: center;
+}
+
+.moveBtn {
+  @include tap-target;
+  font-family: $font-pixel;
+  font-size: 18px;
+  padding: $space-2 $space-4;
+  border: 2px solid $lcd-ink;
+  border-radius: $radius-md;
+  background: $lcd-bg-dark;
+  &:active { background: $lcd-ink; color: $lcd-bg; }
+}
+
+.jumpBtn {
+  @include tap-target;
+  font-family: $font-pixel;
+  font-size: 11px;
+  padding: $space-2 $space-4;
+  background: $lcd-ink;
+  color: $lcd-bg;
+  border-radius: $radius-md;
+  flex: 1;
+  max-width: 140px;
+  animation: pulse-soft 1.2s ease-in-out infinite;
+  &:active { transform: scale(0.93); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { box-shadow: 0 0 0 0   rgba(26, 46, 10, 0.4); }
+  50%       { box-shadow: 0 0 0 5px rgba(26, 46, 10, 0);   }
+}
+
+.cancel {
+  font-size: 10px;
+  font-family: $font-pixel;
+  color: $lcd-ink;
+  text-decoration: underline;
+  @include tap-target;
+  opacity: 0.6;
+}
