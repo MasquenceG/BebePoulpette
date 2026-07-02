@@ -29,6 +29,58 @@
   text-align: center;
 }
 
+.happinessSection {
+  padding: $space-3 $space-4 $space-2;
+  border-bottom: 2px solid rgba(26, 46, 10, 0.2);
+  flex-shrink: 0;
+}
+
+.happinessHint {
+  font-family: $font-pixel;
+  font-size: 7px;
+  color: $lcd-ink;
+  opacity: 0.7;
+  text-align: center;
+  margin-bottom: $space-2;
+  line-height: 1.6;
+}
+
+.happinessBar {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  justify-content: center;
+}
+
+.happinessLabel {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.happinessDots {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.dotFull,
+.dotEmpty {
+  font-size: 14px;
+  line-height: 1;
+  display: inline-block;
+}
+
+.dotFull  { color: $lcd-frame; filter: drop-shadow(0 0 1px rgba(0,0,0,0.3)); }
+.dotEmpty { color: $lcd-ink; opacity: 0.25; }
+
+.happinessValue {
+  font-family: $font-pixel;
+  font-size: 9px;
+  color: $lcd-ink;
+  min-width: 24px;
+  text-align: right;
+}
+
 .list {
   list-style: none;
   padding: $space-4;

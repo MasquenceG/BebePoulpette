@@ -31,6 +31,26 @@ function PetAvatar({ overrideEmotion }: PetAvatarProps) {
   );
 }
 
+// ── Barre de bonheur ──────────────────────────────────────────────────────
+
+function HappinessBar() {
+  const { pet } = useGameState();
+  const value = Math.round(pet.stats.happiness);
+  const filled = Math.round(value / 10);
+
+  return (
+    <div className={styles.happinessBar}>
+      <span className={styles.happinessLabel}>😊</span>
+      <div className={styles.happinessDots}>
+        {Array.from({ length: 10 }, (_, i) => (
+          <span key={i} className={i < filled ? styles.dotFull : styles.dotEmpty}>♥</span>
+        ))}
+      </div>
+      <span className={styles.happinessValue}>{value}</span>
+    </div>
+  );
+}
+
 // ── Wrapper plein écran pour un mini-jeu ───────────────────────────────────
 
 interface GameScreenProps {
@@ -98,6 +118,11 @@ export function GamesPage({ onBack }: GamesPageProps) {
           ← Retour
         </button>
         <h1 className={styles.listTitle}>🎮 Mini-jeux</h1>
+      </div>
+
+      <div className={styles.happinessSection}>
+        <p className={styles.happinessHint}>Jouer rend bébé poulpette heureuse !</p>
+        <HappinessBar />
       </div>
 
       <ul className={styles.list}>

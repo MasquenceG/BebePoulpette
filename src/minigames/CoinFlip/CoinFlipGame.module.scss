@@ -17,12 +17,20 @@
 .coin {
   font-size: 96px;
   line-height: 1;
-  transition: filter 0.1s;
+  display: inline-block;
+  transition: transform 0.15s;
 }
 
 .spinning {
-  animation: wiggle 0.3s ease-in-out infinite;
-  filter: blur(1.5px);
+  animation: coin-flip 0.18s linear infinite;
+}
+
+@keyframes coin-flip {
+  0%   { transform: scaleX(1); }
+  25%  { transform: scaleX(0.05); }
+  50%  { transform: scaleX(1); }
+  75%  { transform: scaleX(0.05); }
+  100% { transform: scaleX(1); }
 }
 
 .choices {
