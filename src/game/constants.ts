@@ -41,10 +41,10 @@ export const STAGE_DECAY_MULTIPLIER: Record<LifeStage, number> = {
  * Valeurs pensées pour ~2–3 soins/jour sans être punitives.
  */
 export const DECAY_PER_HOUR = {
-  hunger: 9,
-  energyAwake: 7,
-  happiness: 5,
-  love: 1.5,
+  hunger: 15,
+  energyAwake: 11,
+  happiness: 8,
+  love: 2.5,
 } as const;
 
 /** Régénération d'énergie par heure pendant le sommeil. */
@@ -94,7 +94,7 @@ export const HEAL_HEALTH_GAIN = 25;
 
 // ----- Saleté & maladie (aléatoire) ----------------------------------------
 /** Probabilité par heure de jeu d'une nouvelle salissure. */
-export const DIRT_EVENT_CHANCE_PER_HOUR = 0.6;
+export const DIRT_EVENT_CHANCE_PER_HOUR = 1.2;
 export const DIRT_EVENT_AMOUNT = 35;
 /** Probabilité par heure de jeu de tomber malade (si conditions mauvaises). */
 export const SICKNESS_CHANCE_PER_HOUR = 0.1;
@@ -110,7 +110,7 @@ export const EVOLUTION_HAPPINESS_TIERS = { good: 70, great: 88 } as const;
 
 // ----- Discipline -----------------------------------------------------------
 /** Probabilité par heure de jeu de ronchonner (baby/child/teen). */
-export const SULK_CHANCE_PER_HOUR = 0.25;
+export const SULK_CHANCE_PER_HOUR = 0.5;
 /** Fenêtre minimale (ms de jeu) entre deux épisodes. */
 export const SULK_COOLDOWN_MS = 3 * HOUR;
 /** Discipline justifiée (sulking=true) → gains. */

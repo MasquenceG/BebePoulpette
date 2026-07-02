@@ -17,10 +17,10 @@ export function HeadingGame({ onComplete, onCancel, onPetReact }: MinigameProps)
   const [phase,     setPhase]     = useState<Phase>('playing');
   const [jumping,   setJumping]   = useState(false);
   const [flash,     setFlash]     = useState<'good' | 'bad' | null>(null);
-  // ballCol en state uniquement pour le positionnement horizontal (ne change qu'au spawn)
-  const [ballCol,   setBallCol]   = useState(1);
+  // ballCol en ref uniquement — le positionnement horizontal est aussi écrit via DOM
+  const ballColDisplayRef = useRef(1);
 
-  // DOM ref pour mettre à jour la position verticale sans passer par React
+  // DOM ref — toute la position du ballon est écrite directement, jamais via state
   const ballRef       = useRef<HTMLDivElement>(null);
 
   const playerColRef  = useRef(1);
@@ -31,7 +31,6 @@ export function HeadingGame({ onComplete, onCancel, onPetReact }: MinigameProps)
   const doneRef       = useRef(false);
   const ballStartRef  = useRef<number>(0);
   const ballColRef    = useRef(1);
-  // y courant en ref (pas de state) — lu par la boucle rAF
   const ballYRef      = useRef(0);
 
   function fallMs(s: number) {
@@ -40,11 +39,15 @@ export function HeadingGame({ onComplete, onCancel, onPetReact }: MinigameProps)
 
   function spawnBall(now: number) {
     const col = Math.floor(Math.random() * COLS);
-    ballColRef.current  = col;
-    ballStartRef.current = now;
-    ballYRef.current    = 0;
-    setBallCol(col);
-    if (ballRef.current) ballRef.current.style.top = '0%';
+    ballColRef.current       = col;
+    ballColDisplayRef.current = col;
+    ballStartRef.current     = now;
+    ballYRef.current         = 0;
+    if (ballRef.current) {
+      const leftPct = (col / COLS) * 100 + 100 / COLS / 2;
+      ballRef.current.style.left = `${leftPct}%`;
+      ballRef.current.style.top  = '0%';
+    }
   }
 
   useEffect(() => {
@@ -52,6 +55,12 @@ export function HeadingGame({ onComplete, onCancel, onPetReact }: MinigameProps)
     doneRef.current = false;
     ballStartRef.current = performance.now();
     ballYRef.current = 0;
+    // Position initiale du ballon (col 1 = centre)
+    if (ballRef.current) {
+      const leftPct = (ballColRef.current / COLS) * 100 + 100 / COLS / 2;
+      ballRef.current.style.left = `${leftPct}%`;
+      ballRef.current.style.top  = '0%';
+    }
 
     function loop(now: number) {
       if (doneRef.current) return;
@@ -149,7 +158,6 @@ export function HeadingGame({ onComplete, onCancel, onPetReact }: MinigameProps)
           <div
             ref={ballRef}
             className={styles.ball}
-            style={{ left: `${(ballCol / COLS) * 100 + 100 / COLS / 2}%`, top: '0%' }}
           >
             ⚽
           </div>
