@@ -298,7 +298,7 @@ export function RoomDrawer({ onClose }: Props) {
 }
 
 // Décor mural spécifique au stade
-function RoomDecor({ stage, decorRef }: { stage: LifeStage; decorRef: React.RefObject<HTMLDivElement | null> }) {
+function RoomDecor({ stage, decorRef }: { stage: LifeStage; decorRef: React.Ref<HTMLDivElement> }) {
   switch (stage) {
     case 'egg':
       return (
