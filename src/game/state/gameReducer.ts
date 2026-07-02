@@ -4,6 +4,7 @@ import {
   HOUR,
   CUDDLE_HAPPINESS_GAIN,
   CUDDLE_LOVE_GAIN,
+  CUDDLE_EGG_HATCH_BOOST_MS,
   DISCIPLINE_HAPPINESS_GAIN,
   DISCIPLINE_LOVE_GAIN,
   DISCIPLINE_UNJUST_HAPPINESS_LOSS,
@@ -170,7 +171,16 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return { ...state, pet: heal(state.pet) };
 
     case 'CUDDLE':
-      if (state.pet.stage === 'egg') return state;
+      if (state.pet.stage === 'egg') {
+        return {
+          ...state,
+          pet: {
+            ...state.pet,
+            stageAgeMs: state.pet.stageAgeMs + CUDDLE_EGG_HATCH_BOOST_MS,
+            ageMs: state.pet.ageMs + CUDDLE_EGG_HATCH_BOOST_MS,
+          },
+        };
+      }
       return {
         ...state,
         pet: {

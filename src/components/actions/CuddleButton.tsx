@@ -8,9 +8,10 @@ export function CuddleButton() {
   const busy = useUiBusy();
   const { pet } = useGameState();
   const atMax = pet.stats.love >= 100;
+  const sleeping = pet.isSleeping;
 
   function cuddle() {
-    if (busy || atMax) return;
+    if (busy || atMax || sleeping) return;
     dispatch({ type: 'CUDDLE' });
     emit('cuddle', 1200);
   }
@@ -20,7 +21,7 @@ export function CuddleButton() {
       className={styles.actionBtn}
       onClick={cuddle}
       title="Guilis !"
-      disabled={atMax || busy}
+      disabled={atMax || busy || sleeping}
     >
       <span>🤗</span>
       <span className={styles.label}>Guilis</span>

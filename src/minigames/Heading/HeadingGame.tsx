@@ -7,6 +7,7 @@ const COLS         = 3;
 const BASE_FALL_MS = 1200;
 const MIN_FALL_MS  = 500;
 const SPEED_STEP   = 50;
+const JUMP_WINDOW  = 350;
 
 type Phase = 'playing' | 'missed' | 'win';
 
@@ -19,16 +20,15 @@ export function HeadingGame({ onComplete, onCancel, onPetReact }: MinigameProps)
   const [jumping,   setJumping]   = useState(false);
   const [flash,     setFlash]     = useState<'good' | 'bad' | null>(null);
 
+  // Refs indépendants du cycle de rendu React
   const playerColRef  = useRef(1);
   const scoreRef      = useRef(0);
-  const jumpRef       = useRef(false);
+  const jumpRef       = useRef(false);       // source of truth pour le saut
+  const jumpTimerRef  = useRef<ReturnType<typeof setTimeout> | null>(null);
   const rafRef        = useRef<number | null>(null);
   const doneRef       = useRef(false);
   const ballStartRef  = useRef<number>(0);
   const ballColRef    = useRef(1);
-
-  playerColRef.current = playerCol;
-  jumpRef.current      = jumping;
 
   function fallMs(s: number) {
     return Math.max(MIN_FALL_MS, BASE_FALL_MS - Math.floor(s / 4) * SPEED_STEP);
@@ -58,14 +58,18 @@ export function HeadingGame({ onComplete, onCancel, onPetReact }: MinigameProps)
       const inZone = y >= 0.72 && y < 0.95;
 
       if (jumpRef.current && inZone && playerColRef.current === ballColRef.current) {
+        // Succès : consommer le saut immédiatement via la ref
+        jumpRef.current = false;
+        if (jumpTimerRef.current !== null) { clearTimeout(jumpTimerRef.current); jumpTimerRef.current = null; }
+        setJumping(false);
+
         const newScore = scoreRef.current + 1;
         scoreRef.current = newScore;
         setScore(newScore);
-        setJumping(false);
-        jumpRef.current = false;
         setFlash('good');
         onPetReact?.('happy');
         setTimeout(() => setFlash(null), 200);
+
         if (newScore >= MAX_SCORE) {
           doneRef.current = true;
           setPhase('win');
@@ -92,21 +96,32 @@ export function HeadingGame({ onComplete, onCancel, onPetReact }: MinigameProps)
     }
 
     rafRef.current = requestAnimationFrame(loop);
-    return () => { if (rafRef.current) cancelAnimationFrame(rafRef.current); doneRef.current = true; };
+    return () => {
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+      doneRef.current = true;
+    };
   }, [phase, onComplete, onPetReact]);
 
   function doJump() {
-    if (phase !== 'playing') return;
-    setJumping(true);
+    if (phase !== 'playing' || jumpRef.current) return;
     jumpRef.current = true;
-    setTimeout(() => { setJumping(false); jumpRef.current = false; }, 350);
+    setJumping(true);
+    if (jumpTimerRef.current !== null) clearTimeout(jumpTimerRef.current);
+    jumpTimerRef.current = setTimeout(() => {
+      jumpRef.current = false;
+      setJumping(false);
+      jumpTimerRef.current = null;
+    }, JUMP_WINDOW);
   }
+
+  function moveLeft()  { setPlayerCol((c) => { const n = Math.max(0, c - 1);         playerColRef.current = n; return n; }); }
+  function moveRight() { setPlayerCol((c) => { const n = Math.min(COLS - 1, c + 1);  playerColRef.current = n; return n; }); }
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      if (e.key === 'ArrowLeft')  { e.preventDefault(); setPlayerCol((c) => { const n=Math.max(0,c-1); playerColRef.current=n; return n; }); }
-      if (e.key === 'ArrowRight') { e.preventDefault(); setPlayerCol((c) => { const n=Math.min(COLS-1,c+1); playerColRef.current=n; return n; }); }
-      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); doJump(); }
+      if (e.key === 'ArrowLeft')                  { e.preventDefault(); moveLeft();  }
+      if (e.key === 'ArrowRight')                 { e.preventDefault(); moveRight(); }
+      if (e.key === ' ' || e.key === 'Enter')     { e.preventDefault(); doJump();   }
     }
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -146,9 +161,9 @@ export function HeadingGame({ onComplete, onCancel, onPetReact }: MinigameProps)
 
       {!over && (
         <div className={styles.controls}>
-          <button className={styles.moveBtn} onPointerDown={() => setPlayerCol((c) => { const n=Math.max(0,c-1); playerColRef.current=n; return n; })}>◀</button>
+          <button className={styles.moveBtn} onPointerDown={moveLeft}>◀</button>
           <button className={styles.jumpBtn} onPointerDown={doJump}>⚽ Tête !</button>
-          <button className={styles.moveBtn} onPointerDown={() => setPlayerCol((c) => { const n=Math.min(COLS-1,c+1); playerColRef.current=n; return n; })}>▶</button>
+          <button className={styles.moveBtn} onPointerDown={moveRight}>▶</button>
         </div>
       )}
 

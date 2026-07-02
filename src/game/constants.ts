@@ -88,6 +88,8 @@ export const TREAT_HEALTH_PENALTY = 8;
 export const CLEAN_RESET_DIRT = 0;
 export const CUDDLE_LOVE_GAIN = 14;
 export const CUDDLE_HAPPINESS_GAIN = 6;
+/** Chaque bisou sur l'œuf avance l'éclosion de ce montant (ms de jeu). */
+export const CUDDLE_EGG_HATCH_BOOST_MS = 3 * MINUTE;
 export const HEAL_HEALTH_GAIN = 25;
 
 // ----- Saleté & maladie (aléatoire) ----------------------------------------

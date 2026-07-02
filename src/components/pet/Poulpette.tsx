@@ -147,8 +147,8 @@ function PoulpetteBase({ pet, size = 180 }: PoulpetteProps) {
         className={`${styles.petArea} ${eating ? styles.eating : cuddling ? styles.cuddling : styles[`anim-${emotion}`] ?? ''} ${dragOver ? styles.dragOver : ''}`}
         role="button"
         tabIndex={0}
-        onClick={(e) => spawnHeart(e.clientX, e.clientY)}
-        onTouchStart={(e) => { const t = e.touches[0]; if (t) spawnHeart(t.clientX, t.clientY); }}
+        onClick={(e) => { spawnHeart(e.clientX, e.clientY); if (pet.stage === 'egg') dispatch({ type: 'CUDDLE' }); }}
+        onTouchStart={(e) => { const t = e.touches[0]; if (t) { spawnHeart(t.clientX, t.clientY); if (pet.stage === 'egg') dispatch({ type: 'CUDDLE' }); } }}
         onDragOver={handlePetDragOver}
         onDragLeave={handlePetDragLeave}
         onDrop={handlePetDrop}

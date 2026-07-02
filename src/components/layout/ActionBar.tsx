@@ -37,7 +37,7 @@ export function ActionBar({ onOpenGames }: ActionBarProps) {
             <FeedMealButton />
             <FeedTreatButton />
             <SleepToggle />
-            <CuddleButton />
+            {!isEgg && <CuddleButton />}
             {canDiscipline && sulking && (
               <button
                 className={`${btnStyles.actionBtn} ${styles.disciplineBtn}`}
