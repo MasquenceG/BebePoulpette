@@ -1,6 +1,7 @@
 import type { MinigameDefinition } from './types';
 import { CoinFlipGame } from './CoinFlip/CoinFlipGame';
 import { MemoryMatchGame } from './MemoryMatch/MemoryMatchGame';
+import { GetGame } from './Get/GetGame';
 
 export const MINIGAMES: MinigameDefinition[] = [
   {
@@ -23,6 +24,17 @@ export const MINIGAMES: MinigameDefinition[] = [
       happiness: Math.round((score / maxScore) * 25),
       love: Math.round((score / maxScore) * 10),
       currency: score * 2,
+    }),
+  },
+  {
+    id: 'get',
+    name: 'Get ♪',
+    icon: '🎵',
+    Component: GetGame,
+    computeReward: ({ score, maxScore }) => ({
+      happiness: Math.round((score / maxScore) * 30),
+      love: score === maxScore ? 10 : Math.round((score / maxScore) * 5),
+      currency: score,
     }),
   },
 ];

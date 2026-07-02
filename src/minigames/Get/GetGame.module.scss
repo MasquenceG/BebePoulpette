@@ -1,0 +1,120 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.game {
+  @include flex-col;
+  align-items: center;
+  gap: $space-4;
+  width: 100%;
+}
+
+.score {
+  font-family: $font-pixel;
+  font-size: 11px;
+  color: $lcd-ink;
+}
+
+// ── Terrain ────────────────────────────────────────────────────────────────
+
+.field {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  width: min(240px, 72vw);
+  height: min(280px, 56vw);
+  border: 3px solid $lcd-ink;
+  border-radius: $radius-md;
+  background: $lcd-bg;
+  overflow: hidden;
+  transition: background 0.1s;
+}
+
+.flashGood { background: #c8e6c9; }
+.flashBad  { background: #ffcdd2; }
+
+.cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(26, 46, 10, 0.15);
+  font-size: clamp(20px, 6vw, 28px);
+  position: relative;
+}
+
+.captureRow {
+  background: rgba(26, 46, 10, 0.08);
+  border-top: 2px solid $lcd-ink;
+}
+
+.playerCell {
+  background: rgba(26, 46, 10, 0.18);
+}
+
+.note {
+  display: block;
+  animation: fall-in 0.12s ease-out;
+}
+
+.poop {
+  display: block;
+  animation: fall-in 0.12s ease-out;
+}
+
+.basket {
+  font-size: clamp(22px, 7vw, 32px);
+  display: block;
+}
+
+@keyframes fall-in {
+  from { transform: translateY(-60%) scale(0.6); opacity: 0; }
+  to   { transform: translateY(0)    scale(1);   opacity: 1; }
+}
+
+// ── Contrôles ─────────────────────────────────────────────────────────────
+
+.controls {
+  display: flex;
+  gap: $space-5;
+}
+
+.moveBtn {
+  @include tap-target;
+  font-family: $font-pixel;
+  font-size: 20px;
+  padding: $space-3 $space-6;
+  background: $lcd-ink;
+  color: $lcd-bg;
+  border-radius: $radius-md;
+  min-width: 80px;
+  transition: opacity 0.1s, transform 0.08s;
+
+  &:active { transform: scale(0.91); opacity: 0.8; }
+}
+
+// ── Résultat ──────────────────────────────────────────────────────────────
+
+.msg {
+  font-family: $font-pixel;
+  font-size: 14px;
+  text-align: center;
+  animation: pop-in 0.2s ease-out;
+}
+
+.win  { color: $color-health; }
+.lose { color: $color-danger; }
+
+@keyframes pop-in {
+  from { transform: scale(0.5); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+// ── Abandon ───────────────────────────────────────────────────────────────
+
+.cancel {
+  font-size: 10px;
+  font-family: $font-pixel;
+  color: $lcd-ink;
+  text-decoration: underline;
+  @include tap-target;
+  opacity: 0.6;
+}
