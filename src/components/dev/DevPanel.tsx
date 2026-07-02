@@ -93,15 +93,6 @@ export function DevPanel() {
               <button onClick={() => dispatch({ type: 'DEV_NEXT_STAGE' })}>⏩ Stade suivant</button>
               <button onClick={() => dispatch({ type: 'DEV_ADD_CURRENCY', amount: 50 })}>🪙 +50 pièces</button>
               <button onClick={() => dispatch({ type: 'DEV_ADD_CURRENCY', amount: 500 })}>🪙 +500 pièces</button>
-              <button onClick={() => dispatch({ type: 'DEV_GIVE_HAT', id: 'straw' })}>🎩 Chapeau paille</button>
-              <button onClick={() => dispatch({ type: 'DEV_GIVE_HAT', id: 'cowboy' })}>🤠 Chapeau cowboy</button>
-              <button onClick={() => dispatch({ type: 'DEV_GIVE_HAT', id: 'santa' })}>🎅 Chapeau Noël</button>
-              <button onClick={() => dispatch({ type: 'DEV_GIVE_HAT', id: 'pirate' })}>🏴‍☠️ Chapeau pirate</button>
-              <button onClick={() => dispatch({ type: 'EQUIP_HAT', id: null })}>❌ Retirer chapeau</button>
-              <button onClick={() => dispatch({ type: 'DEV_GIVE_COLOR', id: 'purple' })}>💜 Couleur violet</button>
-              <button onClick={() => dispatch({ type: 'DEV_GIVE_PLUSH', id: 'dragon' })}>🐲 Doudou dragon</button>
-              <button onClick={() => dispatch({ type: 'DEV_GIVE_TOY', id: 'guitar' })}>🎸 Jouet guitare</button>
-              <button onClick={() => dispatch({ type: 'DEV_GIVE_ADULT_ITEM', id: 'rocket' })}>🚀 Item adulte</button>
             </div>
           </section>
 

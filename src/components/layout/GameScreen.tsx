@@ -19,9 +19,10 @@ const STAGE_LABEL: Record<LifeStage, string> = {
 interface GameScreenProps {
   onOpenGames: () => void;
   onOpenShop: () => void;
+  onOpenRoom: () => void;
 }
 
-export function GameScreen({ onOpenGames, onOpenShop }: GameScreenProps) {
+export function GameScreen({ onOpenGames, onOpenShop, onOpenRoom }: GameScreenProps) {
   const { pet, currency } = useGameState();
 
   return (
@@ -48,6 +49,9 @@ export function GameScreen({ onOpenGames, onOpenShop }: GameScreenProps) {
       <ActionBar onOpenGames={onOpenGames} />
 
       <footer className={styles.footer}>
+        <button className={styles.roomBtn} onClick={onOpenRoom} title="Ma chambre">
+          🏠 Ma chambre
+        </button>
         <ResetButton />
       </footer>
     </div>

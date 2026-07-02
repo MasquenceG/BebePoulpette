@@ -1,0 +1,317 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// ── Backdrop ─────────────────────────────────────────────────────────────────
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 30, 45, 0);
+  z-index: 100;
+  transition: background 0.35s ease;
+  pointer-events: none;
+}
+
+.backdropVisible {
+  background: rgba(10, 30, 45, 0.55);
+  pointer-events: all;
+}
+
+// ── Drawer ───────────────────────────────────────────────────────────────────
+
+.drawer {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) translateY(100%);
+  width: 100%;
+  max-width: $app-max-width;
+  height: 78dvh;
+  border-radius: 28px 28px 0 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.38s cubic-bezier(0.32, 0.72, 0, 1);
+  box-shadow: 0 -8px 40px rgba(10, 30, 45, 0.35);
+  will-change: transform;
+}
+
+.drawerVisible {
+  transform: translateX(-50%) translateY(0);
+}
+
+// ── Thèmes par stade ─────────────────────────────────────────────────────────
+
+.stage_egg {
+  background: linear-gradient(180deg, #1a1a3e 0%, #2d1b69 50%, #0d0d1a 100%);
+  color: #e8e0ff;
+}
+
+.stage_baby {
+  background: linear-gradient(180deg, #ffeef8 0%, #fff0d4 60%, #f8e0ff 100%);
+  color: $color-ink;
+}
+
+.stage_child {
+  background: linear-gradient(180deg, #e8f4ff 0%, #fff8e8 60%, #e8ffe8 100%);
+  color: $color-ink;
+}
+
+.stage_teen {
+  background: linear-gradient(180deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  color: #e0e8ff;
+}
+
+.stage_adult {
+  background: linear-gradient(180deg, #f5f0e8 0%, #ede8d8 60%, #d8cfc0 100%);
+  color: $color-ink;
+}
+
+// ── Poignée ──────────────────────────────────────────────────────────────────
+
+.handle {
+  @include flex-center;
+  padding: $space-2;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.handleBar {
+  width: 44px;
+  height: 5px;
+  border-radius: $radius-pill;
+  background: currentColor;
+  opacity: 0.25;
+}
+
+// ── Titre ────────────────────────────────────────────────────────────────────
+
+.roomTitle {
+  text-align: center;
+  font-weight: 800;
+  font-size: 15px;
+  opacity: 0.8;
+  margin-bottom: $space-2;
+  flex-shrink: 0;
+}
+
+// ── Pièce principale ─────────────────────────────────────────────────────────
+
+.room {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  margin: 0 $space-3;
+  border-radius: $radius-lg $radius-lg 0 0;
+}
+
+// Papier peint selon stade
+.room_egg   { background: radial-gradient(ellipse at 50% 30%, #2d1b69 0%, #0d0d1a 100%); }
+.room_baby  { background: radial-gradient(ellipse at 50% 0%, #fff5f0 0%, #fde8ff 100%);
+              &::before { content: ''; position: absolute; inset: 0; background-image: repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(255,192,203,0.15) 40px, rgba(255,192,203,0.15) 41px), repeating-linear-gradient(180deg, transparent, transparent 40px, rgba(255,192,203,0.15) 40px, rgba(255,192,203,0.15) 41px); } }
+.room_child { background: radial-gradient(ellipse at 50% 0%, #f0f8ff 0%, #e8f8e8 100%);
+              &::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(100,180,255,0.12) 2px, transparent 2px); background-size: 28px 28px; } }
+.room_teen  { background: linear-gradient(180deg, #0d1117 0%, #1c2333 100%);
+              &::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(99,102,241,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(99,102,241,0.07) 1px, transparent 1px); background-size: 32px 32px; } }
+.room_adult { background: linear-gradient(180deg, #faf7f2 0%, #ede8d8 100%);
+              &::before { content: ''; position: absolute; inset: 0; background-image: repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(180,160,120,0.07) 20px, rgba(180,160,120,0.07) 21px); } }
+
+// ── Sol ──────────────────────────────────────────────────────────────────────
+
+.floor {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 22%;
+  z-index: 1;
+
+  .room_egg   & { background: linear-gradient(180deg, #0d0d2e, #050510); }
+  .room_baby  & { background: linear-gradient(180deg, #f5deb3, #e8c98a); }
+  .room_child & { background: linear-gradient(180deg, #d2b48c, #bc9a6a); }
+  .room_teen  & { background: linear-gradient(180deg, #0a0a0a, #1a1a1a); }
+  .room_adult & { background: linear-gradient(180deg, #8b7355, #6b5a40); }
+
+  // Reflet brillant
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.08) 50%, transparent 100%);
+  }
+}
+
+// ── Pieuvre dans la chambre ──────────────────────────────────────────────────
+
+.petInRoom {
+  position: absolute;
+  bottom: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 120px;
+  z-index: 10;
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,0.2));
+  animation: room-breathe 3s ease-in-out infinite;
+}
+
+@keyframes room-breathe {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(-6px); }
+}
+
+// ── Décor mural ──────────────────────────────────────────────────────────────
+
+.decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.decorItem {
+  position: absolute;
+  font-size: 22px;
+  animation: decor-float 4s ease-in-out infinite;
+
+  &:nth-child(2) { animation-delay: 0.8s; }
+  &:nth-child(3) { animation-delay: 1.4s; }
+  &:nth-child(4) { animation-delay: 0.4s; }
+  &:nth-child(5) { animation-delay: 1.8s; }
+}
+
+@keyframes decor-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%       { transform: translateY(-5px) rotate(3deg); }
+}
+
+// Meubles / décors fixes par stade
+.crib, .desk, .poster, .window {
+  position: absolute;
+  font-size: 36px;
+  bottom: 22%;
+  right: $space-3;
+  z-index: 3;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+}
+
+// ── Étagère chapeaux ─────────────────────────────────────────────────────────
+
+.hatShelf {
+  position: absolute;
+  top: 12%;
+  left: 4%;
+  right: 4%;
+  height: 56px;
+  z-index: 5;
+}
+
+.shelfBoard {
+  position: absolute;
+  bottom: 0;
+  left: -2%;
+  right: -2%;
+  height: 8px;
+  border-radius: 4px;
+  background: #8b6914;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.25);
+
+  .stage_teen &, .stage_adult & { background: #4a3728; }
+}
+
+.hatItem {
+  position: absolute;
+  bottom: 8px;
+  font-size: 28px;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,0.2));
+  transition: transform 0.2s;
+  animation: hat-sway 3.5s ease-in-out infinite;
+
+  &:nth-child(2) { animation-delay: 0.6s; }
+  &:nth-child(3) { animation-delay: 1.2s; }
+  &:nth-child(4) { animation-delay: 1.8s; }
+}
+
+.hatEquipped {
+  filter: drop-shadow(0 0 8px rgba(255, 200, 50, 0.8)) drop-shadow(0 2px 3px rgba(0,0,0,0.2));
+  transform: translateX(-50%) scale(1.18);
+}
+
+@keyframes hat-sway {
+  0%, 100% { transform: translateX(-50%) rotate(-2deg); }
+  50%       { transform: translateX(-50%) rotate(2deg); }
+}
+
+// ── Doudous ──────────────────────────────────────────────────────────────────
+
+.plushItem {
+  position: absolute;
+  font-size: 30px;
+  z-index: 6;
+  animation: plush-bounce 2.2s ease-in-out infinite;
+  filter: drop-shadow(0 3px 5px rgba(0,0,0,0.18));
+  cursor: default;
+}
+
+@keyframes plush-bounce {
+  0%, 100% { transform: translateY(0) rotate(-4deg) scale(1); }
+  40%       { transform: translateY(-8px) rotate(2deg) scale(1.05); }
+  70%       { transform: translateY(-3px) rotate(-1deg) scale(1.02); }
+}
+
+// ── Jouets ───────────────────────────────────────────────────────────────────
+
+.toyItem {
+  position: absolute;
+  font-size: 28px;
+  z-index: 6;
+  animation: toy-spin 4s ease-in-out infinite;
+  filter: drop-shadow(0 3px 5px rgba(0,0,0,0.18));
+}
+
+@keyframes toy-spin {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  25%       { transform: rotate(8deg) scale(1.06); }
+  75%       { transform: rotate(-8deg) scale(0.96); }
+}
+
+// ── Items adulte ──────────────────────────────────────────────────────────────
+
+.adultItem {
+  position: absolute;
+  font-size: 38px;
+  z-index: 6;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.25));
+  animation: adult-pulse 5s ease-in-out infinite;
+}
+
+@keyframes adult-pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.04); }
+}
+
+// ── Bouton fermer ─────────────────────────────────────────────────────────────
+
+.closeBtn {
+  @include tap-target;
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.55;
+  text-align: center;
+  padding: $space-2 $space-4 calc(#{$space-3} + env(safe-area-inset-bottom));
+  letter-spacing: 0.04em;
+
+  &:hover { opacity: 0.9; }
+}
+
+// ── Chambre vide ─────────────────────────────────────────────────────────────
+
+.emptyHint {
+  text-align: center;
+  font-size: 13px;
+  opacity: 0.55;
+  padding: $space-2 $space-5;
+  flex-shrink: 0;
+}

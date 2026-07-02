@@ -4,10 +4,11 @@ import { UiEventProvider } from '@/game/state/uiEvents';
 import { GameScreen } from '@/components/layout/GameScreen';
 import { GamesPage } from '@/components/minigames/GamesPage';
 import { ShopScreen } from '@/components/shop/ShopScreen';
+import { RoomDrawer } from '@/components/room/RoomDrawer';
 import { DevPanel } from '@/components/dev/DevPanel';
 import styles from '@/App.module.scss';
 
-type AppView = 'main' | 'games' | 'shop';
+type AppView = 'main' | 'games' | 'shop' | 'room';
 
 export default function App() {
   const [view, setView] = useState<AppView>('main');
@@ -16,9 +17,10 @@ export default function App() {
     <UiEventProvider>
       <GameProvider>
         <main className={styles.app}>
-          <GameScreen onOpenGames={() => setView('games')} onOpenShop={() => setView('shop')} />
+          <GameScreen onOpenGames={() => setView('games')} onOpenShop={() => setView('shop')} onOpenRoom={() => setView('room')} />
           {view === 'games' && <GamesPage onBack={() => setView('main')} />}
           {view === 'shop'  && <ShopScreen onClose={() => setView('main')} />}
+          {view === 'room'  && <RoomDrawer onClose={() => setView('main')} />}
           <DevPanel />
         </main>
       </GameProvider>
