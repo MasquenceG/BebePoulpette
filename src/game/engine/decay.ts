@@ -2,8 +2,6 @@
 // Fonctions PURES : (pet, Δms de jeu) → pet. Pas d'effet de bord, pas de Date.
 import {
   DECAY_PER_HOUR,
-  DIRT_DISCOMFORT,
-  DIRT_EVENT_AMOUNT,
   DIRT_EVENT_CHANCE_PER_HOUR,
   ENERGY_REGEN_PER_HOUR,
   HAPPINESS_PENALTY_PER_HOUR,
@@ -65,18 +63,31 @@ export function applyDecay(pet: PetState, gameElapsedMs: number, rng: Rng = Math
       : s.energy - DECAY_PER_HOUR.energyAwake * hours * mult,
   );
 
-  // --- Saleté : salissures aléatoires (sauf pendant le sommeil) ---
-  let dirt = pet.dirt;
-  if (!pet.isSleeping) {
-    const dirtEvents = rollEvents(DIRT_EVENT_CHANCE_PER_HOUR * hours, rng);
-    dirt = clampStat(pet.dirt + dirtEvents * DIRT_EVENT_AMOUNT);
+  // --- Cacas : apparition dans un slot libre aléatoire (max 3, sauf pendant le sommeil) ---
+  let poops = pet.poops;
+  if (!pet.isSleeping && poops.length < 3) {
+    const newPoops = rollEvents(DIRT_EVENT_CHANCE_PER_HOUR * hours, rng);
+    if (newPoops > 0) {
+      const allSlots = [0, 1, 2, 3, 4, 5, 6];
+      const freeSlots = allSlots.filter((s) => !poops.includes(s));
+      const toAdd = Math.min(newPoops, freeSlots.length, 3 - poops.length);
+      const picked: number[] = [];
+      const available = [...freeSlots];
+      for (let i = 0; i < toAdd; i++) {
+        const idx = Math.floor(rng() * available.length);
+        picked.push(available[idx]!);
+        available.splice(idx, 1);
+      }
+      poops = [...poops, ...picked];
+    }
   }
+  const dirtLevel = poops.length * 33; // équivalent pour les calculs de pénalité
 
   // --- Bonheur : base + pénalités selon les besoins négligés ---
   let happiness = s.happiness - DECAY_PER_HOUR.happiness * hours * mult * sleepFactor;
   if (s.hunger < LOW_THRESHOLD) happiness -= HAPPINESS_PENALTY_PER_HOUR.hungry * hours;
   if (s.energy < LOW_THRESHOLD) happiness -= HAPPINESS_PENALTY_PER_HOUR.tired * hours;
-  if (dirt > DIRT_DISCOMFORT) happiness -= HAPPINESS_PENALTY_PER_HOUR.dirty * hours;
+  if (dirtLevel > 60) happiness -= HAPPINESS_PENALTY_PER_HOUR.dirty * hours;
   if (pet.sickness) happiness -= HAPPINESS_PENALTY_PER_HOUR.sick * hours;
   happiness = clampStat(happiness);
 
@@ -84,7 +95,7 @@ export function applyDecay(pet: PetState, gameElapsedMs: number, rng: Rng = Math
   let healthDelta = 0;
   if (pet.sickness) healthDelta -= HEALTH_PENALTY_PER_HOUR.sick * hours;
   if (s.hunger < 10) healthDelta -= HEALTH_PENALTY_PER_HOUR.starving * hours;
-  if (dirt > 80) healthDelta -= HEALTH_PENALTY_PER_HOUR.filthy * hours;
+  if (dirtLevel > 80) healthDelta -= HEALTH_PENALTY_PER_HOUR.filthy * hours;
   if (healthDelta === 0 && s.hunger > LOW_THRESHOLD) {
     healthDelta += HEALTH_REGEN_PER_HOUR * hours;
   }
@@ -93,7 +104,7 @@ export function applyDecay(pet: PetState, gameElapsedMs: number, rng: Rng = Math
   // --- Maladie : déclenchement aléatoire si pas déjà malade et conditions mauvaises ---
   let sickness = pet.sickness;
   if (!sickness) {
-    const atRisk = health < LOW_THRESHOLD || hunger < LOW_THRESHOLD || dirt > 80;
+    const atRisk = health < LOW_THRESHOLD || hunger < LOW_THRESHOLD || dirtLevel > 80;
     if (atRisk && rollEvents(SICKNESS_CHANCE_PER_HOUR * hours, rng) > 0) {
       const kind = pickSickness(rng);
       sickness = { kind, dosesRequired: SICKNESS_DOSES[kind], dosesGiven: 0 };
@@ -107,5 +118,5 @@ export function applyDecay(pet: PetState, gameElapsedMs: number, rng: Rng = Math
   };
 
   const stats: Stats = { hunger, energy, happiness, love, health };
-  return { ...pet, stats, dirt, sickness, happinessAccum };
+  return { ...pet, stats, poops, sickness, happinessAccum };
 }

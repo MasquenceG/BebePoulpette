@@ -1,7 +1,6 @@
 // Reducer central — pur (hors RESET qui lit l'horloge). Toute la logique de
 // dégradation/évolution est déléguée aux fonctions du moteur (game/engine).
 import {
-  CLEAN_RESET_DIRT,
   HOUR,
   CUDDLE_HAPPINESS_GAIN,
   CUDDLE_LOVE_GAIN,
@@ -142,24 +141,22 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         ...state,
         pet: {
           ...state.pet,
-          dirt: CLEAN_RESET_DIRT,
+          poops: [],
           stats: addStats(state.pet.stats, { happiness: 4 }),
         },
       };
 
     case 'CLEAN_ONE': {
       if (state.pet.stage === 'egg') return state;
-      // Seuils d'apparition : index 0 → 30, 1 → 60, 2 → 90.
-      // Cliquer sur le caca d'index N fait passer dirt juste sous le seuil de ce caca.
-      const thresholds = [30, 60, 90];
-      const threshold = thresholds[action.index] ?? 30;
-      const newDirt = Math.min(state.pet.dirt, threshold - 1);
+      const remaining = state.pet.poops.filter((s) => s !== action.slot);
+      const cleaned = remaining.length < state.pet.poops.length;
+      if (!cleaned) return state;
       return {
         ...state,
         pet: {
           ...state.pet,
-          dirt: newDirt,
-          stats: addStats(state.pet.stats, { happiness: newDirt === 0 ? 4 : 1 }),
+          poops: remaining,
+          stats: addStats(state.pet.stats, { happiness: remaining.length === 0 ? 4 : 1 }),
         },
       };
     }
@@ -197,9 +194,14 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     case 'DEV_SET_TIMESCALE':
       return { ...state, timeScale: Math.max(1, action.scale) };
 
-    case 'DEV_ADD_DIRT':
+    case 'DEV_ADD_DIRT': {
       if (state.pet.stage === 'egg') return state;
-      return { ...state, pet: { ...state.pet, dirt: Math.min(100, state.pet.dirt + 40) } };
+      const allSlots = [0, 1, 2, 3, 4, 5, 6];
+      const free = allSlots.filter((s) => !state.pet.poops.includes(s));
+      if (free.length === 0 || state.pet.poops.length >= 3) return state;
+      const slot = free[Math.floor(Math.random() * free.length)]!;
+      return { ...state, pet: { ...state.pet, poops: [...state.pet.poops, slot] } };
+    }
 
     case 'DEV_ADD_SICKNESS':
       if (state.pet.stage === 'egg') return state;
@@ -226,7 +228,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         pet: {
           ...state.pet,
           stats: { hunger: 100, energy: 100, happiness: 100, love: 100, health: 100 },
-          dirt: 0,
+          poops: [],
           sickness: null,
         },
       };
@@ -251,7 +253,9 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
 
     case 'DEV_SET_STAT': {
       if (action.stat === 'dirt') {
-        return { ...state, pet: { ...state.pet, dirt: action.value } };
+        // Convertit 0–100 en 0–3 cacas dans des slots fixes
+        const count = Math.round((action.value / 100) * 3);
+        return { ...state, pet: { ...state.pet, poops: [0, 1, 2].slice(0, count) } };
       }
       return {
         ...state,

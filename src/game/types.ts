@@ -57,8 +57,8 @@ export interface PetState {
   stageAgeMs: number;
   stats: Stats;
   isSleeping: boolean;
-  /** Saleté : 0 propre → 100 très sale. */
-  dirt: number;
+  /** Slots de caca occupés (valeurs 0–6 parmi 7 emplacements fixes dans la scène). */
+  poops: number[];
   sickness: Sickness | null;
   happinessAccum: HappinessAccum;
   /** Qualité d'évolution cumulée (détermine le variant adulte). */

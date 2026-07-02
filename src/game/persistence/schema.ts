@@ -17,8 +17,12 @@ export function migrate(raw: unknown): GameState | null {
   if (typeof raw.version !== 'number') return null;
   if (!isObject(raw.pet) || !isObject((raw.pet as Record<string, unknown>).stats)) return null;
 
-  // v1 : pas encore de migration de forme. Versions futures : transformer ici.
-  // (Le cast reste sûr car la forme a été vérifiée a minima ci-dessus.)
-  const state = raw as unknown as GameState;
-  return { ...state, version: SAVE_VERSION };
+  const state = raw as unknown as GameState & { pet: { dirt?: number; poops?: number[] } };
+  // Migration dirt → poops
+  const pet = state.pet;
+  if (!Array.isArray(pet.poops)) {
+    const dirtLevel = typeof pet.dirt === 'number' ? pet.dirt : 0;
+    pet.poops = dirtLevel >= 90 ? [0, 1, 2] : dirtLevel >= 60 ? [0, 1] : dirtLevel >= 30 ? [0] : [];
+  }
+  return { ...state, version: SAVE_VERSION } as GameState;
 }

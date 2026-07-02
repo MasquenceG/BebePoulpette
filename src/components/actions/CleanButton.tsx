@@ -4,7 +4,7 @@ import styles from './ActionButton.module.scss';
 export function CleanButton() {
   const dispatch = useGameDispatch();
   const { pet } = useGameState();
-  const dirty = pet.dirt > 30;
+  const dirty = pet.poops.length > 0;
 
   return (
     <button

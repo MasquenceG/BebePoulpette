@@ -30,7 +30,7 @@ export function GameScreen() {
         <SleepOverlay />
         <div className={styles.badges}>
             {pet.isSleeping && <span className={styles.badge}>💤</span>}
-            {pet.dirt > 60 && <span className={styles.badge}>🧹</span>}
+            {pet.poops.length > 0 && <span className={styles.badge}>🧹</span>}
             {pet.sickness && <span className={styles.badge}>🤒</span>}
           </div>
           <Poulpette pet={pet} size={180} />

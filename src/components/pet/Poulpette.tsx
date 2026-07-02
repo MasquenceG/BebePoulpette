@@ -11,12 +11,16 @@ import heartStyles from './HeartBurst.module.scss';
 
 const HEART_EMOJIS = ['❤️', '🧡', '💛', '💚', '💙', '💜', '🩷', '🩵', '🤍', '💕', '💗', '💓', '💞', '💝', '😘', '🥰', '😍', '💋'];
 
-// Positions fixes des cacas : bords de la zone, jamais au centre où vit la pieuvre.
-const POOP_POSITIONS = [
-  { left: '4%',  bottom: '8%'  },
-  { right: '4%', bottom: '12%' },
-  { left: '10%', bottom: '30%' },
-] as const;
+// 7 positions fixes pour les cacas — bords et coins, jamais au centre (pieuvre).
+const POOP_SLOTS: React.CSSProperties[] = [
+  { left: '4%',  bottom: '6%'  },
+  { right: '4%', bottom: '8%'  },
+  { left: '6%',  bottom: '35%' },
+  { right: '5%', bottom: '30%' },
+  { left: '12%', top: '10%'    },
+  { right: '10%',top: '12%'    },
+  { left: '42%', bottom: '4%'  },
+];
 
 interface Particle { id: number; emoji: string; x: number; y: number; rotate: number }
 let _id = 0;
@@ -76,10 +80,9 @@ function PoulpetteBase({ pet, size = 180 }: PoulpetteProps) {
     setTimeout(() => setParticles((p) => p.filter((h) => h.id !== id)), 900);
   }
 
-  function handlePoopClick(e: React.MouseEvent | React.TouchEvent, index: number) {
+  function handlePoopClick(e: React.MouseEvent | React.TouchEvent, slot: number) {
     e.stopPropagation();
-    // Chaque caca nettoyé retire ~35 de saleté (DIRT_EVENT_AMOUNT)
-    dispatch({ type: 'CLEAN_ONE', index });
+    dispatch({ type: 'CLEAN_ONE', slot });
   }
 
   // Drag-and-drop médicament → pieuvre (HTML5 DnD + fallback touch)
@@ -123,7 +126,6 @@ function PoulpetteBase({ pet, size = 180 }: PoulpetteProps) {
     touchStartPos.current = null;
   }
 
-  const poopCount = pet.dirt >= 90 ? 3 : pet.dirt >= 60 ? 2 : pet.dirt >= 30 ? 1 : 0;
 
   return (
     <div
@@ -168,14 +170,14 @@ function PoulpetteBase({ pet, size = 180 }: PoulpetteProps) {
         </span>
       ))}
 
-      {/* Cacas cliquables */}
-      {poopCount > 0 && POOP_POSITIONS.slice(0, poopCount).map((pos, i) => (
+      {/* Cacas cliquables — un par slot occupé */}
+      {pet.poops.map((slot) => (
         <button
-          key={i}
+          key={slot}
           className={styles.poop}
-          style={{ ...pos, animationDelay: `${i * 0.7}s` }}
-          onClick={(e) => handlePoopClick(e, i)}
-          onTouchEnd={(e) => handlePoopClick(e, i)}
+          style={{ ...POOP_SLOTS[slot], animationDelay: `${slot * 0.3}s` }}
+          onClick={(e) => handlePoopClick(e, slot)}
+          onTouchEnd={(e) => handlePoopClick(e, slot)}
           aria-label="Nettoyer"
         >
           💩

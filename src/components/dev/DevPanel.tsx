@@ -44,7 +44,7 @@ export function DevPanel() {
             <dl className={styles.debug}>
               <div><dt>Stade</dt><dd>{pet.stage}</dd></div>
               <div><dt>Âge</dt><dd>{(pet.ageMs / 3_600_000).toFixed(2)} h</dd></div>
-              <div><dt>Saleté</dt><dd>{Math.round(pet.dirt)}</dd></div>
+              <div><dt>Cacas</dt><dd>{pet.poops.length}/3 (slots: {pet.poops.join(', ') || '—'})</dd></div>
               <div><dt>Maladie</dt><dd>{pet.sickness ? `${pet.sickness.kind} ${pet.sickness.dosesGiven}/${pet.sickness.dosesRequired}` : '—'}</dd></div>
               <div><dt>Évolution</dt><dd>{pet.evolutionScore.toFixed(0)}</dd></div>
               <div><dt>Monnaie</dt><dd>{state.currency} 🪙</dd></div>
@@ -62,7 +62,7 @@ export function DevPanel() {
                 { stat: 'happiness', label: '😊 Bonheur', val: pet.stats.happiness },
                 { stat: 'love',      label: '❤️ Amour',   val: pet.stats.love      },
                 { stat: 'health',    label: '💚 Santé',   val: pet.stats.health    },
-                { stat: 'dirt',      label: '💩 Saleté',  val: pet.dirt            },
+                { stat: 'dirt',      label: '💩 Cacas',   val: pet.poops.length * 33 },
               ] as const).map(({ stat, label, val }) => (
                 <label key={stat} className={styles.sliderRow}>
                   <span className={styles.sliderLabel}>{label}</span>

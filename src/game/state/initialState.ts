@@ -10,7 +10,7 @@ export function createInitialPet(): PetState {
     stageAgeMs: 0,
     stats: { ...INITIAL_STATS },
     isSleeping: false,
-    dirt: 0,
+    poops: [],
     sickness: null,
     happinessAccum: { sum: 0, samples: 0 },
     evolutionScore: 0,
