@@ -7,7 +7,7 @@ type Phase = 'pick' | 'flipping' | 'result';
 
 const ROUNDS = 3;
 
-export function CoinFlipGame({ onComplete, onCancel }: MinigameProps) {
+export function CoinFlipGame({ onComplete, onCancel, onPetReact }: MinigameProps) {
   const [round, setRound] = useState(1);
   const [wins, setWins] = useState(0);
   const [phase, setPhase] = useState<Phase>('pick');
@@ -17,6 +17,7 @@ export function CoinFlipGame({ onComplete, onCancel }: MinigameProps) {
   function flip(picked: Choice) {
     setChoice(picked);
     setPhase('flipping');
+    onPetReact?.('neutral');
 
     setTimeout(() => {
       const outcome: Choice = Math.random() < 0.5 ? 'heads' : 'tails';
@@ -25,6 +26,7 @@ export function CoinFlipGame({ onComplete, onCancel }: MinigameProps) {
       setPhase('result');
       const newWins = wins + (won ? 1 : 0);
       setWins(newWins);
+      onPetReact?.(won ? 'happy' : 'sad');
 
       if (round >= ROUNDS) {
         setTimeout(() => onComplete({ score: newWins, maxScore: ROUNDS }), 1200);

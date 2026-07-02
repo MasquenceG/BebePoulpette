@@ -16,7 +16,11 @@ const STAGE_LABEL: Record<LifeStage, string> = {
   adult: 'Adulte',
 };
 
-export function GameScreen() {
+interface GameScreenProps {
+  onOpenGames: () => void;
+}
+
+export function GameScreen({ onOpenGames }: GameScreenProps) {
   const { pet, currency } = useGameState();
 
   return (
@@ -40,7 +44,7 @@ export function GameScreen() {
 
       <EventBanner />
 
-      <ActionBar />
+      <ActionBar onOpenGames={onOpenGames} />
 
       <footer className={styles.footer}>
         <ResetButton />

@@ -16,7 +16,7 @@ function buildDeck(): Card[] {
   return pairs.map((symbol, id) => ({ id, symbol, flipped: false, matched: false }));
 }
 
-export function MemoryMatchGame({ onComplete, onCancel }: MinigameProps) {
+export function MemoryMatchGame({ onComplete, onCancel, onPetReact }: MinigameProps) {
   const [cards, setCards] = useState<Card[]>(buildDeck);
   const [selected, setSelected] = useState<number[]>([]);
   const [locked, setLocked] = useState(false);
@@ -26,9 +26,10 @@ export function MemoryMatchGame({ onComplete, onCancel }: MinigameProps) {
 
   const checkComplete = useCallback((matchedPairs: number) => {
     if (matchedPairs >= MAX_PAIRS) {
+      onPetReact?.('love');
       setTimeout(() => onComplete({ score: matchedPairs, maxScore: MAX_PAIRS }), 600);
     }
-  }, [MAX_PAIRS, onComplete]);
+  }, [MAX_PAIRS, onComplete, onPetReact]);
 
   useEffect(() => {
     if (selected.length !== 2) return;
@@ -47,8 +48,10 @@ export function MemoryMatchGame({ onComplete, onCancel }: MinigameProps) {
       setPairs(newPairs);
       setSelected([]);
       setLocked(false);
+      onPetReact?.('happy');
       checkComplete(newPairs);
     } else {
+      onPetReact?.('sad');
       setTimeout(() => {
         setCards((cs) =>
           cs.map((c) => (c.id === a || c.id === b ? { ...c, flipped: false } : c)),

@@ -4,11 +4,15 @@ import { useNeglectCheck } from '@/hooks/useNeglectCheck';
 import { FeedMealButton, FeedTreatButton } from '@/components/actions/FeedMenu';
 import { SleepToggle } from '@/components/actions/SleepToggle';
 import { CuddleButton } from '@/components/actions/CuddleButton';
-import { MinigameHost } from '@/components/minigames/MinigameHost';
 import { EventToast } from '@/components/events/EventToast';
 import styles from './ActionBar.module.scss';
+import btnStyles from '@/components/actions/ActionButton.module.scss';
 
-export function ActionBar() {
+interface ActionBarProps {
+  onOpenGames: () => void;
+}
+
+export function ActionBar({ onOpenGames }: ActionBarProps) {
   const state = useGameState();
   const [toast, setToast] = useState<string | null>(null);
 
@@ -30,7 +34,14 @@ export function ActionBar() {
             <FeedTreatButton />
             <SleepToggle />
             <CuddleButton />
-            <MinigameHost />
+            <button
+              className={btnStyles.actionBtn}
+              onClick={onOpenGames}
+              title="Mini-jeux"
+            >
+              <span>🎮</span>
+              <span className={btnStyles.label}>Jeux</span>
+            </button>
           </>
         )}
       </nav>

@@ -115,4 +115,6 @@ export interface MinigameReward {
 export interface MinigameProps {
   onComplete: (result: MinigameResult) => void;
   onCancel: () => void;
+  /** Déclenche une réaction faciale de bebePoulpette (optionnel). */
+  onPetReact?: (emotion: 'happy' | 'sad' | 'love' | 'neutral' | 'hungry') => void;
 }
