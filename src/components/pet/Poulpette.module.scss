@@ -80,6 +80,38 @@
   &:active { transform: scale(0.85); }
 }
 
+// Animation mâchage
+.eating {
+  animation: eat-bounce 0.5s ease-in-out;
+}
+
+// Animation câlin — gonfle de bonheur
+.cuddling {
+  animation: cuddle-pulse 0.4s ease-in-out 3;
+}
+
+// Cœurs qui éclatent autour pendant le câlin
+.cuddleHeart {
+  position: absolute;
+  font-size: 20px;
+  line-height: 1;
+  pointer-events: none;
+  animation: cuddle-heart 0.9s ease-out forwards;
+}
+
+// Nourriture qui glisse vers la pieuvre
+.foodAnim {
+  position: absolute;
+  right: 10%;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 34px;
+  line-height: 1;
+  pointer-events: none;
+  z-index: 5;
+  animation: food-slide 0.65s ease-in-out forwards;
+}
+
 // Médicament — draggable, positionné en haut à droite de la scène
 .medicine {
   position: absolute;

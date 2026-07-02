@@ -176,18 +176,47 @@ function Eyes({ emotion }: { emotion: Emotion }) {
   }
 }
 
-export function Face({ emotion }: { emotion: Emotion }) {
-  const showBlush = emotion === 'happy' || emotion === 'love';
+function EatingMouth() {
+  return (
+    <g>
+      {/* Bouche grande ouverte — animation open/close via CSS */}
+      <style>{`
+        @keyframes chomp {
+          0%, 100% { ry: 11; }
+          40%       { ry: 4;  }
+          70%       { ry: 13; }
+        }
+        .chomp-mouth { animation: chomp 0.25s ease-in-out 2; }
+      `}</style>
+      <ellipse className="chomp-mouth" cx={100} cy={MOUTH_Y + 2} rx={10} ry={11} fill={INK} />
+      <ellipse cx={100} cy={MOUTH_Y - 2} rx={9} ry={4} fill="#cc2255" />
+    </g>
+  );
+}
+
+export function Face({ emotion, eating = false, cuddling = false }: { emotion: Emotion; eating?: boolean; cuddling?: boolean }) {
+  const showBlush = emotion === 'happy' || emotion === 'love' || eating || cuddling;
+  const blushSize = cuddling ? 13 : 8;
+  const blushOpacity = cuddling ? 0.75 : 0.55;
+
+  let eyes: Emotion = emotion;
+  if (eating) eyes = 'happy';
+  if (cuddling) eyes = 'love';
+
   return (
     <g>
       {showBlush && (
         <>
-          <circle cx={62} cy={100} r={8} fill={BLUSH} opacity={0.55} />
-          <circle cx={138} cy={100} r={8} fill={BLUSH} opacity={0.55} />
+          <circle cx={62} cy={100} r={blushSize} fill={BLUSH} opacity={blushOpacity} />
+          <circle cx={138} cy={100} r={blushSize} fill={BLUSH} opacity={blushOpacity} />
         </>
       )}
-      <Eyes emotion={emotion} />
-      <Mouth emotion={emotion} />
+      <Eyes emotion={eyes} />
+      {eating
+        ? <EatingMouth />
+        : cuddling
+          ? <path d={`M82 ${MOUTH_Y} q18 20 36 0`} stroke={INK} strokeWidth={3} fill="none" strokeLinecap="round" />
+          : <Mouth emotion={emotion} />}
     </g>
   );
 }

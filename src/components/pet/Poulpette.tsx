@@ -1,7 +1,8 @@
-import { memo, useRef, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import { deriveEmotion } from '@/game/engine/mood';
 import { getEvolutionTier } from '@/game/engine/evolution';
 import { useGameDispatch } from '@/hooks/useGame';
+import { useUiEventSubscriber } from '@/game/state/uiEvents';
 import type { PetState } from '@/game/types';
 import { EggSvg } from './svg/EggSvg';
 import { OctopusSvg } from './svg/OctopusSvg';
@@ -25,6 +26,15 @@ interface PoulpetteProps {
   size?: number;
 }
 
+type FeedAnim = { id: number; emoji: string } | null;
+
+// Cœurs fixes qui éclatent autour de la pieuvre pendant le câlin
+const CUDDLE_HEART_POSITIONS = [
+  { x: 15, y: 20 }, { x: 80, y: 10 }, { x: 50, y: 5  },
+  { x: 5,  y: 55 }, { x: 90, y: 40 }, { x: 70, y: 70 },
+  { x: 20, y: 80 }, { x: 60, y: 85 },
+];
+
 function PoulpetteBase({ pet, size = 180 }: PoulpetteProps) {
   const emotion = deriveEmotion(pet);
   const tier = getEvolutionTier(pet.evolutionScore);
@@ -32,7 +42,27 @@ function PoulpetteBase({ pet, size = 180 }: PoulpetteProps) {
   const petRef = useRef<HTMLDivElement>(null);
   const [particles, setParticles] = useState<Particle[]>([]);
   const [dragOver, setDragOver] = useState(false);
+  const [feedAnim, setFeedAnim] = useState<FeedAnim>(null);
+  const [eating, setEating] = useState(false);
+  const [cuddling, setCuddling] = useState(false);
   const dispatch = useGameDispatch();
+  const subscribe = useUiEventSubscriber();
+
+  useEffect(() => {
+    return subscribe((event) => {
+      if (event === 'feed-meal' || event === 'feed-treat') {
+        const emoji = event === 'feed-meal' ? '🥘' : '🍬';
+        const id = _id++;
+        setFeedAnim({ id, emoji });
+        setTimeout(() => { setFeedAnim(null); setEating(true); }, 600);
+        setTimeout(() => setEating(false), 1100);
+      }
+      if (event === 'cuddle') {
+        setCuddling(true);
+        setTimeout(() => setCuddling(false), 1200);
+      }
+    });
+  }, [subscribe]);
 
   function spawnHeart(clientX: number, clientY: number) {
     const rect = wrapperRef.current?.getBoundingClientRect();
@@ -102,10 +132,17 @@ function PoulpetteBase({ pet, size = 180 }: PoulpetteProps) {
       style={{ width: size, height: size }}
       aria-label={`bebePoulpette — ${pet.stage} — ${emotion}`}
     >
+      {/* Nourriture animée */}
+      {feedAnim && (
+        <span key={feedAnim.id} className={styles.foodAnim} aria-hidden="true">
+          {feedAnim.emoji}
+        </span>
+      )}
+
       {/* Bebepoulpette — drop target pour le médicament */}
       <div
         ref={petRef}
-        className={`${styles.petArea} ${styles[`anim-${emotion}`] ?? ''} ${dragOver ? styles.dragOver : ''}`}
+        className={`${styles.petArea} ${eating ? styles.eating : cuddling ? styles.cuddling : styles[`anim-${emotion}`] ?? ''} ${dragOver ? styles.dragOver : ''}`}
         role="button"
         tabIndex={0}
         onClick={(e) => spawnHeart(e.clientX, e.clientY)}
@@ -114,8 +151,22 @@ function PoulpetteBase({ pet, size = 180 }: PoulpetteProps) {
         onDragLeave={handlePetDragLeave}
         onDrop={handlePetDrop}
       >
-        {pet.stage === 'egg' ? <EggSvg /> : <OctopusSvg emotion={emotion} stage={pet.stage} tier={tier} />}
+        {pet.stage === 'egg'
+          ? <EggSvg />
+          : <OctopusSvg emotion={emotion} stage={pet.stage} tier={tier} eating={eating} cuddling={cuddling} />}
       </div>
+
+      {/* Cœurs câlin */}
+      {cuddling && CUDDLE_HEART_POSITIONS.map((pos, i) => (
+        <span
+          key={i}
+          className={styles.cuddleHeart}
+          style={{ left: `${pos.x}%`, top: `${pos.y}%`, animationDelay: `${i * 0.08}s` }}
+          aria-hidden="true"
+        >
+          {['❤️','💕','💗','💖','💝','🩷'][i % 6]}
+        </span>
+      ))}
 
       {/* Cacas cliquables */}
       {poopCount > 0 && POOP_POSITIONS.slice(0, poopCount).map((pos, i) => (

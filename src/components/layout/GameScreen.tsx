@@ -20,17 +20,15 @@ export function GameScreen() {
   const { pet, currency } = useGameState();
 
   return (
-    <>
-      <SleepOverlay />
+    <div className={styles.screen}>
+      <header className={styles.topBar}>
+        <span className={styles.stage}>{STAGE_LABEL[pet.stage]}</span>
+        <span className={styles.coins}>🪙 {currency}</span>
+      </header>
 
-      <div className={styles.screen}>
-        <header className={styles.topBar}>
-          <span className={styles.stage}>{STAGE_LABEL[pet.stage]}</span>
-          <span className={styles.coins}>🪙 {currency}</span>
-        </header>
-
-        <div className={styles.stageArea}>
-          <div className={styles.badges}>
+      <div className={styles.stageArea}>
+        <SleepOverlay />
+        <div className={styles.badges}>
             {pet.isSleeping && <span className={styles.badge}>💤</span>}
             {pet.dirt > 60 && <span className={styles.badge}>🧹</span>}
             {pet.sickness && <span className={styles.badge}>🤒</span>}
@@ -38,16 +36,15 @@ export function GameScreen() {
           <Poulpette pet={pet} size={180} />
         </div>
 
-        <StatsPanel />
+      <StatsPanel />
 
-        <EventBanner />
+      <EventBanner />
 
-        <ActionBar />
+      <ActionBar />
 
-        <footer className={styles.footer}>
-          <ResetButton />
-        </footer>
-      </div>
-    </>
+      <footer className={styles.footer}>
+        <ResetButton />
+      </footer>
+    </div>
   );
 }

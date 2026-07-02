@@ -67,3 +67,36 @@
     transform: translateY(2px) rotate(2deg);
   }
 }
+
+// Câlin — gonfle de bonheur
+@keyframes cuddle-pulse {
+  0%   { transform: scale(1);    }
+  35%  { transform: scale(1.14) rotate(-3deg); }
+  70%  { transform: scale(1.1)  rotate(3deg);  }
+  100% { transform: scale(1);    }
+}
+
+// Cœurs câlin qui montent et disparaissent
+@keyframes cuddle-heart {
+  0%   { transform: translateY(0)    scale(0.5); opacity: 1; }
+  60%  { transform: translateY(-40px) scale(1.1); opacity: 1; }
+  100% { transform: translateY(-70px) scale(0.8); opacity: 0; }
+}
+
+// Nourriture qui glisse de droite vers le centre
+@keyframes food-slide {
+  0%   { transform: translateX(120%) scale(1.1); opacity: 1; }
+  70%  { transform: translateX(0%)   scale(1);   opacity: 1; }
+  85%  { transform: translateX(-10%) scale(1.2); opacity: 0.6; }
+  100% { transform: translateX(0%)   scale(0);   opacity: 0; }
+}
+
+// Pieuvre qui "mâche" — bounce rapide
+@keyframes eat-bounce {
+  0%   { transform: scale(1);    }
+  20%  { transform: scale(1.12) translateY(-4px); }
+  45%  { transform: scale(0.92) translateY(2px);  }
+  65%  { transform: scale(1.06) translateY(-2px); }
+  85%  { transform: scale(0.97); }
+  100% { transform: scale(1);    }
+}

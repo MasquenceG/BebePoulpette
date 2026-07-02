@@ -7,6 +7,8 @@ interface OctopusSvgProps {
   emotion: Emotion;
   stage: LifeStage;
   tier: EvolutionTier;
+  eating?: boolean;
+  cuddling?: boolean;
 }
 
 // Couleurs selon la qualité d'évolution (adult uniquement, cosmétique).
@@ -64,7 +66,7 @@ const TENTACLE_ANGLES = [-75, -40, -10, 20, 55, 85, 115, 145];
 const TENTACLE_LENGTHS = [68, 72, 74, 72, 68, 62, 66, 70];
 const DELAYS = ['0s', '0.3s', '0.1s', '0.4s', '0.2s', '0.5s', '0.15s', '0.35s'];
 
-export function OctopusSvg({ emotion, stage, tier }: OctopusSvgProps) {
+export function OctopusSvg({ emotion, stage, tier, eating = false, cuddling = false }: OctopusSvgProps) {
   const colors = stage === 'adult' ? TIER_COLORS[tier] : TIER_COLORS.normal;
   const r = STAGE_RADIUS[stage];
   const bodyY = CY + 4;
@@ -116,7 +118,7 @@ export function OctopusSvg({ emotion, stage, tier }: OctopusSvgProps) {
       <circle cx={CX + r * 0.62} cy={bodyY + r * 0.15} r={r * 0.14} fill="#ff9eb5" opacity="0.6" />
 
       {/* Visage */}
-      <Face emotion={emotion} />
+      <Face emotion={emotion} eating={eating} cuddling={cuddling} />
     </svg>
   );
 }
