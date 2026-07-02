@@ -1,6 +1,16 @@
 @use 'variables' as *;
 @use 'mixins' as *;
 
+.disciplineBtn {
+  animation: discipline-pulse 0.9s ease-in-out infinite;
+  border: 2px solid $color-danger !important;
+}
+
+@keyframes discipline-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba($color-danger, 0.5); }
+  50%       { box-shadow: 0 0 0 6px rgba($color-danger, 0); }
+}
+
 .bar {
   display: flex;
   justify-content: center;

@@ -15,6 +15,8 @@ import {
   STAGE_DECAY_MULTIPLIER,
   STAT_MAX,
   STAT_MIN,
+  SULK_CHANCE_PER_HOUR,
+  SULK_COOLDOWN_MS,
 } from '@/game/constants';
 import type { PetState, SicknessKind, Stats } from '@/game/types';
 
@@ -117,6 +119,16 @@ export function applyDecay(pet: PetState, gameElapsedMs: number, rng: Rng = Math
     samples: pet.happinessAccum.samples + hours,
   };
 
+  // --- Ronchonnement : déclenché aléatoirement chez baby/child/teen ---
+  const canSulk = (pet.stage === 'baby' || pet.stage === 'child' || pet.stage === 'teen')
+    && !pet.isSleeping
+    && !pet.sulking
+    && (pet.lastSulkAtAge == null || pet.ageMs - pet.lastSulkAtAge >= SULK_COOLDOWN_MS);
+  const newSulkAtAge = pet.ageMs + gameElapsedMs;
+  const sulking = pet.sulking ||
+    (canSulk && rollEvents(SULK_CHANCE_PER_HOUR * hours, rng) > 0);
+  const lastSulkAtAge = sulking && !pet.sulking ? newSulkAtAge : pet.lastSulkAtAge;
+
   const stats: Stats = { hunger, energy, happiness, love, health };
-  return { ...pet, stats, poops, sickness, happinessAccum };
+  return { ...pet, stats, poops, sickness, happinessAccum, sulking, lastSulkAtAge };
 }

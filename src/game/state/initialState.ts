@@ -17,6 +17,8 @@ export function createInitialPet(): PetState {
     treatStreak: 0,
     lastTreatAtAge: null,
     lastNeglectWarnAt: null,
+    sulking: false,
+    lastSulkAtAge: null,
   };
 }
 

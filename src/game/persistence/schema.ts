@@ -17,12 +17,16 @@ export function migrate(raw: unknown): GameState | null {
   if (typeof raw.version !== 'number') return null;
   if (!isObject(raw.pet) || !isObject((raw.pet as Record<string, unknown>).stats)) return null;
 
-  const state = raw as unknown as GameState & { pet: { dirt?: number; poops?: number[] } };
+  type RawPet = Record<string, unknown>;
+  const state = raw as unknown as GameState;
+  const pet = state.pet as unknown as RawPet;
   // Migration dirt → poops
-  const pet = state.pet;
-  if (!Array.isArray(pet.poops)) {
-    const dirtLevel = typeof pet.dirt === 'number' ? pet.dirt : 0;
-    pet.poops = dirtLevel >= 90 ? [0, 1, 2] : dirtLevel >= 60 ? [0, 1] : dirtLevel >= 30 ? [0] : [];
+  if (!Array.isArray(pet['poops'])) {
+    const dirtLevel = typeof pet['dirt'] === 'number' ? pet['dirt'] : 0;
+    pet['poops'] = dirtLevel >= 90 ? [0, 1, 2] : dirtLevel >= 60 ? [0, 1] : dirtLevel >= 30 ? [0] : [];
   }
+  // Migration → sulking
+  if (typeof pet['sulking'] !== 'boolean') pet['sulking'] = false;
+  if (!('lastSulkAtAge' in pet)) pet['lastSulkAtAge'] = null;
   return { ...state, version: SAVE_VERSION } as GameState;
 }

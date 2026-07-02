@@ -11,6 +11,7 @@ export type GameAction =
   | { type: 'CLEAN_ONE'; slot: number }
   | { type: 'HEAL' }
   | { type: 'CUDDLE' }
+  | { type: 'DISCIPLINE' }
   | { type: 'MINIGAME_REWARD'; reward: MinigameReward }
   | { type: 'SPAWN_EVENT'; event: GameEvent }
   | { type: 'DISMISS_EVENT' }
@@ -21,5 +22,6 @@ export type GameAction =
   | { type: 'DEV_DRAIN_STATS' }
   | { type: 'DEV_FILL_STATS' }
   | { type: 'DEV_NEXT_STAGE' }
+  | { type: 'DEV_TRIGGER_SULK' }
   | { type: 'DEV_ADD_CURRENCY'; amount: number }
   | { type: 'DEV_SET_STAT'; stat: 'hunger' | 'energy' | 'happiness' | 'love' | 'health' | 'dirt'; value: number };

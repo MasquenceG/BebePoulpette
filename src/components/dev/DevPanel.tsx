@@ -46,6 +46,7 @@ export function DevPanel() {
               <div><dt>Âge</dt><dd>{(pet.ageMs / 3_600_000).toFixed(2)} h</dd></div>
               <div><dt>Cacas</dt><dd>{pet.poops.length}/3 (slots: {pet.poops.join(', ') || '—'})</dd></div>
               <div><dt>Maladie</dt><dd>{pet.sickness ? `${pet.sickness.kind} ${pet.sickness.dosesGiven}/${pet.sickness.dosesRequired}` : '—'}</dd></div>
+              <div><dt>Ronchon</dt><dd>{pet.sulking ? '😤 oui' : '—'}</dd></div>
               <div><dt>Évolution</dt><dd>{pet.evolutionScore.toFixed(0)}</dd></div>
               <div><dt>Monnaie</dt><dd>{state.currency} 🪙</dd></div>
               <div><dt>Bonheur moy.</dt><dd>{pet.happinessAccum.samples > 0 ? (pet.happinessAccum.sum / pet.happinessAccum.samples).toFixed(0) : '—'}</dd></div>
@@ -84,6 +85,7 @@ export function DevPanel() {
           <section className={styles.section}>
             <p className={styles.sectionLabel}>🎮 Actions</p>
             <div className={styles.actions}>
+              <button onClick={() => dispatch({ type: 'DEV_TRIGGER_SULK' })}>😤 Ronchonnement</button>
               <button onClick={() => dispatch({ type: 'DEV_ADD_DIRT' })}>💩 Ajouter caca</button>
               <button onClick={() => dispatch({ type: 'DEV_ADD_SICKNESS' })}>🤒 Rendre malade</button>
               <button onClick={() => dispatch({ type: 'DEV_DRAIN_STATS' })}>📉 Vider les jauges</button>

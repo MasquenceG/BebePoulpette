@@ -18,6 +18,7 @@ export function deriveEmotion(pet: PetState): Emotion {
   if (pet.stage === 'egg') return 'neutral';
   if (pet.isSleeping) return 'sleeping';
   if (wellbeing(pet) < DESPAIR_WELLBEING) return 'despair';
+  if (pet.sulking) return 'sulk';
   if (pet.sickness) return 'sick';
   if (pet.stats.hunger < LOW_THRESHOLD) return 'hungry';
   if (pet.poops.length >= 2) return 'dirty';

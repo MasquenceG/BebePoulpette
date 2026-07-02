@@ -42,6 +42,23 @@ function HeartEye({ x }: { x: number }) {
   );
 }
 
+function AngryEye({ x, side }: { x: number; side: 'left' | 'right' }) {
+  // Sourcil froncé vers le centre
+  const bx1 = side === 'left' ? x - 10 : x + 10;
+  const bx2 = side === 'left' ? x + 4  : x - 4;
+  const by1 = EYE_Y - 14;
+  const by2 = EYE_Y - 8;
+  return (
+    <g>
+      <ellipse cx={x} cy={EYE_Y} rx={9} ry={10} fill={WHITE} stroke={INK} strokeWidth={1.5} />
+      <circle cx={x} cy={EYE_Y + 2} r={4.6} fill={INK} />
+      <circle cx={x - 1.6} cy={EYE_Y} r={1.6} fill={WHITE} />
+      {/* sourcil diagonal vers le centre */}
+      <path d={`M${bx1} ${by1} L${bx2} ${by2}`} stroke={INK} strokeWidth={2.8} strokeLinecap="round" />
+    </g>
+  );
+}
+
 function SwirlEye({ x }: { x: number }) {
   return (
     <path
@@ -66,6 +83,17 @@ function Tear({ x }: { x: number }) {
 
 function Mouth({ emotion }: { emotion: Emotion }) {
   switch (emotion) {
+    case 'sulk':
+      // Bouche pincée — trait droit légèrement froncé
+      return (
+        <path
+          d={`M88 ${MOUTH_Y + 4} q12 -3 24 0`}
+          stroke={INK}
+          strokeWidth={3}
+          fill="none"
+          strokeLinecap="round"
+        />
+      );
     case 'happy':
     case 'love':
       return (
@@ -145,6 +173,13 @@ function Eyes({ emotion }: { emotion: Emotion }) {
         <>
           <SwirlEye x={LEFT} />
           <SwirlEye x={RIGHT} />
+        </>
+      );
+    case 'sulk':
+      return (
+        <>
+          <AngryEye x={LEFT} side="left" />
+          <AngryEye x={RIGHT} side="right" />
         </>
       );
     case 'sad':

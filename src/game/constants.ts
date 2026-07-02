@@ -106,6 +106,18 @@ export const OFFLINE_CAP_MS = 10 * HOUR;
 /** Paliers de bonheur moyen → qualité d'évolution. */
 export const EVOLUTION_HAPPINESS_TIERS = { good: 70, great: 88 } as const;
 
+// ----- Discipline -----------------------------------------------------------
+/** Probabilité par heure de jeu de ronchonner (baby/child/teen). */
+export const SULK_CHANCE_PER_HOUR = 0.25;
+/** Fenêtre minimale (ms de jeu) entre deux épisodes. */
+export const SULK_COOLDOWN_MS = 3 * HOUR;
+/** Discipline justifiée (sulking=true) → gains. */
+export const DISCIPLINE_HAPPINESS_GAIN = 10;
+export const DISCIPLINE_LOVE_GAIN = 5;
+/** Discipline injustifiée (sulking=false) → pertes. */
+export const DISCIPLINE_UNJUST_HAPPINESS_LOSS = 10;
+export const DISCIPLINE_UNJUST_LOVE_LOSS = 8;
+
 // ----- Tick ----------------------------------------------------------------
 /** Cadence du tick UI (le calcul reste basé sur le Δms réel). */
 export const TICK_INTERVAL_MS = 2 * SECOND;

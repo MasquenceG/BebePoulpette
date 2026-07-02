@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react';
-import { useGameState } from '@/hooks/useGame';
+import { useGameState, useGameDispatch } from '@/hooks/useGame';
 import { useNeglectCheck } from '@/hooks/useNeglectCheck';
 import { FeedMealButton, FeedTreatButton } from '@/components/actions/FeedMenu';
 import { SleepToggle } from '@/components/actions/SleepToggle';
@@ -14,12 +14,15 @@ interface ActionBarProps {
 
 export function ActionBar({ onOpenGames }: ActionBarProps) {
   const state = useGameState();
+  const dispatch = useGameDispatch();
   const [toast, setToast] = useState<string | null>(null);
 
   const handleWarn = useCallback((msg: string) => setToast(msg), []);
   useNeglectCheck(state, handleWarn);
 
   const sleeping = state.pet.isSleeping;
+  const { stage, sulking } = state.pet;
+  const canDiscipline = stage === 'baby' || stage === 'child' || stage === 'teen';
 
   return (
     <>
@@ -34,6 +37,16 @@ export function ActionBar({ onOpenGames }: ActionBarProps) {
             <FeedTreatButton />
             <SleepToggle />
             <CuddleButton />
+            {canDiscipline && sulking && (
+              <button
+                className={`${btnStyles.actionBtn} ${styles.disciplineBtn}`}
+                onClick={() => dispatch({ type: 'DISCIPLINE' })}
+                title="Discipline !"
+              >
+                <span>☝️</span>
+                <span className={btnStyles.label}>Gronder</span>
+              </button>
+            )}
             <button
               className={btnStyles.actionBtn}
               onClick={onOpenGames}

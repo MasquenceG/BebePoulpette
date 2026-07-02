@@ -4,6 +4,10 @@ import {
   HOUR,
   CUDDLE_HAPPINESS_GAIN,
   CUDDLE_LOVE_GAIN,
+  DISCIPLINE_HAPPINESS_GAIN,
+  DISCIPLINE_LOVE_GAIN,
+  DISCIPLINE_UNJUST_HAPPINESS_LOSS,
+  DISCIPLINE_UNJUST_LOVE_LOSS,
   FEED_MEAL_HUNGER,
   FEED_TREAT_HAPPINESS,
   FEED_TREAT_HUNGER,
@@ -178,6 +182,22 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         },
       };
 
+    case 'DISCIPLINE': {
+      if (state.pet.stage === 'egg' || state.pet.stage === 'adult') return state;
+      const justified = state.pet.sulking;
+      return {
+        ...state,
+        pet: {
+          ...state.pet,
+          sulking: false,
+          stats: addStats(state.pet.stats, justified
+            ? { happiness: DISCIPLINE_HAPPINESS_GAIN, love: DISCIPLINE_LOVE_GAIN }
+            : { happiness: -DISCIPLINE_UNJUST_HAPPINESS_LOSS, love: -DISCIPLINE_UNJUST_LOVE_LOSS }
+          ),
+        },
+      };
+    }
+
     case 'MINIGAME_REWARD':
       if (state.pet.stage === 'egg') return state;
       return applyReward(state, action.reward);
@@ -230,6 +250,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
           stats: { hunger: 100, energy: 100, happiness: 100, love: 100, health: 100 },
           poops: [],
           sickness: null,
+          sulking: false,
         },
       };
 
@@ -247,6 +268,10 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         },
       };
     }
+
+    case 'DEV_TRIGGER_SULK':
+      if (state.pet.stage === 'egg') return state;
+      return { ...state, pet: { ...state.pet, sulking: true } };
 
     case 'DEV_ADD_CURRENCY':
       return { ...state, currency: state.currency + action.amount };

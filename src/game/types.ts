@@ -32,6 +32,7 @@ export type Emotion =
   | 'hungry'
   | 'dirty'
   | 'love'
+  | 'sulk'    // ronchonnement — discipline nécessaire
   | 'despair'; // tristesse extrême (négligence prolongée) — réversible
 
 export type SicknessKind = 'cold' | 'tummy' | 'gloom';
@@ -69,6 +70,10 @@ export interface PetState {
   lastTreatAtAge: number | null;
   /** Dernier instant (ms réel) d'un avertissement de négligence. */
   lastNeglectWarnAt: number | null;
+  /** Bébé poulpette ronchonne — une discipline (baby/child/teen seulement) est nécessaire. */
+  sulking: boolean;
+  /** Dernier instant (ms de jeu) d'un épisode de ronchonnement. */
+  lastSulkAtAge: number | null;
 }
 
 export type EvolutionTier = 'normal' | 'good' | 'great';
