@@ -13,22 +13,26 @@ type Phase = 'playing' | 'missed' | 'win';
 
 export function HeadingGame({ onComplete, onCancel, onPetReact }: MinigameProps) {
   const [playerCol, setPlayerCol] = useState(1);
-  const [ballCol,   setBallCol]   = useState(1);
-  const [ballY,     setBallY]     = useState(0);
   const [score,     setScore]     = useState(0);
   const [phase,     setPhase]     = useState<Phase>('playing');
   const [jumping,   setJumping]   = useState(false);
   const [flash,     setFlash]     = useState<'good' | 'bad' | null>(null);
+  // ballCol en state uniquement pour le positionnement horizontal (ne change qu'au spawn)
+  const [ballCol,   setBallCol]   = useState(1);
 
-  // Refs indépendants du cycle de rendu React
+  // DOM ref pour mettre à jour la position verticale sans passer par React
+  const ballRef       = useRef<HTMLDivElement>(null);
+
   const playerColRef  = useRef(1);
   const scoreRef      = useRef(0);
-  const jumpRef       = useRef(false);       // source of truth pour le saut
+  const jumpRef       = useRef(false);
   const jumpTimerRef  = useRef<ReturnType<typeof setTimeout> | null>(null);
   const rafRef        = useRef<number | null>(null);
   const doneRef       = useRef(false);
   const ballStartRef  = useRef<number>(0);
   const ballColRef    = useRef(1);
+  // y courant en ref (pas de state) — lu par la boucle rAF
+  const ballYRef      = useRef(0);
 
   function fallMs(s: number) {
     return Math.max(MIN_FALL_MS, BASE_FALL_MS - Math.floor(s / 4) * SPEED_STEP);
@@ -36,16 +40,18 @@ export function HeadingGame({ onComplete, onCancel, onPetReact }: MinigameProps)
 
   function spawnBall(now: number) {
     const col = Math.floor(Math.random() * COLS);
-    setBallCol(col);
-    ballColRef.current = col;
+    ballColRef.current  = col;
     ballStartRef.current = now;
-    setBallY(0);
+    ballYRef.current    = 0;
+    setBallCol(col);
+    if (ballRef.current) ballRef.current.style.top = '0%';
   }
 
   useEffect(() => {
     if (phase !== 'playing') return;
     doneRef.current = false;
     ballStartRef.current = performance.now();
+    ballYRef.current = 0;
 
     function loop(now: number) {
       if (doneRef.current) return;
@@ -53,12 +59,16 @@ export function HeadingGame({ onComplete, onCancel, onPetReact }: MinigameProps)
       const fall    = fallMs(scoreRef.current);
       const elapsed = now - ballStartRef.current;
       const y       = Math.min(elapsed / fall, 1);
-      setBallY(y);
+      ballYRef.current = y;
+
+      // Mise à jour DOM directe — zéro re-render React
+      if (ballRef.current) {
+        ballRef.current.style.top = `${Math.min(y * 85, 85)}%`;
+      }
 
       const inZone = y >= 0.72 && y < 0.95;
 
       if (jumpRef.current && inZone && playerColRef.current === ballColRef.current) {
-        // Succès : consommer le saut immédiatement via la ref
         jumpRef.current = false;
         if (jumpTimerRef.current !== null) { clearTimeout(jumpTimerRef.current); jumpTimerRef.current = null; }
         setJumping(false);
@@ -114,14 +124,14 @@ export function HeadingGame({ onComplete, onCancel, onPetReact }: MinigameProps)
     }, JUMP_WINDOW);
   }
 
-  function moveLeft()  { setPlayerCol((c) => { const n = Math.max(0, c - 1);         playerColRef.current = n; return n; }); }
-  function moveRight() { setPlayerCol((c) => { const n = Math.min(COLS - 1, c + 1);  playerColRef.current = n; return n; }); }
+  function moveLeft()  { setPlayerCol((c) => { const n = Math.max(0, c - 1);        playerColRef.current = n; return n; }); }
+  function moveRight() { setPlayerCol((c) => { const n = Math.min(COLS - 1, c + 1); playerColRef.current = n; return n; }); }
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      if (e.key === 'ArrowLeft')                  { e.preventDefault(); moveLeft();  }
-      if (e.key === 'ArrowRight')                 { e.preventDefault(); moveRight(); }
-      if (e.key === ' ' || e.key === 'Enter')     { e.preventDefault(); doJump();   }
+      if (e.key === 'ArrowLeft')              { e.preventDefault(); moveLeft();  }
+      if (e.key === 'ArrowRight')             { e.preventDefault(); moveRight(); }
+      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); doJump();   }
     }
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -129,7 +139,6 @@ export function HeadingGame({ onComplete, onCancel, onPetReact }: MinigameProps)
 
   const over = phase !== 'playing';
   const won  = phase === 'win';
-  const ballTopPct = Math.min(ballY * 85, 85);
 
   return (
     <div className={styles.game}>
@@ -137,7 +146,11 @@ export function HeadingGame({ onComplete, onCancel, onPetReact }: MinigameProps)
 
       <div className={`${styles.field} ${flash === 'good' ? styles.flashGood : flash === 'bad' ? styles.flashBad : ''}`}>
         {!over && (
-          <div className={styles.ball} style={{ left: `${(ballCol / COLS) * 100 + 100 / COLS / 2}%`, top: `${ballTopPct}%` }}>
+          <div
+            ref={ballRef}
+            className={styles.ball}
+            style={{ left: `${(ballCol / COLS) * 100 + 100 / COLS / 2}%`, top: '0%' }}
+          >
             ⚽
           </div>
         )}

@@ -56,7 +56,7 @@ export const MINIGAMES: MinigameDefinition[] = [
   {
     id: 'flag',
     name: 'Flag !',
-    icon: '🚩',
+    icon: '🏴‍☠️',
     Component: FlagGame,
     computeReward: ({ score, maxScore }) => ({
       happiness: Math.round((score / maxScore) * 28),

@@ -262,7 +262,7 @@ export function FlagGame({ onComplete, onCancel, onPetReact }: MinigameProps) {
             onPointerDown={() => press('black')}
             aria-label="Drapeau noir"
           >
-            <span className={styles.btnFlag}>🚩</span>
+            <span className={styles.btnFlag}>🏴</span>
             <span className={styles.btnLabel}>NOIR (A)</span>
           </button>
           <button
