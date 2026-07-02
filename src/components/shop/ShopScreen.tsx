@@ -76,7 +76,7 @@ export function ShopScreen({ onClose }: Props) {
         {stage === 'baby' && (
           <section className={styles.section}>
             <p className={styles.sectionLabel}>🧸 Doudous</p>
-            <p className={styles.sectionHint}>Disparaissent à l'adolescence 💔</p>
+            <p className={styles.sectionHint}>Parce que chatChoux elle aime bien les doudous</p>
             <div className={styles.grid}>
               {SHOP_PLUSHES.map((p) => {
                 const owned     = ownedPlushes.includes(p.id);
@@ -102,7 +102,7 @@ export function ShopScreen({ onClose }: Props) {
         {(stage === 'child') && (
           <section className={styles.section}>
             <p className={styles.sectionLabel}>🎮 Jouets</p>
-            <p className={styles.sectionHint}>Disparaissent à l'âge adulte 🎓</p>
+            <p className={styles.sectionHint}>Y'a pas de lego c nul</p>
             <div className={styles.grid}>
               {SHOP_TOYS.map((t) => {
                 const owned     = ownedToys.includes(t.id);
