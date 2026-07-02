@@ -1,0 +1,226 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.game {
+  @include flex-col;
+  align-items: center;
+  gap: $space-3;
+  width: 100%;
+}
+
+// ── Header ─────────────────────────────────────────────────────────────────
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 $space-2;
+}
+
+.roundInfo,
+.winsInfo {
+  font-family: $font-pixel;
+  font-size: 9px;
+  color: $lcd-ink;
+}
+
+// ── Barre de temps ─────────────────────────────────────────────────────────
+
+.timerTrack {
+  width: 100%;
+  height: 8px;
+  background: $lcd-bg-dark;
+  border: 2px solid $lcd-ink;
+  border-radius: $radius-pill;
+  overflow: hidden;
+}
+
+.timerBar {
+  height: 100%;
+  background: $lcd-ink;
+  border-radius: $radius-pill;
+  transition: width 0.05s linear, background 0.2s;
+}
+
+.timerDanger {
+  background: $color-danger;
+}
+
+// ── Zone signal ─────────────────────────────────────────────────────────────
+
+.signalArea {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(220px, 70vw);
+  height: min(160px, 40vw);
+  border: 3px solid $lcd-ink;
+  border-radius: $radius-md;
+  background: $lcd-bg;
+  transition: background 0.15s;
+  position: relative;
+}
+
+.correct { background: #c8e6c9; }
+.wrong   { background: #ffcdd2; }
+
+// ── Countdown ─────────────────────────────────────────────────────────────
+
+.countdown {
+  font-family: $font-pixel;
+  font-size: 48px;
+  color: $lcd-ink;
+  animation: pop-in 0.25s ease-out;
+}
+
+.doneIcon {
+  font-size: 56px;
+  animation: pop-in 0.25s ease-out;
+}
+
+.resultIcon {
+  font-size: 52px;
+  animation: pop-in 0.18s ease-out;
+}
+
+@keyframes pop-in {
+  from { transform: scale(0.4); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+// ── Drapeaux SVG ─────────────────────────────────────────────────────────
+
+.flagDisplay {
+  display: flex;
+  gap: $space-5;
+  align-items: flex-end;
+  animation: flag-appear 0.15s ease-out;
+}
+
+@keyframes flag-appear {
+  from { transform: translateY(-12px) scale(0.8); opacity: 0; }
+  to   { transform: translateY(0)     scale(1);   opacity: 1; }
+}
+
+.fakeFlag {
+  opacity: 0.95;
+}
+
+.flag {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+}
+
+.flagPole {
+  width: 4px;
+  height: 80px;
+  background: $lcd-ink;
+  border-radius: 2px;
+}
+
+.flagCloth {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 44px;
+  height: 32px;
+  border-radius: 0 4px 4px 0;
+}
+
+.flagFakeSize .flagCloth {
+  // Faux drapeaux : tissu plus petit (signal visuel subtil)
+  width: 28px;
+  height: 20px;
+}
+
+.flagFakeSize .flagPole {
+  height: 52px;
+}
+
+.flagWhite .flagCloth {
+  background: $color-white;
+  border: 2px solid $lcd-ink;
+}
+
+.flagBlack .flagCloth {
+  background: $lcd-ink;
+}
+
+// ── Hint ──────────────────────────────────────────────────────────────────
+
+.hint {
+  font-family: $font-pixel;
+  font-size: 7px;
+  color: $lcd-ink;
+  text-align: center;
+  min-height: 18px;
+  animation: fade-in 0.1s ease;
+}
+
+.hintFake {
+  color: $color-danger;
+}
+
+// ── Boutons ───────────────────────────────────────────────────────────────
+
+.buttons {
+  display: flex;
+  gap: $space-2;
+  width: 100%;
+  justify-content: center;
+}
+
+.flagBtn {
+  @include tap-target;
+  @include flex-col;
+  align-items: center;
+  gap: 4px;
+  padding: $space-2 $space-3;
+  border-radius: $radius-md;
+  border: 2px solid $lcd-ink;
+  background: $lcd-bg-dark;
+  flex: 1;
+  max-width: 96px;
+  transition: transform 0.08s, background 0.1s;
+
+  &:active { transform: scale(0.91); background: $lcd-ink; color: $lcd-bg; }
+}
+
+.btnFlag  { font-size: 24px; line-height: 1; }
+.btnLabel {
+  font-family: $font-pixel;
+  font-size: 6px;
+  color: $lcd-ink;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.flagBtnBlack  { border-color: $lcd-ink; }
+.flagBtnWhite  { border-color: $lcd-ink; }
+.flagBtnBoth   {
+  border-color: $lcd-ink;
+  background: $lcd-bg;
+}
+
+// ── Fin ──────────────────────────────────────────────────────────────────
+
+.endMsg {
+  font-family: $font-pixel;
+  font-size: 11px;
+  text-align: center;
+  animation: pop-in 0.2s ease-out;
+}
+
+.win  { color: $color-health; }
+.lose { color: $color-danger; }
+
+.cancel {
+  font-size: 10px;
+  font-family: $font-pixel;
+  color: $lcd-ink;
+  text-decoration: underline;
+  @include tap-target;
+  opacity: 0.6;
+}

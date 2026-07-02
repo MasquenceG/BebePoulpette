@@ -3,6 +3,7 @@ import { CoinFlipGame } from './CoinFlip/CoinFlipGame';
 import { MemoryMatchGame } from './MemoryMatch/MemoryMatchGame';
 import { GetGame } from './Get/GetGame';
 import { BumpGame } from './Bump/BumpGame';
+import { FlagGame } from './Flag/FlagGame';
 
 export const MINIGAMES: MinigameDefinition[] = [
   {
@@ -47,6 +48,17 @@ export const MINIGAMES: MinigameDefinition[] = [
       happiness: Math.round((score / maxScore) * 25),
       love: score === maxScore ? 12 : Math.round((score / maxScore) * 6),
       currency: score * 3,
+    }),
+  },
+  {
+    id: 'flag',
+    name: 'Flag !',
+    icon: '🚩',
+    Component: FlagGame,
+    computeReward: ({ score, maxScore }) => ({
+      happiness: Math.round((score / maxScore) * 28),
+      love: score === maxScore ? 10 : Math.round((score / maxScore) * 5),
+      currency: score * 2,
     }),
   },
 ];
