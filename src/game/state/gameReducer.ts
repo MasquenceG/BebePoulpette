@@ -122,18 +122,22 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     }
 
     case 'FEED_MEAL':
+      if (state.pet.stage === 'egg') return state;
       return {
         ...state,
         pet: { ...state.pet, stats: addStats(state.pet.stats, { hunger: FEED_MEAL_HUNGER }) },
       };
 
     case 'FEED_TREAT':
+      if (state.pet.stage === 'egg') return state;
       return { ...state, pet: feedTreat(state.pet) };
 
     case 'TOGGLE_SLEEP':
+      if (state.pet.stage === 'egg') return state;
       return { ...state, pet: { ...state.pet, isSleeping: !state.pet.isSleeping } };
 
     case 'CLEAN':
+      if (state.pet.stage === 'egg') return state;
       return {
         ...state,
         pet: {
@@ -144,9 +148,11 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       };
 
     case 'HEAL':
+      if (state.pet.stage === 'egg') return state;
       return { ...state, pet: heal(state.pet) };
 
     case 'CUDDLE':
+      if (state.pet.stage === 'egg') return state;
       return {
         ...state,
         pet: {
@@ -159,6 +165,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       };
 
     case 'MINIGAME_REWARD':
+      if (state.pet.stage === 'egg') return state;
       return applyReward(state, action.reward);
 
     case 'SPAWN_EVENT':
@@ -174,9 +181,11 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return { ...state, timeScale: Math.max(1, action.scale) };
 
     case 'DEV_ADD_DIRT':
+      if (state.pet.stage === 'egg') return state;
       return { ...state, pet: { ...state.pet, dirt: Math.min(100, state.pet.dirt + 40) } };
 
     case 'DEV_ADD_SICKNESS':
+      if (state.pet.stage === 'egg') return state;
       return {
         ...state,
         pet: {

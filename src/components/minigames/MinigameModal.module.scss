@@ -1,0 +1,62 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: $lcd-bg;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  animation: fade-in 0.15s ease;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 0;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $space-3 $space-4;
+  border-bottom: 3px solid $lcd-ink;
+  flex-shrink: 0;
+}
+
+.title {
+  font-family: $font-pixel;
+  font-size: 11px;
+  color: $lcd-ink;
+  letter-spacing: 0.04em;
+}
+
+.close {
+  @include tap-target;
+  @include flex-center;
+  width: 36px;
+  height: 36px;
+  border-radius: $radius-pill;
+  font-size: 16px;
+  color: $lcd-ink;
+  font-weight: 700;
+
+  &:hover { background: $lcd-bg-dark; }
+}
+
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: $space-5 $space-4;
+  min-height: 0;
+  overflow-y: auto;
+}

@@ -4,19 +4,21 @@
 .game {
   @include flex-col;
   align-items: center;
-  gap: $space-4;
+  gap: $space-5;
+  width: 100%;
 }
 
 .score {
-  font-size: 14px;
+  font-size: 10px;
   font-weight: 700;
-  color: $color-ink-soft;
+  font-family: $font-pixel;
+  color: $lcd-ink;
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: $space-2;
+  gap: $space-3;
   width: 100%;
 }
 
@@ -25,22 +27,25 @@
   @include flex-center;
   aspect-ratio: 1;
   border-radius: $radius-sm;
-  background: $color-sea-100;
-  font-size: 26px;
+  background: $lcd-bg-dark;
+  border: 2px solid $lcd-ink;
+  font-size: 32px;
   transition: transform 0.15s, background 0.15s;
   min-width: 0;
+  min-height: 60px;
 
   &:active:not(:disabled) { transform: scale(0.9); }
 }
 
 .revealed {
-  background: $color-white;
-  box-shadow: $shadow-card;
+  background: $lcd-bg;
+  border-color: $lcd-ink;
 }
 
 .matched {
-  background: rgba(90, 208, 122, 0.18);
-  border: 2px solid $color-health;
+  background: $lcd-bg;
+  border-color: $lcd-ink;
+  opacity: 0.4;
 }
 
 .face {
@@ -48,8 +53,10 @@
 }
 
 .cancel {
-  font-size: 12px;
-  color: $color-ink-soft;
+  font-size: 10px;
+  font-family: $font-pixel;
+  color: $lcd-ink;
   text-decoration: underline;
   @include tap-target;
+  opacity: 0.6;
 }

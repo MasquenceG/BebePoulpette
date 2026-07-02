@@ -35,6 +35,8 @@ function PoulpetteBase({ pet, size = 180 }: PoulpetteProps) {
     setTimeout(() => setParticles((p) => p.filter((h) => h.id !== id)), 900);
   }
 
+  const poopCount = pet.dirt >= 90 ? 3 : pet.dirt >= 60 ? 2 : pet.dirt >= 30 ? 1 : 0;
+
   return (
     <div
       ref={wrapperRef}
@@ -47,6 +49,13 @@ function PoulpetteBase({ pet, size = 180 }: PoulpetteProps) {
       onTouchStart={(e) => { const t = e.touches[0]; if (t) spawnHeart(t.clientX, t.clientY); }}
     >
       {pet.stage === 'egg' ? <EggSvg /> : <OctopusSvg emotion={emotion} stage={pet.stage} tier={tier} />}
+      {poopCount > 0 && (
+        <div className={styles.poopLayer} aria-hidden="true">
+          {poopCount >= 1 && <span className={styles.poop} style={{ left: '8%',  animationDelay: '0s'    }}>💩</span>}
+          {poopCount >= 2 && <span className={styles.poop} style={{ right: '6%', animationDelay: '1.5s'  }}>💩</span>}
+          {poopCount >= 3 && <span className={styles.poop} style={{ left: '38%', animationDelay: '0.8s'  }}>💩</span>}
+        </div>
+      )}
       {particles.map((p) => (
         <span
           key={p.id}
