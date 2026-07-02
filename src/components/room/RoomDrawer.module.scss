@@ -91,8 +91,31 @@
   font-weight: 800;
   font-size: 15px;
   opacity: 0.8;
+  margin-bottom: $space-1;
+  flex-shrink: 0;
+}
+
+// ── G — Compteur de collection ───────────────────────────────────────────────
+
+.collectionBar {
+  display: flex;
+  justify-content: center;
+  gap: $space-3;
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.65;
   margin-bottom: $space-2;
   flex-shrink: 0;
+
+  span {
+    background: rgba(0, 0, 0, 0.08);
+    border-radius: $radius-pill;
+    padding: 2px 8px;
+  }
+
+  .stage_teen &, .stage_egg & {
+    span { background: rgba(255, 255, 255, 0.1); }
+  }
 }
 
 // ── Pièce principale ─────────────────────────────────────────────────────────
@@ -103,6 +126,20 @@
   overflow: hidden;
   margin: 0 $space-3;
   border-radius: $radius-lg $radius-lg 0 0;
+}
+
+// A — Overlay nuit
+.roomNight {
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 5, 30, 0.38);
+    z-index: 20;
+    pointer-events: none;
+    border-radius: inherit;
+  }
+  filter: brightness(0.78) saturate(0.75);
 }
 
 // Papier peint selon stade
@@ -125,6 +162,7 @@
   right: 0;
   height: 22%;
   z-index: 1;
+  transition: transform 0.1s ease-out;
 
   .room_egg   & { background: linear-gradient(180deg, #0d0d2e, #050510); }
   .room_baby  & { background: linear-gradient(180deg, #f5deb3, #e8c98a); }
@@ -132,7 +170,6 @@
   .room_teen  & { background: linear-gradient(180deg, #0a0a0a, #1a1a1a); }
   .room_adult & { background: linear-gradient(180deg, #8b7355, #6b5a40); }
 
-  // Reflet brillant
   &::after {
     content: '';
     position: absolute;
@@ -141,7 +178,7 @@
   }
 }
 
-// ── Pieuvre dans la chambre ──────────────────────────────────────────────────
+// ── B — Pieuvre dans la chambre ──────────────────────────────────────────────
 
 .petInRoom {
   position: absolute;
@@ -160,6 +197,77 @@
   50%       { transform: translateX(-50%) translateY(-6px); }
 }
 
+// B — Animation câlin (doudous présents + heureuse)
+.petHug {
+  animation: pet-hug 2s ease-in-out infinite !important;
+}
+
+@keyframes pet-hug {
+  0%   { transform: translateX(-50%) translateY(0) rotate(0deg); }
+  20%  { transform: translateX(-50%) translateY(-10px) rotate(-4deg); }
+  40%  { transform: translateX(-50%) translateY(-6px) rotate(3deg); }
+  60%  { transform: translateX(-50%) translateY(-12px) rotate(-2deg); }
+  80%  { transform: translateX(-50%) translateY(-4px) rotate(2deg); }
+  100% { transform: translateX(-50%) translateY(0) rotate(0deg); }
+}
+
+// B — Animation jeu (jouets présents)
+.petPlay {
+  animation: pet-play 2.5s ease-in-out infinite !important;
+}
+
+@keyframes pet-play {
+  0%   { transform: translateX(-50%) translateY(0) rotate(0deg) scale(1); }
+  25%  { transform: translateX(-54%) translateY(-4px) rotate(-6deg) scale(1.05); }
+  50%  { transform: translateX(-50%) translateY(-8px) rotate(0deg) scale(1.08); }
+  75%  { transform: translateX(-46%) translateY(-4px) rotate(6deg) scale(1.05); }
+  100% { transform: translateX(-50%) translateY(0) rotate(0deg) scale(1); }
+}
+
+// ── C — Bulle de dialogue ────────────────────────────────────────────────────
+
+.speechBubble {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  color: #333;
+  border-radius: 16px 16px 16px 4px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+  z-index: 20;
+  animation: bubble-pop 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  pointer-events: none;
+  max-width: 200px;
+  white-space: normal;
+  text-align: center;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 16px;
+    border: 6px solid transparent;
+    border-top-color: white;
+    border-bottom: 0;
+  }
+
+  .stage_teen &, .stage_egg & {
+    background: #2d2d4e;
+    color: #e8e0ff;
+    &::after { border-top-color: #2d2d4e; }
+  }
+}
+
+@keyframes bubble-pop {
+  from { opacity: 0; transform: translateX(-50%) scale(0.7); }
+  to   { opacity: 1; transform: translateX(-50%) scale(1); }
+}
+
 // ── Décor mural ──────────────────────────────────────────────────────────────
 
 .decor {
@@ -167,6 +275,7 @@
   inset: 0;
   pointer-events: none;
   z-index: 2;
+  transition: transform 0.15s ease-out;
 }
 
 .decorItem {
@@ -185,7 +294,7 @@
   50%       { transform: translateY(-5px) rotate(3deg); }
 }
 
-// Meubles / décors fixes par stade
+// Meubles fixes par stade
 .crib, .desk, .poster, .window {
   position: absolute;
   font-size: 36px;
@@ -220,12 +329,11 @@
 }
 
 .hatItem {
-  position: absolute;
   bottom: 8px;
   font-size: 28px;
   transform: translateX(-50%);
   filter: drop-shadow(0 2px 3px rgba(0,0,0,0.2));
-  transition: transform 0.2s;
+  cursor: pointer;
   animation: hat-sway 3.5s ease-in-out infinite;
 
   &:nth-child(2) { animation-delay: 0.6s; }
@@ -246,12 +354,11 @@
 // ── Doudous ──────────────────────────────────────────────────────────────────
 
 .plushItem {
-  position: absolute;
   font-size: 30px;
   z-index: 6;
   animation: plush-bounce 2.2s ease-in-out infinite;
   filter: drop-shadow(0 3px 5px rgba(0,0,0,0.18));
-  cursor: default;
+  cursor: pointer;
 }
 
 @keyframes plush-bounce {
@@ -263,11 +370,11 @@
 // ── Jouets ───────────────────────────────────────────────────────────────────
 
 .toyItem {
-  position: absolute;
   font-size: 28px;
   z-index: 6;
   animation: toy-spin 4s ease-in-out infinite;
   filter: drop-shadow(0 3px 5px rgba(0,0,0,0.18));
+  cursor: pointer;
 }
 
 @keyframes toy-spin {
@@ -279,16 +386,136 @@
 // ── Items adulte ──────────────────────────────────────────────────────────────
 
 .adultItem {
-  position: absolute;
   font-size: 38px;
   z-index: 6;
   filter: drop-shadow(0 4px 8px rgba(0,0,0,0.25));
   animation: adult-pulse 5s ease-in-out infinite;
+  cursor: pointer;
 }
 
 @keyframes adult-pulse {
   0%, 100% { transform: scale(1); }
   50%       { transform: scale(1.04); }
+}
+
+// ── F — Label nom au tap ─────────────────────────────────────────────────────
+
+.itemLabel {
+  position: absolute;
+  bottom: 110%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.75);
+  color: white;
+  border-radius: 8px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 30;
+  animation: label-pop 0.18s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes label-pop {
+  from { opacity: 0; transform: translateX(-50%) scale(0.6); }
+  to   { opacity: 1; transform: translateX(-50%) scale(1); }
+}
+
+// ── D — Particules d'ambiance ────────────────────────────────────────────────
+
+.particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  line-height: 1;
+  user-select: none;
+}
+
+// Étoile œuf — scintillement
+.particleStar {
+  color: rgba(255, 255, 230, 0.8);
+  animation: star-twinkle 2.5s ease-in-out infinite;
+  &:nth-child(3n)   { animation-name: star-twinkle-b; }
+  &:nth-child(5n)   { animation-name: star-twinkle-c; }
+}
+
+@keyframes star-twinkle {
+  0%, 100% { opacity: 0.1; transform: scale(0.8); }
+  50%       { opacity: 0.9; transform: scale(1.2); }
+}
+@keyframes star-twinkle-b {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  35%       { opacity: 0.05; transform: scale(0.6); }
+}
+@keyframes star-twinkle-c {
+  0%, 100% { opacity: 0.3; transform: scale(0.9) rotate(15deg); }
+  60%       { opacity: 1; transform: scale(1.3) rotate(-10deg); }
+}
+
+// Bulle bébé — monte doucement
+.particleBubble {
+  color: rgba(180, 220, 255, 0.55);
+  border-radius: 50%;
+  animation: bubble-rise 5s ease-in infinite;
+  font-size: 1.2em !important;
+}
+
+@keyframes bubble-rise {
+  0%   { transform: translateY(0) scale(1); opacity: 0.6; }
+  80%  { opacity: 0.4; }
+  100% { transform: translateY(-80px) scale(1.15); opacity: 0; }
+}
+
+// Confetti enfant — tombe
+.particleConfetti {
+  animation: confetti-fall 4s linear infinite;
+  border-radius: 2px;
+}
+
+// Couleurs différentes par position
+.particles .particle:nth-child(3n+1) .particleConfetti,
+.particles .particleConfetti:nth-child(3n+1) { color: #ff6b6b; }
+.particles .particleConfetti:nth-child(3n+2) { color: #4ecdc4; }
+.particles .particleConfetti:nth-child(3n)   { color: #ffe66d; }
+
+@keyframes confetti-fall {
+  0%   { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(60px) rotate(360deg); opacity: 0; }
+}
+
+// Point néon ado — dérive
+.particleNeon {
+  color: rgba(99, 200, 255, 0.9);
+  border-radius: 50%;
+  animation: neon-drift 6s ease-in-out infinite;
+  box-shadow: 0 0 4px currentColor;
+  &:nth-child(3n)   { color: rgba(180, 99, 255, 0.9); }
+  &:nth-child(5n)   { color: rgba(99, 255, 180, 0.9); }
+}
+
+@keyframes neon-drift {
+  0%   { transform: translate(0, 0); opacity: 0.3; }
+  25%  { transform: translate(8px, -12px); opacity: 0.9; }
+  50%  { transform: translate(-6px, -6px); opacity: 0.6; }
+  75%  { transform: translate(4px, -18px); opacity: 0.9; }
+  100% { transform: translate(0, 0); opacity: 0.3; }
+}
+
+// Pétale adulte — diagonale
+.particlePetal {
+  animation: petal-fall 6s ease-in infinite;
+}
+
+@keyframes petal-fall {
+  0%   { transform: translate(0, -10px) rotate(0deg); opacity: 0.8; }
+  100% { transform: translate(30px, 80px) rotate(180deg); opacity: 0; }
 }
 
 // ── Bouton fermer ─────────────────────────────────────────────────────────────
