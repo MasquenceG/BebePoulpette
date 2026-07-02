@@ -1,0 +1,210 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.game {
+  @include flex-col;
+  align-items: center;
+  gap: $space-4;
+  width: 100%;
+}
+
+// ── Scoreboard ─────────────────────────────────────────────────────────────
+
+.scoreboard {
+  display: flex;
+  align-items: center;
+  gap: $space-4;
+  font-family: $font-pixel;
+  font-size: 18px;
+}
+
+.scoreMe  { color: $color-octopus; }
+.scoreSep { color: $lcd-ink; opacity: 0.4; }
+.scoreCpu { color: $lcd-ink; }
+
+.roundLabel {
+  font-family: $font-pixel;
+  font-size: 8px;
+  color: $lcd-ink;
+  opacity: 0.6;
+}
+
+// ── Arène ──────────────────────────────────────────────────────────────────
+
+.arena {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-5;
+  padding: $space-4 $space-6;
+  border: 3px solid $lcd-ink;
+  border-radius: $radius-md;
+  background: $lcd-bg;
+  width: min(260px, 80vw);
+  min-height: 90px;
+}
+
+.fighter {
+  font-size: 44px;
+  line-height: 1;
+  transition: transform 0.15s;
+}
+
+.fighterMe  { }
+.fighterCpu { transform: scaleX(-1); }
+
+.vs {
+  font-size: 26px;
+  opacity: 0.3;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+// Animation du choc
+.bumping .vs       { opacity: 1; transform: scale(1.4); }
+.chargeMe          { animation: rush-right 0.4s ease-in-out; }
+.chargeCpu         { animation: rush-left  0.4s ease-in-out; }
+
+@keyframes rush-right {
+  0%   { transform: translateX(0)    scale(1);    }
+  50%  { transform: translateX(28px) scale(1.15); }
+  100% { transform: translateX(0)    scale(1);    }
+}
+@keyframes rush-left {
+  0%   { transform: scaleX(-1) translateX(0);    }
+  50%  { transform: scaleX(-1) translateX(28px) scale(1.15); }
+  100% { transform: scaleX(-1) translateX(0);    }
+}
+
+// ── Puissances affichées ───────────────────────────────────────────────────
+
+.powers {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  font-family: $font-pixel;
+  font-size: 10px;
+  color: $lcd-ink;
+}
+
+.powerSep { opacity: 0.5; }
+
+// ── Barre de puissance ─────────────────────────────────────────────────────
+
+.barWrap {
+  @include flex-col;
+  align-items: center;
+  gap: $space-2;
+  width: min(260px, 80vw);
+}
+
+.barLabel {
+  font-family: $font-pixel;
+  font-size: 8px;
+  color: $lcd-ink;
+}
+
+.barTrack {
+  position: relative;
+  width: 100%;
+  height: 22px;
+  background: $lcd-bg-dark;
+  border: 2px solid $lcd-ink;
+  border-radius: $radius-pill;
+  overflow: hidden;
+}
+
+.sweetZone {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background: rgba(90, 208, 122, 0.35);
+  border-left:  1px solid $color-health;
+  border-right: 1px solid $color-health;
+}
+
+.barFill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: $lcd-ink;
+  border-radius: $radius-pill;
+  transition: width 0s; // temps réel, pas de transition CSS
+}
+
+.barSweet {
+  background: $color-health;
+}
+
+.bumpBtn {
+  @include tap-target;
+  font-family: $font-pixel;
+  font-size: 13px;
+  padding: $space-3 $space-6;
+  background: $lcd-ink;
+  color: $lcd-bg;
+  border-radius: $radius-md;
+  width: 100%;
+  margin-top: $space-1;
+  transition: transform 0.08s, opacity 0.1s;
+  animation: pulse-soft 1s ease-in-out infinite;
+
+  &:active { transform: scale(0.93); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { box-shadow: 0 0 0 0   rgba(26, 46, 10, 0.4); }
+  50%       { box-shadow: 0 0 0 6px rgba(26, 46, 10, 0);   }
+}
+
+// ── Boutons / messages ─────────────────────────────────────────────────────
+
+.startBtn {
+  @include tap-target;
+  font-family: $font-pixel;
+  font-size: 11px;
+  padding: $space-3 $space-6;
+  background: $lcd-ink;
+  color: $lcd-bg;
+  border-radius: $radius-md;
+}
+
+.roundResult {
+  @include flex-col;
+  align-items: center;
+  gap: $space-3;
+}
+
+.nextBtn {
+  @include tap-target;
+  font-family: $font-pixel;
+  font-size: 9px;
+  padding: $space-2 $space-5;
+  background: $lcd-ink;
+  color: $lcd-bg;
+  border-radius: $radius-md;
+}
+
+.msg {
+  font-family: $font-pixel;
+  font-size: 14px;
+  text-align: center;
+  animation: pop-in 0.2s ease-out;
+}
+
+.win  { color: $color-health; }
+.lose { color: $color-danger; }
+
+@keyframes pop-in {
+  from { transform: scale(0.5); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+.cancel {
+  font-size: 10px;
+  font-family: $font-pixel;
+  color: $lcd-ink;
+  text-decoration: underline;
+  @include tap-target;
+  opacity: 0.6;
+}

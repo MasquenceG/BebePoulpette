@@ -23,6 +23,7 @@ export function ActionBar({ onOpenGames }: ActionBarProps) {
   const sleeping = state.pet.isSleeping;
   const { stage, sulking } = state.pet;
   const canDiscipline = stage === 'baby' || stage === 'child' || stage === 'teen';
+  const isEgg = stage === 'egg';
 
   return (
     <>
@@ -47,14 +48,16 @@ export function ActionBar({ onOpenGames }: ActionBarProps) {
                 <span className={btnStyles.label}>Gronder</span>
               </button>
             )}
-            <button
-              className={btnStyles.actionBtn}
-              onClick={onOpenGames}
-              title="Mini-jeux"
-            >
-              <span>🎮</span>
-              <span className={btnStyles.label}>Jeux</span>
-            </button>
+            {!isEgg && (
+              <button
+                className={btnStyles.actionBtn}
+                onClick={onOpenGames}
+                title="Mini-jeux"
+              >
+                <span>🎮</span>
+                <span className={btnStyles.label}>Jeux</span>
+              </button>
+            )}
           </>
         )}
       </nav>
