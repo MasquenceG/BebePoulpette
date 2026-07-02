@@ -18,16 +18,17 @@ const STAGE_LABEL: Record<LifeStage, string> = {
 
 interface GameScreenProps {
   onOpenGames: () => void;
+  onOpenShop: () => void;
 }
 
-export function GameScreen({ onOpenGames }: GameScreenProps) {
+export function GameScreen({ onOpenGames, onOpenShop }: GameScreenProps) {
   const { pet, currency } = useGameState();
 
   return (
     <div className={styles.screen}>
       <header className={styles.topBar}>
         <span className={styles.stage}>{STAGE_LABEL[pet.stage]}</span>
-        <span className={styles.coins}>🪙 {currency}</span>
+        <button className={styles.coins} onClick={onOpenShop} title="Boutique">🪙 {currency}</button>
       </header>
 
       <div className={styles.stageArea}>

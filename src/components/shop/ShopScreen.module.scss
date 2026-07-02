@@ -1,0 +1,186 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(14, 40, 55, 0.55);
+  backdrop-filter: blur(3px);
+  z-index: 200;
+  @include flex-center;
+  padding: $space-4;
+  padding-top: max(#{$space-4}, env(safe-area-inset-top));
+}
+
+.modal {
+  @include flex-col;
+  background: $color-sea-50;
+  border-radius: $radius-lg;
+  width: 100%;
+  max-width: 440px;
+  max-height: 88dvh;
+  overflow-y: auto;
+  box-shadow: 0 16px 48px rgba(14, 40, 55, 0.3);
+}
+
+// ── Header ──────────────────────────────────────────────────────────────────
+
+.header {
+  display: flex;
+  align-items: center;
+  padding: $space-4 $space-5;
+  border-bottom: 2px solid $color-sea-100;
+  gap: $space-3;
+  position: sticky;
+  top: 0;
+  background: $color-sea-50;
+  z-index: 1;
+}
+
+.title {
+  font-weight: 800;
+  font-size: 18px;
+  color: $color-sea-900;
+  flex: 1;
+}
+
+.balance {
+  font-weight: 700;
+  font-size: 15px;
+  color: $color-octopus-dark;
+  background: $color-sea-100;
+  padding: $space-1 $space-3;
+  border-radius: $radius-pill;
+}
+
+.close {
+  @include tap-target;
+  font-size: 16px;
+  color: $color-ink-soft;
+  opacity: 0.7;
+  &:hover { opacity: 1; }
+}
+
+// ── Sections ────────────────────────────────────────────────────────────────
+
+.section {
+  padding: $space-4 $space-5;
+  & + & {
+    border-top: 2px solid $color-sea-100;
+  }
+}
+
+.sectionLabel {
+  font-weight: 800;
+  font-size: 13px;
+  color: $color-sea-700;
+  margin-bottom: $space-3;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+// ── Grille d'items ──────────────────────────────────────────────────────────
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: $space-3;
+}
+
+.item {
+  @include flex-col;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-3 $space-2;
+  border: 2px solid $color-sea-200;
+  border-radius: $radius-md;
+  background: white;
+  cursor: pointer;
+  transition: transform 0.12s, border-color 0.12s, box-shadow 0.12s;
+
+  &:hover:not(.locked) {
+    transform: translateY(-2px);
+    box-shadow: $shadow-soft;
+    border-color: $color-octopus;
+  }
+
+  &:active:not(.locked) { transform: scale(0.96); }
+}
+
+.equipped {
+  border-color: $color-octopus;
+  background: #fff5ee;
+  box-shadow: 0 0 0 3px rgba(255, 140, 66, 0.2);
+}
+
+.locked {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+// ── Prévisualisation chapeau ─────────────────────────────────────────────────
+
+.hatPreview {
+  width: 72px;
+  height: 44px;
+  overflow: visible;
+}
+
+.noHatIcon {
+  font-size: 32px;
+  line-height: 1;
+  padding: 4px 0;
+}
+
+// ── Prévisualisation couleur ─────────────────────────────────────────────────
+
+.colorSwatch {
+  display: block;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid rgba(0,0,0,0.08);
+}
+
+// ── Labels ──────────────────────────────────────────────────────────────────
+
+.itemName {
+  font-size: 10px;
+  font-weight: 700;
+  color: $color-ink;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.itemAction {
+  font-size: 10px;
+  font-weight: 700;
+  color: $color-octopus-dark;
+  text-align: center;
+}
+
+.owned {
+  border-color: $color-health;
+  background: #f0fff4;
+}
+
+.sectionHint {
+  font-size: 11px;
+  color: $color-ink-soft;
+  margin-bottom: $space-3;
+  margin-top: -$space-1;
+  font-style: italic;
+}
+
+.emoji {
+  font-size: 36px;
+  line-height: 1;
+  padding: 2px 0;
+}
+
+.empty {
+  text-align: center;
+  padding: $space-6;
+  color: $color-ink-soft;
+  font-size: 14px;
+}

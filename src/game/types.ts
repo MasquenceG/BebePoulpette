@@ -78,6 +78,62 @@ export interface PetState {
 
 export type EvolutionTier = 'normal' | 'good' | 'great';
 
+export type HatKind   = 'straw' | 'cowboy' | 'santa' | 'pirate';
+export type ColorKind = 'orange' | 'yellow' | 'blue' | 'green' | 'purple' | 'white';
+export type PlushKind = 'giraffe' | 'elephant' | 'penguin' | 'bear' | 'rabbit' | 'fox' | 'whale' | 'dragon';
+export type ToyKind   = 'yoyo' | 'balloon' | 'guitar' | 'skateboard' | 'kite' | 'rubik';
+export type AdultItemKind = 'house' | 'car' | 'rocket' | 'boat';
+
+export interface ShopHat       { kind: 'hat';        id: HatKind;       name: string; price: number; unlockedAt: 'teen' | 'adult'; }
+export interface ShopColor     { kind: 'color';      id: ColorKind;     name: string; price: number; body: string; shadow: string; unlockedAt: LifeStage; }
+export interface ShopPlush     { kind: 'plush';      id: PlushKind;     name: string; price: number; emoji: string; unlockedAt: 'baby'; }
+export interface ShopToy       { kind: 'toy';        id: ToyKind;       name: string; price: number; emoji: string; unlockedAt: 'child'; }
+export interface ShopAdultItem { kind: 'adult_item'; id: AdultItemKind; name: string; price: number; emoji: string; unlockedAt: 'adult'; }
+export type ShopItem = ShopHat | ShopColor | ShopPlush | ShopToy | ShopAdultItem;
+
+export const SHOP_HATS: ShopHat[] = [
+  { kind: 'hat', id: 'straw',  name: 'Chapeau de paille',    price: 20, unlockedAt: 'teen' },
+  { kind: 'hat', id: 'cowboy', name: 'Chapeau de cowboy',    price: 35, unlockedAt: 'teen' },
+  { kind: 'hat', id: 'santa',  name: 'Chapeau du Père Noël', price: 50, unlockedAt: 'teen' },
+  { kind: 'hat', id: 'pirate', name: 'Chapeau de pirate',    price: 45, unlockedAt: 'teen' },
+];
+
+export const SHOP_COLORS: ShopColor[] = [
+  { kind: 'color', id: 'orange', name: 'Orange (défaut)', price: 0,  body: '#ff8c42', shadow: '#e9722a', unlockedAt: 'baby' },
+  { kind: 'color', id: 'yellow', name: 'Jaune',           price: 15, body: '#ffd23f', shadow: '#e0b800', unlockedAt: 'baby' },
+  { kind: 'color', id: 'blue',   name: 'Bleu',            price: 15, body: '#5cb0d4', shadow: '#2a6c8c', unlockedAt: 'baby' },
+  { kind: 'color', id: 'green',  name: 'Vert',            price: 15, body: '#5ad07a', shadow: '#3aaa58', unlockedAt: 'baby' },
+  { kind: 'color', id: 'purple', name: 'Violet',          price: 15, body: '#c07aff', shadow: '#9a52e0', unlockedAt: 'baby' },
+  { kind: 'color', id: 'white',  name: 'Blanc nacré',     price: 25, body: '#f0f0f0', shadow: '#c8c8c8', unlockedAt: 'baby' },
+];
+
+export const SHOP_PLUSHES: ShopPlush[] = [
+  { kind: 'plush', id: 'giraffe',  name: 'Girafe',    price: 10, emoji: '🦒', unlockedAt: 'baby' },
+  { kind: 'plush', id: 'elephant', name: 'Éléphant',  price: 10, emoji: '🐘', unlockedAt: 'baby' },
+  { kind: 'plush', id: 'penguin',  name: 'Pingouin',  price: 10, emoji: '🐧', unlockedAt: 'baby' },
+  { kind: 'plush', id: 'bear',     name: 'Ourson',    price: 12, emoji: '🐻', unlockedAt: 'baby' },
+  { kind: 'plush', id: 'rabbit',   name: 'Lapin',     price: 12, emoji: '🐰', unlockedAt: 'baby' },
+  { kind: 'plush', id: 'fox',      name: 'Renard',    price: 15, emoji: '🦊', unlockedAt: 'baby' },
+  { kind: 'plush', id: 'whale',    name: 'Baleine',   price: 15, emoji: '🐳', unlockedAt: 'baby' },
+  { kind: 'plush', id: 'dragon',   name: 'Dragon',    price: 20, emoji: '🐲', unlockedAt: 'baby' },
+];
+
+export const SHOP_TOYS: ShopToy[] = [
+  { kind: 'toy', id: 'yoyo',       name: 'Yoyo',       price: 15, emoji: '🪀', unlockedAt: 'child' },
+  { kind: 'toy', id: 'balloon',    name: 'Ballon',      price: 12, emoji: '🎈', unlockedAt: 'child' },
+  { kind: 'toy', id: 'guitar',     name: 'Guitare',     price: 25, emoji: '🎸', unlockedAt: 'child' },
+  { kind: 'toy', id: 'skateboard', name: 'Skateboard',  price: 30, emoji: '🛹', unlockedAt: 'child' },
+  { kind: 'toy', id: 'kite',       name: 'Cerf-volant', price: 18, emoji: '🪁', unlockedAt: 'child' },
+  { kind: 'toy', id: 'rubik',      name: 'Rubik\'s',    price: 20, emoji: '🧩', unlockedAt: 'child' },
+];
+
+export const SHOP_ADULT_ITEMS: ShopAdultItem[] = [
+  { kind: 'adult_item', id: 'house',  name: 'Maison',  price: 80,  emoji: '🏠', unlockedAt: 'adult' },
+  { kind: 'adult_item', id: 'car',    name: 'Voiture', price: 100, emoji: '🚗', unlockedAt: 'adult' },
+  { kind: 'adult_item', id: 'rocket', name: 'Fusée',   price: 150, emoji: '🚀', unlockedAt: 'adult' },
+  { kind: 'adult_item', id: 'boat',   name: 'Bateau',  price: 120, emoji: '⛵', unlockedAt: 'adult' },
+];
+
 export type GameEventKind = 'birthday' | 'gift' | 'visitor' | 'mood';
 
 export interface GameEvent {
@@ -91,8 +147,22 @@ export interface GameState {
   /** Version du schéma de sauvegarde (migration). */
   version: number;
   pet: PetState;
-  /** Monnaie gagnée en mini-jeux (boutique = V2). */
+  /** Monnaie gagnée en mini-jeux. */
   currency: number;
+  /** Chapeaux achetés. */
+  ownedHats: HatKind[];
+  /** Chapeau actuellement équipé (null = aucun). */
+  equippedHat: HatKind | null;
+  /** Couleurs achetées (orange toujours disponible). */
+  ownedColors: ColorKind[];
+  /** Couleur active. */
+  equippedColor: ColorKind;
+  /** Doudous achetés (stade bébé). */
+  ownedPlushes: PlushKind[];
+  /** Jouets achetés (stade enfant). */
+  ownedToys: ToyKind[];
+  /** Items adulte achetés. */
+  ownedAdultItems: AdultItemKind[];
   /** Instant de création (ms réel) — affichage « né le… ». */
   createdAt: number;
   /** Dernière présence (ms réel) — base du rattrapage offline. */

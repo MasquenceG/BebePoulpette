@@ -23,9 +23,14 @@
 
 .coins {
   @include card;
+  @include tap-target;
   padding: $space-1 $space-3;
   font-weight: 700;
   font-size: 14px;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+  &:hover { transform: scale(1.05); box-shadow: $shadow-soft; }
+  &:active { transform: scale(0.96); }
 }
 
 .stageArea {

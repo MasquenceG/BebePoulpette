@@ -26,6 +26,7 @@ import { computeOfflineGameMs } from '@/game/engine/offline';
 import { createInitialState } from '@/game/state/initialState';
 import type { GameAction } from '@/game/state/actions';
 import type { GameState, MinigameReward, PetState, Stats } from '@/game/types';
+import { SHOP_HATS, SHOP_COLORS, SHOP_PLUSHES, SHOP_TOYS, SHOP_ADULT_ITEMS } from '@/game/types';
 
 /** Ajoute des deltas aux jauges en restant borné 0–100. */
 function addStats(stats: Stats, delta: Partial<Stats>): Stats {
@@ -106,12 +107,27 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         checkGift(petAfterNeglect, gameElapsed) ??
         null;
 
+      // Perte d'items liés au stade (doudous à l'ado, jouets à l'adulte).
+      const prevStage = state.pet.stage;
+      const nextStageVal = petAfterNeglect.stage;
+      const stageIdx = (s: string) => ['egg','baby','child','teen','adult'].indexOf(s);
+      let ownedPlushes  = state.ownedPlushes;
+      let ownedToys     = state.ownedToys;
+      if (stageIdx(prevStage) < stageIdx('teen') && stageIdx(nextStageVal) >= stageIdx('teen')) {
+        ownedPlushes = [];
+      }
+      if (stageIdx(prevStage) < stageIdx('adult') && stageIdx(nextStageVal) >= stageIdx('adult')) {
+        ownedToys = [];
+      }
+
       return {
         ...state,
         pet: petAfterNeglect,
         activeEvent,
         lastTickAt: action.now,
         lastSeenAt: action.now,
+        ownedPlushes,
+        ownedToys,
       };
     }
 
@@ -267,15 +283,14 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     case 'DEV_NEXT_STAGE': {
       const order = ['egg', 'baby', 'child', 'teen', 'adult'] as const;
       const idx = order.indexOf(state.pet.stage as typeof order[number]);
-      const next = order[Math.min(idx + 1, order.length - 1)];
+      const next = order[Math.min(idx + 1, order.length - 1)] ?? state.pet.stage;
+      const goingTeen  = idx < 3 && order.indexOf(next) >= 3;
+      const goingAdult = idx < 4 && order.indexOf(next) >= 4;
       return {
         ...state,
-        pet: {
-          ...state.pet,
-          stage: next ?? state.pet.stage,
-          stageAgeMs: 0,
-          happinessAccum: { sum: 0, samples: 0 },
-        },
+        pet: { ...state.pet, stage: next, stageAgeMs: 0, happinessAccum: { sum: 0, samples: 0 } },
+        ownedPlushes:  goingTeen  ? [] : state.ownedPlushes,
+        ownedToys:     goingAdult ? [] : state.ownedToys,
       };
     }
 
@@ -297,6 +312,79 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         pet: { ...state.pet, stats: { ...state.pet.stats, [action.stat]: action.value } },
       };
     }
+
+    case 'BUY_HAT': {
+      if (state.ownedHats.includes(action.id)) return state;
+      const hat = SHOP_HATS.find((h) => h.id === action.id);
+      if (!hat || state.currency < hat.price) return state;
+      return {
+        ...state,
+        currency: state.currency - hat.price,
+        ownedHats: [...state.ownedHats, action.id],
+        equippedHat: action.id,
+      };
+    }
+
+    case 'EQUIP_HAT':
+      if (action.id !== null && !state.ownedHats.includes(action.id)) return state;
+      return { ...state, equippedHat: action.id };
+
+    case 'BUY_COLOR': {
+      if (state.ownedColors.includes(action.id)) return state;
+      const col = SHOP_COLORS.find((c) => c.id === action.id);
+      if (!col || state.currency < col.price) return state;
+      return {
+        ...state,
+        currency: state.currency - col.price,
+        ownedColors: [...state.ownedColors, action.id],
+        equippedColor: action.id,
+      };
+    }
+
+    case 'EQUIP_COLOR':
+      if (!state.ownedColors.includes(action.id)) return state;
+      return { ...state, equippedColor: action.id };
+
+    case 'DEV_GIVE_HAT':
+      if (state.ownedHats.includes(action.id)) return { ...state, equippedHat: action.id };
+      return { ...state, ownedHats: [...state.ownedHats, action.id], equippedHat: action.id };
+
+    case 'DEV_GIVE_COLOR':
+      if (state.ownedColors.includes(action.id)) return { ...state, equippedColor: action.id };
+      return { ...state, ownedColors: [...state.ownedColors, action.id], equippedColor: action.id };
+
+    case 'BUY_PLUSH': {
+      if (state.ownedPlushes.includes(action.id)) return state;
+      const plush = SHOP_PLUSHES.find((p) => p.id === action.id);
+      if (!plush || state.currency < plush.price) return state;
+      return { ...state, currency: state.currency - plush.price, ownedPlushes: [...state.ownedPlushes, action.id] };
+    }
+
+    case 'BUY_TOY': {
+      if (state.ownedToys.includes(action.id)) return state;
+      const toy = SHOP_TOYS.find((t) => t.id === action.id);
+      if (!toy || state.currency < toy.price) return state;
+      return { ...state, currency: state.currency - toy.price, ownedToys: [...state.ownedToys, action.id] };
+    }
+
+    case 'BUY_ADULT_ITEM': {
+      if (state.ownedAdultItems.includes(action.id)) return state;
+      const item = SHOP_ADULT_ITEMS.find((i) => i.id === action.id);
+      if (!item || state.currency < item.price) return state;
+      return { ...state, currency: state.currency - item.price, ownedAdultItems: [...state.ownedAdultItems, action.id] };
+    }
+
+    case 'DEV_GIVE_PLUSH':
+      if (state.ownedPlushes.includes(action.id)) return state;
+      return { ...state, ownedPlushes: [...state.ownedPlushes, action.id] };
+
+    case 'DEV_GIVE_TOY':
+      if (state.ownedToys.includes(action.id)) return state;
+      return { ...state, ownedToys: [...state.ownedToys, action.id] };
+
+    case 'DEV_GIVE_ADULT_ITEM':
+      if (state.ownedAdultItems.includes(action.id)) return state;
+      return { ...state, ownedAdultItems: [...state.ownedAdultItems, action.id] };
 
     case 'RESET':
       return createInitialState(Date.now());

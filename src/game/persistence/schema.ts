@@ -28,5 +28,14 @@ export function migrate(raw: unknown): GameState | null {
   // Migration → sulking
   if (typeof pet['sulking'] !== 'boolean') pet['sulking'] = false;
   if (!('lastSulkAtAge' in pet)) pet['lastSulkAtAge'] = null;
+  // Migration → shop
+  const s = raw as Record<string, unknown>;
+  if (!Array.isArray(s['ownedHats']))         s['ownedHats'] = [];
+  if (!('equippedHat' in s))                  s['equippedHat'] = null;
+  if (!Array.isArray(s['ownedColors']))       s['ownedColors'] = ['orange'];
+  if (typeof s['equippedColor'] !== 'string') s['equippedColor'] = 'orange';
+  if (!Array.isArray(s['ownedPlushes']))      s['ownedPlushes'] = [];
+  if (!Array.isArray(s['ownedToys']))         s['ownedToys'] = [];
+  if (!Array.isArray(s['ownedAdultItems']))   s['ownedAdultItems'] = [];
   return { ...state, version: SAVE_VERSION } as GameState;
 }

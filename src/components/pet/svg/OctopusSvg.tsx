@@ -1,7 +1,9 @@
 // Pieuvre SVG paramétrable par stade (taille corps) et émotion (visage).
 // viewBox 0 0 200 200 pour toutes les tailles → pas de saut de layout.
-import type { Emotion, EvolutionTier, LifeStage } from '@/game/types';
+import type { ColorKind, Emotion, EvolutionTier, HatKind, LifeStage } from '@/game/types';
+import { SHOP_COLORS as COLORS } from '@/game/types';
 import { Face } from './Face';
+import { Hat } from './Hats';
 
 interface OctopusSvgProps {
   emotion: Emotion;
@@ -9,13 +11,15 @@ interface OctopusSvgProps {
   tier: EvolutionTier;
   eating?: boolean;
   cuddling?: boolean;
+  equippedHat?: HatKind | null;
+  equippedColor?: ColorKind;
 }
 
-// Couleurs selon la qualité d'évolution (adult uniquement, cosmétique).
-const TIER_COLORS: Record<EvolutionTier, { body: string; shadow: string; tentacles: string }> = {
-  normal: { body: '#ff8c42', shadow: '#e9722a', tentacles: '#ff8c42' },
-  good:   { body: '#ff7fbf', shadow: '#e0609f', tentacles: '#ff7fbf' },
-  great:  { body: '#c07aff', shadow: '#9a52e0', tentacles: '#c07aff' },
+// Couleurs de base par tier d'évolution (adult uniquement, sauf si couleur custom).
+const TIER_COLORS: Record<EvolutionTier, { body: string; shadow: string }> = {
+  normal: { body: '#ff8c42', shadow: '#e9722a' },
+  good:   { body: '#ff7fbf', shadow: '#e0609f' },
+  great:  { body: '#c07aff', shadow: '#9a52e0' },
 };
 
 // Rayon du corps selon le stade (baby petit → adult grand).
@@ -66,8 +70,13 @@ const TENTACLE_ANGLES = [-75, -40, -10, 20, 55, 85, 115, 145];
 const TENTACLE_LENGTHS = [68, 72, 74, 72, 68, 62, 66, 70];
 const DELAYS = ['0s', '0.3s', '0.1s', '0.4s', '0.2s', '0.5s', '0.15s', '0.35s'];
 
-export function OctopusSvg({ emotion, stage, tier, eating = false, cuddling = false }: OctopusSvgProps) {
-  const colors = stage === 'adult' ? TIER_COLORS[tier] : TIER_COLORS.normal;
+export function OctopusSvg({ emotion, stage, tier, eating = false, cuddling = false, equippedHat, equippedColor }: OctopusSvgProps) {
+  // Couleur custom prioritaire, sinon tier (adult) ou orange par défaut
+  const customColor = equippedColor ? COLORS.find((c) => c.id === equippedColor) : null;
+  const baseColors = stage === 'adult' && !customColor ? TIER_COLORS[tier] : TIER_COLORS.normal;
+  const colors = customColor
+    ? { body: customColor.body, shadow: customColor.shadow }
+    : baseColors;
   const r = STAGE_RADIUS[stage];
   const bodyY = CY + 4;
 
@@ -91,7 +100,7 @@ export function OctopusSvg({ emotion, stage, tier, eating = false, cuddling = fa
           key={i}
           angle={angle}
           length={TENTACLE_LENGTHS[i] ?? 68}
-          color={colors.tentacles}
+          color={colors.body}
           animDelay={DELAYS[i] ?? '0s'}
         />
       ))}
@@ -119,6 +128,9 @@ export function OctopusSvg({ emotion, stage, tier, eating = false, cuddling = fa
 
       {/* Visage */}
       <Face emotion={emotion} eating={eating} cuddling={cuddling} />
+
+      {/* Chapeau (au-dessus de tout) */}
+      {equippedHat && <Hat kind={equippedHat} r={r} cx={CX} cy={bodyY} />}
     </svg>
   );
 }

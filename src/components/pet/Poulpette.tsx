@@ -1,7 +1,7 @@
 import { memo, useEffect, useRef, useState } from 'react';
 import { deriveEmotion } from '@/game/engine/mood';
 import { getEvolutionTier } from '@/game/engine/evolution';
-import { useGameDispatch } from '@/hooks/useGame';
+import { useGameDispatch, useGameState } from '@/hooks/useGame';
 import { useUiEventSubscriber } from '@/game/state/uiEvents';
 import type { PetState } from '@/game/types';
 import { EggSvg } from './svg/EggSvg';
@@ -42,6 +42,7 @@ const CUDDLE_HEART_POSITIONS = [
 function PoulpetteBase({ pet, size = 180 }: PoulpetteProps) {
   const emotion = deriveEmotion(pet);
   const tier = getEvolutionTier(pet.evolutionScore);
+  const { equippedHat, equippedColor } = useGameState();
   const wrapperRef = useRef<HTMLDivElement>(null);
   const petRef = useRef<HTMLDivElement>(null);
   const [particles, setParticles] = useState<Particle[]>([]);
@@ -155,7 +156,7 @@ function PoulpetteBase({ pet, size = 180 }: PoulpetteProps) {
       >
         {pet.stage === 'egg'
           ? <EggSvg />
-          : <OctopusSvg emotion={emotion} stage={pet.stage} tier={tier} eating={eating} cuddling={cuddling} />}
+          : <OctopusSvg emotion={emotion} stage={pet.stage} tier={tier} eating={eating} cuddling={cuddling} equippedHat={equippedHat} equippedColor={equippedColor} />}
       </div>
 
       {/* Cœurs câlin */}
