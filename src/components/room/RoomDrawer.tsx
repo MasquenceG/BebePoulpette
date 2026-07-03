@@ -19,6 +19,9 @@ const PLUSH_POSITIONS = [
   { left: 80, bottom: 12 },
   { left: 76, bottom: 26 },
   { left: 86, bottom: 22 },
+  { left: 10, bottom: 40 },
+  { left: 82, bottom: 38 },
+  { left: 24, bottom: 38 },
 ];
 
 const TOY_POSITIONS = [
@@ -37,6 +40,7 @@ const ADULT_POSITIONS = [
   { left: 74, bottom: 10 },
   { left: 14, bottom: 10 },
   { left: 84, bottom: 10 },
+  { left: 44, bottom: 42 },
 ];
 
 const STAGE_LABELS: Record<LifeStage, string> = {

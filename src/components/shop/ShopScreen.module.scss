@@ -162,6 +162,8 @@
 .owned {
   border-color: $color-health;
   background: #f0fff4;
+  pointer-events: none;
+  cursor: default;
 }
 
 .sectionHint {

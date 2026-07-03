@@ -25,13 +25,16 @@ export function ShopScreen({ onClose }: Props) {
     if (ownedColors.includes(id)) dispatch({ type: 'EQUIP_COLOR', id });
     else if (currency >= price) dispatch({ type: 'BUY_COLOR', id });
   }
-  function buyPlush(id: PlushKind, price: number) {
+  function buyPlush(id: PlushKind, price: number, e: React.MouseEvent) {
+    e.stopPropagation();
     if (!ownedPlushes.includes(id) && currency >= price) dispatch({ type: 'BUY_PLUSH', id });
   }
-  function buyToy(id: ToyKind, price: number) {
+  function buyToy(id: ToyKind, price: number, e: React.MouseEvent) {
+    e.stopPropagation();
     if (!ownedToys.includes(id) && currency >= price) dispatch({ type: 'BUY_TOY', id });
   }
-  function buyAdult(id: AdultItemKind, price: number) {
+  function buyAdult(id: AdultItemKind, price: number, e: React.MouseEvent) {
+    e.stopPropagation();
     if (!ownedAdultItems.includes(id) && currency >= price) dispatch({ type: 'BUY_ADULT_ITEM', id });
   }
 
@@ -85,7 +88,7 @@ export function ShopScreen({ onClose }: Props) {
                   <button
                     key={p.id}
                     className={`${styles.item} ${owned ? styles.owned : ''} ${!owned && !canAfford ? styles.locked : ''}`}
-                    onClick={() => buyPlush(p.id, p.price)}
+                    onClick={(e) => buyPlush(p.id, p.price, e)}
                     disabled={owned}
                   >
                     <span className={styles.emoji}>{p.emoji}</span>
@@ -111,7 +114,7 @@ export function ShopScreen({ onClose }: Props) {
                   <button
                     key={t.id}
                     className={`${styles.item} ${owned ? styles.owned : ''} ${!owned && !canAfford ? styles.locked : ''}`}
-                    onClick={() => buyToy(t.id, t.price)}
+                    onClick={(e) => buyToy(t.id, t.price, e)}
                     disabled={owned}
                   >
                     <span className={styles.emoji}>{t.emoji}</span>
@@ -173,7 +176,7 @@ export function ShopScreen({ onClose }: Props) {
                   <button
                     key={item.id}
                     className={`${styles.item} ${owned ? styles.owned : ''} ${!owned && !canAfford ? styles.locked : ''}`}
-                    onClick={() => buyAdult(item.id, item.price)}
+                    onClick={(e) => buyAdult(item.id, item.price, e)}
                     disabled={owned}
                   >
                     <span className={styles.emoji}>{item.emoji}</span>

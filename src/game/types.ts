@@ -80,9 +80,9 @@ export type EvolutionTier = 'normal' | 'good' | 'great';
 
 export type HatKind   = 'straw' | 'cowboy' | 'santa' | 'pirate';
 export type ColorKind = 'orange' | 'yellow' | 'blue' | 'green' | 'purple' | 'white';
-export type PlushKind = 'giraffe' | 'elephant' | 'penguin' | 'bear' | 'rabbit' | 'fox' | 'whale' | 'dragon';
+export type PlushKind = 'giraffe' | 'elephant' | 'penguin' | 'bear' | 'rabbit' | 'fox' | 'whale' | 'dragon' | 'hedgehog' | 'owl' | 'marmot';
 export type ToyKind   = 'yoyo' | 'balloon' | 'guitar' | 'skateboard' | 'kite' | 'rubik';
-export type AdultItemKind = 'house' | 'car' | 'rocket' | 'boat';
+export type AdultItemKind = 'house' | 'house_north' | 'car' | 'rocket' | 'boat';
 
 export interface ShopHat       { kind: 'hat';        id: HatKind;       name: string; price: number; unlockedAt: 'teen' | 'adult'; }
 export interface ShopColor     { kind: 'color';      id: ColorKind;     name: string; price: number; body: string; shadow: string; unlockedAt: LifeStage; }
@@ -115,9 +115,9 @@ export const SHOP_PLUSHES: ShopPlush[] = [
   { kind: 'plush', id: 'fox',      name: 'Renard pas pris en photo',    price: 150, emoji: '🦊', unlockedAt: 'baby' },
   { kind: 'plush', id: 'whale',    name: 'Billy',   price: 150, emoji: '🐳', unlockedAt: 'baby' },
   { kind: 'plush', id: 'dragon',   name: 'Dragon',    price: 180, emoji: '🐲', unlockedAt: 'baby' },
-  { kind: 'plush', id: 'dragon',   name: 'Petit choupisson',    price: 200, emoji: '🦔', unlockedAt: 'baby' },
-  { kind: 'plush', id: 'dragon',   name: 'Petite chouette',    price: 200, emoji: '🦉', unlockedAt: 'baby' },
-  { kind: 'plush', id: 'dragon',   name: 'Grosse marmotte',    price: 220, emoji: '🦫', unlockedAt: 'baby' },
+  { kind: 'plush', id: 'hedgehog', name: 'Petit choupisson',    price: 200, emoji: '🦔', unlockedAt: 'baby' },
+  { kind: 'plush', id: 'owl',      name: 'Petite chouette',    price: 200, emoji: '🦉', unlockedAt: 'baby' },
+  { kind: 'plush', id: 'marmot',   name: 'Grosse marmotte',    price: 220, emoji: '🦫', unlockedAt: 'baby' },
 ];
 
 export const SHOP_TOYS: ShopToy[] = [
@@ -131,9 +131,9 @@ export const SHOP_TOYS: ShopToy[] = [
 export const SHOP_ADULT_ITEMS: ShopAdultItem[] = [
   { kind: 'adult_item', id: 'car',    name: 'Voiture', price: 2000, emoji: '🚗', unlockedAt: 'adult' },
   { kind: 'adult_item', id: 'boat',   name: 'Bateau',  price: 2400, emoji: '⛵', unlockedAt: 'adult' },
-  { kind: 'adult_item', id: 'house',  name: 'Maison à Audun',  price: 5000, emoji: '🏠', unlockedAt: 'adult' },
-  { kind: 'adult_item', id: 'rocket', name: 'Fusée',   price: 10000, emoji: '🚀', unlockedAt: 'adult' },
-  { kind: 'adult_item', id: 'house',  name: 'Maison dans le Nord',  price: 50000, emoji: '🏡', unlockedAt: 'adult' },
+  { kind: 'adult_item', id: 'house',       name: 'Maison à Audun',  price: 5000, emoji: '🏠', unlockedAt: 'adult' },
+  { kind: 'adult_item', id: 'rocket',      name: 'Fusée',   price: 10000, emoji: '🚀', unlockedAt: 'adult' },
+  { kind: 'adult_item', id: 'house_north', name: 'Maison dans le Nord',  price: 50000, emoji: '🏡', unlockedAt: 'adult' },
 ];
 
 export type GameEventKind = 'birthday' | 'gift' | 'visitor' | 'mood';
