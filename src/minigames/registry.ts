@@ -7,6 +7,7 @@ import { FlagGame } from './Flag/FlagGame';
 import { HeadingGame } from './Heading/HeadingGame';
 import { SprintGame } from './Sprint/SprintGame';
 import { SequenceGame } from './Sequence/SequenceGame';
+import { WateringGame } from './Watering/WateringGame';
 
 export const MINIGAMES: MinigameDefinition[] = [
   {
@@ -95,6 +96,17 @@ export const MINIGAMES: MinigameDefinition[] = [
       happiness: Math.round((score / maxScore) * 30),
       love: score === maxScore ? 12 : Math.round((score / maxScore) * 6),
       currency: score * 3,
+    }),
+  },
+  {
+    id: 'watering',
+    name: 'Arrosage 🚿',
+    icon: '🪴',
+    Component: WateringGame,
+    computeReward: ({ score, maxScore }) => ({
+      happiness: Math.round((score / maxScore) * 26),
+      love: score === maxScore ? 10 : Math.round((score / maxScore) * 5),
+      currency: score * 4,
     }),
   },
 ];
