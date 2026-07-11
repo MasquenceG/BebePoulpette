@@ -11,6 +11,13 @@ import heartStyles from './HeartBurst.module.scss';
 
 const HEART_EMOJIS = ['❤️', '🧡', '💛', '💚', '💙', '💜', '🩷', '🩵', '🤍', '💕', '💗', '💓', '💞', '💝', '😘', '🥰', '😍', '💋'];
 
+// Plats préparés salés — chatChoux les adore tous ! (jamais de cru, jamais de sucré)
+const MEAL_EMOJIS = ['🍲', '🍝', '🍜', '🍛', '🍣', '🍱', '🥘', '🍕', '🌮', '🌯', '🥙', '🥗', '🍔', '🌭', '🥟', '🍤', '🧆', '🫕', '🍚', '🥪', '🍟'];
+
+function randomMeal() {
+  return MEAL_EMOJIS[Math.floor(Math.random() * MEAL_EMOJIS.length)]!;
+}
+
 // 7 positions fixes pour les cacas — bords et coins, jamais au centre (pieuvre).
 const POOP_SLOTS: React.CSSProperties[] = [
   { left: '4%',  bottom: '6%'  },
@@ -56,7 +63,7 @@ function PoulpetteBase({ pet, size = 180 }: PoulpetteProps) {
   useEffect(() => {
     return subscribe((event) => {
       if (event === 'feed-meal' || event === 'feed-treat') {
-        const emoji = event === 'feed-meal' ? '🥘' : '🍬';
+        const emoji = event === 'feed-meal' ? randomMeal() : '🍬';
         const id = _id++;
         setFeedAnim({ id, emoji });
         setTimeout(() => { setFeedAnim(null); setEating(true); }, 600);
