@@ -20,6 +20,7 @@ import {
   WORK_PAY_PER_HOUR,
   WORK_ENERGY_DRAIN_PER_HOUR,
   WORK_LOVE_DRAIN_PER_HOUR,
+  WORK_FORGOTTEN_AFTER_HOURS,
   WORK_FORGOTTEN_HAPPINESS_PENALTY,
   WORK_FORGOTTEN_LOVE_PENALTY,
   WORK_FORGOTTEN_ENERGY_PENALTY,
@@ -29,7 +30,6 @@ import { clampStat } from '@/game/engine/decay';
 import { checkBirthday, checkGift } from '@/game/engine/events';
 import { checkNeglect } from '@/game/engine/neglect';
 import { computeOfflineGameMs } from '@/game/engine/offline';
-import { isNightTime } from '@/game/engine/time';
 import { createInitialState } from '@/game/state/initialState';
 import type { GameAction } from '@/game/state/actions';
 import type { GameState, MinigameReward, PetState, Stats } from '@/game/types';
@@ -126,14 +126,17 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         };
       }
 
-      // Oubli le soir : si encore au travail au passage jour → nuit, dépression.
-      const wasNight = isNightTime(state.lastTickAt);
-      const isNight  = isNightTime(action.now);
-      if (!wasNight && isNight && petAfterWork.isWorking) {
+      // Oubli de la retirer : trop d'heures consécutives au travail → dépression.
+      const workedTooLong =
+        petAfterWork.isWorking &&
+        petAfterWork.workStartedAtAge != null &&
+        petAfterWork.ageMs - petAfterWork.workStartedAtAge >= WORK_FORGOTTEN_AFTER_HOURS * HOUR;
+      if (workedTooLong) {
         petAfterWork = {
           ...petAfterWork,
           isWorking: false,
           workStartedAtAge: null,
+          pendingWorkPay: 0,
           stats: addStats(petAfterWork.stats, {
             happiness: -WORK_FORGOTTEN_HAPPINESS_PENALTY,
             love: -WORK_FORGOTTEN_LOVE_PENALTY,
