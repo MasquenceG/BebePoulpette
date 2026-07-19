@@ -3,6 +3,7 @@ import { deriveEmotion } from '@/game/engine/mood';
 import { getEvolutionTier } from '@/game/engine/evolution';
 import { useGameDispatch, useGameState } from '@/hooks/useGame';
 import { useUiEventSubscriber } from '@/game/state/uiEvents';
+import { playEatingSound } from '@/game/audio/eatingSound';
 import type { PetState } from '@/game/types';
 import { EggSvg } from './svg/EggSvg';
 import { OctopusSvg } from './svg/OctopusSvg';
@@ -66,6 +67,7 @@ function PoulpetteBase({ pet, size = 180 }: PoulpetteProps) {
         const emoji = event === 'feed-meal' ? randomMeal() : '🍬';
         const id = _id++;
         setFeedAnim({ id, emoji });
+        playEatingSound();
         setTimeout(() => { setFeedAnim(null); setEating(true); }, 600);
         setTimeout(() => setEating(false), 1100);
       }
