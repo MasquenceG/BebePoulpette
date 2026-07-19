@@ -3,6 +3,7 @@ import { useGameState, useGameDispatch } from '@/hooks/useGame';
 import { useNeglectCheck } from '@/hooks/useNeglectCheck';
 import { FeedMealButton, FeedTreatButton } from '@/components/actions/FeedMenu';
 import { SleepToggle } from '@/components/actions/SleepToggle';
+import { WorkToggle } from '@/components/actions/WorkToggle';
 import { CuddleButton } from '@/components/actions/CuddleButton';
 import { EventToast } from '@/components/events/EventToast';
 import styles from './ActionBar.module.scss';
@@ -24,6 +25,7 @@ export function ActionBar({ onOpenGames }: ActionBarProps) {
   const { stage, sulking } = state.pet;
   const canDiscipline = stage === 'baby' || stage === 'child' || stage === 'teen';
   const isEgg = stage === 'egg';
+  const isAdult = stage === 'adult';
 
   return (
     <>
@@ -38,6 +40,7 @@ export function ActionBar({ onOpenGames }: ActionBarProps) {
             <FeedTreatButton />
             <SleepToggle />
             {!isEgg && <CuddleButton />}
+            {isAdult && <WorkToggle />}
             {canDiscipline && sulking && (
               <button
                 className={`${btnStyles.actionBtn} ${styles.disciplineBtn}`}

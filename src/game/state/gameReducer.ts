@@ -17,12 +17,19 @@ import {
   TREAT_HEALTH_PENALTY,
   TREAT_STREAK_HEALTH_THRESHOLD,
   TREAT_STREAK_WINDOW_MS,
+  WORK_PAY_PER_HOUR,
+  WORK_ENERGY_DRAIN_PER_HOUR,
+  WORK_LOVE_DRAIN_PER_HOUR,
+  WORK_FORGOTTEN_HAPPINESS_PENALTY,
+  WORK_FORGOTTEN_LOVE_PENALTY,
+  WORK_FORGOTTEN_ENERGY_PENALTY,
 } from '@/game/constants';
 import { advancePet } from '@/game/engine/advance';
 import { clampStat } from '@/game/engine/decay';
 import { checkBirthday, checkGift } from '@/game/engine/events';
 import { checkNeglect } from '@/game/engine/neglect';
 import { computeOfflineGameMs } from '@/game/engine/offline';
+import { isNightTime } from '@/game/engine/time';
 import { createInitialState } from '@/game/state/initialState';
 import type { GameAction } from '@/game/state/actions';
 import type { GameState, MinigameReward, PetState, Stats } from '@/game/types';
@@ -100,16 +107,51 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
           ? { ...advancedPet, lastNeglectWarnAt: action.now }
           : advancedPet;
 
+      // Travail : salaire accumulé + fatigue/manque pendant que la pieuvre travaille.
+      // Le reliquat (pendingWorkPay) évite de perdre les fractions de po entre deux ticks.
+      const hoursElapsed = gameElapsed / HOUR;
+      let petAfterWork = petAfterNeglect;
+      let currency = state.currency;
+      if (petAfterNeglect.isWorking) {
+        const totalPay = petAfterNeglect.pendingWorkPay + WORK_PAY_PER_HOUR * hoursElapsed;
+        const wholePay = Math.floor(totalPay);
+        currency += wholePay;
+        petAfterWork = {
+          ...petAfterNeglect,
+          pendingWorkPay: totalPay - wholePay,
+          stats: addStats(petAfterNeglect.stats, {
+            energy: -WORK_ENERGY_DRAIN_PER_HOUR * hoursElapsed,
+            love: -WORK_LOVE_DRAIN_PER_HOUR * hoursElapsed,
+          }),
+        };
+      }
+
+      // Oubli le soir : si encore au travail au passage jour → nuit, dépression.
+      const wasNight = isNightTime(state.lastTickAt);
+      const isNight  = isNightTime(action.now);
+      if (!wasNight && isNight && petAfterWork.isWorking) {
+        petAfterWork = {
+          ...petAfterWork,
+          isWorking: false,
+          workStartedAtAge: null,
+          stats: addStats(petAfterWork.stats, {
+            happiness: -WORK_FORGOTTEN_HAPPINESS_PENALTY,
+            love: -WORK_FORGOTTEN_LOVE_PENALTY,
+            energy: -WORK_FORGOTTEN_ENERGY_PENALTY,
+          }),
+        };
+      }
+
       // Événements spéciaux (seulement si aucun event en cours).
       const activeEvent =
         state.activeEvent ??
-        checkBirthday(petAfterNeglect, gameElapsed) ??
-        checkGift(petAfterNeglect, gameElapsed) ??
+        checkBirthday(petAfterWork, gameElapsed) ??
+        checkGift(petAfterWork, gameElapsed) ??
         null;
 
       // Perte d'items liés au stade (doudous à l'ado, jouets à l'adulte).
       const prevStage = state.pet.stage;
-      const nextStageVal = petAfterNeglect.stage;
+      const nextStageVal = petAfterWork.stage;
       const stageIdx = (s: string) => ['egg','baby','child','teen','adult'].indexOf(s);
       let ownedPlushes  = state.ownedPlushes;
       let ownedToys     = state.ownedToys;
@@ -122,7 +164,8 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
 
       return {
         ...state,
-        pet: petAfterNeglect,
+        pet: petAfterWork,
+        currency,
         activeEvent,
         lastTickAt: action.now,
         lastSeenAt: action.now,
@@ -153,8 +196,21 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return { ...state, pet: feedTreat(state.pet) };
 
     case 'TOGGLE_SLEEP':
-      if (state.pet.stage === 'egg') return state;
+      if (state.pet.stage === 'egg' || state.pet.isWorking) return state;
       return { ...state, pet: { ...state.pet, isSleeping: !state.pet.isSleeping } };
+
+    case 'TOGGLE_WORK': {
+      if (state.pet.stage !== 'adult' || state.pet.isSleeping) return state;
+      const startingWork = !state.pet.isWorking;
+      return {
+        ...state,
+        pet: {
+          ...state.pet,
+          isWorking: startingWork,
+          workStartedAtAge: startingWork ? state.pet.ageMs : null,
+        },
+      };
+    }
 
     case 'CLEAN':
       if (state.pet.stage === 'egg') return state;

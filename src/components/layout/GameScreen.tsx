@@ -36,6 +36,7 @@ export function GameScreen({ onOpenGames, onOpenShop, onOpenRoom }: GameScreenPr
         <SleepOverlay />
         <div className={styles.badges}>
             {pet.isSleeping && <span className={styles.badge}>💤</span>}
+            {pet.isWorking && <span className={styles.badge}>💼</span>}
             {pet.poops.length > 0 && <span className={styles.badge}>🧹</span>}
             {pet.sickness && <span className={styles.badge}>🤒</span>}
           </div>

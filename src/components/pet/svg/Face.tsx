@@ -130,6 +130,17 @@ function Mouth({ emotion }: { emotion: Emotion }) {
       );
     case 'sleeping':
       return <ellipse cx={100} cy={MOUTH_Y} rx={4} ry={3} fill={INK} opacity={0.7} />;
+    case 'working':
+      // Sourire léger et concentré — au travail mais sereine
+      return (
+        <path
+          d={`M88 ${MOUTH_Y + 1} q12 8 24 0`}
+          stroke={INK}
+          strokeWidth={2.6}
+          fill="none"
+          strokeLinecap="round"
+        />
+      );
     case 'dirty':
     case 'neutral':
     default:
@@ -199,6 +210,7 @@ function Eyes({ emotion }: { emotion: Emotion }) {
           <Tear x={RIGHT} />
         </>
       );
+    case 'working':
     case 'dirty':
     case 'neutral':
     default:

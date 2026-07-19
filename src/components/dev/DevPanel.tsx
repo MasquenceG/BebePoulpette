@@ -47,6 +47,7 @@ export function DevPanel() {
               <div><dt>Cacas</dt><dd>{pet.poops.length}/3 (slots: {pet.poops.join(', ') || '—'})</dd></div>
               <div><dt>Maladie</dt><dd>{pet.sickness ? `${pet.sickness.kind} ${pet.sickness.dosesGiven}/${pet.sickness.dosesRequired}` : '—'}</dd></div>
               <div><dt>Ronchon</dt><dd>{pet.sulking ? '😤 oui' : '—'}</dd></div>
+              <div><dt>Travail</dt><dd>{pet.isWorking ? '💼 oui' : '—'}</dd></div>
               <div><dt>Évolution</dt><dd>{pet.evolutionScore.toFixed(0)}</dd></div>
               <div><dt>Monnaie</dt><dd>{state.currency} 🪙</dd></div>
               <div><dt>Bonheur moy.</dt><dd>{pet.happinessAccum.samples > 0 ? (pet.happinessAccum.sum / pet.happinessAccum.samples).toFixed(0) : '—'}</dd></div>
@@ -93,6 +94,7 @@ export function DevPanel() {
               <button onClick={() => dispatch({ type: 'DEV_NEXT_STAGE' })}>⏩ Stade suivant</button>
               <button onClick={() => dispatch({ type: 'DEV_ADD_CURRENCY', amount: 50 })}>🪙 +50 pièces</button>
               <button onClick={() => dispatch({ type: 'DEV_ADD_CURRENCY', amount: 500 })}>🪙 +500 pièces</button>
+              <button onClick={() => dispatch({ type: 'TOGGLE_WORK' })}>💼 Toggle travail</button>
             </div>
           </section>
 

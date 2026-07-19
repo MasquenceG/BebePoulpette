@@ -120,6 +120,20 @@ export const DISCIPLINE_LOVE_GAIN = 5;
 export const DISCIPLINE_UNJUST_HAPPINESS_LOSS = 10;
 export const DISCIPLINE_UNJUST_LOVE_LOSS = 8;
 
+// ----- Travail (adulte) — Ingénieur support émotionnel ---------------------
+/** Salaire visé : 100 po pour une journée (24h de jeu) de travail continu. */
+export const WORK_PAY_PER_HOUR = 100 / 24;
+/** Le travail fatigue et prive un peu de câlins pendant la journée. */
+export const WORK_ENERGY_DRAIN_PER_HOUR = 4;
+export const WORK_LOVE_DRAIN_PER_HOUR = 1.5;
+/** Heures réelles considérées comme « le soir » (oubli de la retirer du travail). */
+export const WORK_EVENING_HOUR = 20;
+export const WORK_MORNING_HOUR = 7;
+/** Pénalité infligée si le joueur oublie de la retirer du travail le soir. */
+export const WORK_FORGOTTEN_HAPPINESS_PENALTY = 30;
+export const WORK_FORGOTTEN_LOVE_PENALTY = 15;
+export const WORK_FORGOTTEN_ENERGY_PENALTY = 20;
+
 // ----- Tick ----------------------------------------------------------------
 /** Cadence du tick UI (le calcul reste basé sur le Δms réel). */
 export const TICK_INTERVAL_MS = 2 * SECOND;

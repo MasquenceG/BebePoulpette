@@ -19,6 +19,9 @@ export function createInitialPet(): PetState {
     lastNeglectWarnAt: null,
     sulking: false,
     lastSulkAtAge: null,
+    isWorking: false,
+    workStartedAtAge: null,
+    pendingWorkPay: 0,
   };
 }
 

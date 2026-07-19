@@ -33,7 +33,8 @@ export type Emotion =
   | 'dirty'
   | 'love'
   | 'sulk'    // ronchonnement — discipline nécessaire
-  | 'despair'; // tristesse extrême (négligence prolongée) — réversible
+  | 'despair' // tristesse extrême (négligence prolongée) — réversible
+  | 'working'; // au travail (Ingénieur support émotionnel)
 
 export type SicknessKind = 'cold' | 'tummy' | 'gloom';
 
@@ -74,6 +75,12 @@ export interface PetState {
   sulking: boolean;
   /** Dernier instant (ms de jeu) d'un épisode de ronchonnement. */
   lastSulkAtAge: number | null;
+  /** Au travail (Ingénieur support émotionnel — adulte uniquement). */
+  isWorking: boolean;
+  /** Instant (ms de jeu, ageMs) du début de la session de travail en cours. */
+  workStartedAtAge: number | null;
+  /** Reliquat de salaire (po) non encore crédité en entier — évite de perdre les fractions entre deux ticks. */
+  pendingWorkPay: number;
 }
 
 export type EvolutionTier = 'normal' | 'good' | 'great';

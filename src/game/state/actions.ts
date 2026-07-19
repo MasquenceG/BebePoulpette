@@ -7,6 +7,7 @@ export type GameAction =
   | { type: 'FEED_MEAL' }
   | { type: 'FEED_TREAT' }
   | { type: 'TOGGLE_SLEEP' }
+  | { type: 'TOGGLE_WORK' }
   | { type: 'CLEAN' }
   | { type: 'CLEAN_ONE'; slot: number }
   | { type: 'HEAL' }
