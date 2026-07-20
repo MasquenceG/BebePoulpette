@@ -79,8 +79,6 @@ export interface PetState {
   isWorking: boolean;
   /** Instant (ms de jeu, ageMs) du début de la session de travail en cours. */
   workStartedAtAge: number | null;
-  /** Reliquat de salaire (po) non encore crédité en entier — évite de perdre les fractions entre deux ticks. */
-  pendingWorkPay: number;
 }
 
 export type EvolutionTier = 'normal' | 'good' | 'great';

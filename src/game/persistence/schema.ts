@@ -31,7 +31,6 @@ export function migrate(raw: unknown): GameState | null {
   // Migration → travail
   if (typeof pet['isWorking'] !== 'boolean') pet['isWorking'] = false;
   if (!('workStartedAtAge' in pet)) pet['workStartedAtAge'] = null;
-  if (typeof pet['pendingWorkPay'] !== 'number') pet['pendingWorkPay'] = 0;
   // Migration → shop
   const s = raw as Record<string, unknown>;
   if (!Array.isArray(s['ownedHats']))         s['ownedHats'] = [];

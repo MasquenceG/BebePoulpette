@@ -21,7 +21,6 @@ export function createInitialPet(): PetState {
     lastSulkAtAge: null,
     isWorking: false,
     workStartedAtAge: null,
-    pendingWorkPay: 0,
   };
 }
 

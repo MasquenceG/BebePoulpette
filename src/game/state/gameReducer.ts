@@ -107,18 +107,14 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
           ? { ...advancedPet, lastNeglectWarnAt: action.now }
           : advancedPet;
 
-      // Travail : salaire accumulé + fatigue/manque pendant que la pieuvre travaille.
-      // Le reliquat (pendingWorkPay) évite de perdre les fractions de po entre deux ticks.
+      // Travail : fatigue/manque pendant que la pieuvre travaille (le salaire, lui,
+      // n'est versé qu'à la sortie du travail — voir TOGGLE_WORK et workedTooLong ci-dessous).
       const hoursElapsed = gameElapsed / HOUR;
       let petAfterWork = petAfterNeglect;
       let currency = state.currency;
       if (petAfterNeglect.isWorking) {
-        const totalPay = petAfterNeglect.pendingWorkPay + WORK_PAY_PER_HOUR * hoursElapsed;
-        const wholePay = Math.floor(totalPay);
-        currency += wholePay;
         petAfterWork = {
           ...petAfterNeglect,
-          pendingWorkPay: totalPay - wholePay,
           stats: addStats(petAfterNeglect.stats, {
             energy: -WORK_ENERGY_DRAIN_PER_HOUR * hoursElapsed,
             love: -WORK_LOVE_DRAIN_PER_HOUR * hoursElapsed,
@@ -126,17 +122,19 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         };
       }
 
-      // Oubli de la retirer : trop d'heures consécutives au travail → dépression.
+      // Oubli de la retirer : trop d'heures consécutives au travail → burn-out.
+      // Le salaire dû jusqu'au seuil est quand même versé, puis la dépression tombe.
       const workedTooLong =
         petAfterWork.isWorking &&
         petAfterWork.workStartedAtAge != null &&
         petAfterWork.ageMs - petAfterWork.workStartedAtAge >= WORK_FORGOTTEN_AFTER_HOURS * HOUR;
       if (workedTooLong) {
+        const hoursWorked = (petAfterWork.ageMs - petAfterWork.workStartedAtAge!) / HOUR;
+        currency += Math.floor(WORK_PAY_PER_HOUR * hoursWorked);
         petAfterWork = {
           ...petAfterWork,
           isWorking: false,
           workStartedAtAge: null,
-          pendingWorkPay: 0,
           stats: addStats(petAfterWork.stats, {
             happiness: -WORK_FORGOTTEN_HAPPINESS_PENALTY,
             love: -WORK_FORGOTTEN_LOVE_PENALTY,
@@ -205,6 +203,16 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     case 'TOGGLE_WORK': {
       if (state.pet.stage !== 'adult' || state.pet.isSleeping) return state;
       const startingWork = !state.pet.isWorking;
+      // Fin de journée de travail : le salaire est versé au prorata du temps effectué.
+      if (!startingWork && state.pet.workStartedAtAge != null) {
+        const hoursWorked = (state.pet.ageMs - state.pet.workStartedAtAge) / HOUR;
+        const pay = Math.floor(WORK_PAY_PER_HOUR * hoursWorked);
+        return {
+          ...state,
+          currency: state.currency + pay,
+          pet: { ...state.pet, isWorking: false, workStartedAtAge: null },
+        };
+      }
       return {
         ...state,
         pet: {
