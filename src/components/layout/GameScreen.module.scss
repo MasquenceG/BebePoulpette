@@ -96,3 +96,17 @@
   &:hover  { background: #ffcccc; transform: translateY(-1px); }
   &:active { transform: scale(0.95); }
 }
+
+.boatBtn {
+  @include tap-target;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1a6fa8;
+  background: #dff2ff;
+  border: 2px solid #b8e2fb;
+  border-radius: $radius-pill;
+  padding: $space-1 $space-4;
+  transition: transform 0.12s, background 0.12s;
+  &:hover  { background: #c8e9fc; transform: translateY(-1px); }
+  &:active { transform: scale(0.95); }
+}

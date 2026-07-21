@@ -21,9 +21,10 @@ interface GameScreenProps {
   onOpenShop: () => void;
   onOpenRoom: () => void;
   onOpenCar: () => void;
+  onOpenBoat: () => void;
 }
 
-export function GameScreen({ onOpenGames, onOpenShop, onOpenRoom, onOpenCar }: GameScreenProps) {
+export function GameScreen({ onOpenGames, onOpenShop, onOpenRoom, onOpenCar, onOpenBoat }: GameScreenProps) {
   const { pet, currency, ownedAdultItems } = useGameState();
 
   return (
@@ -57,6 +58,11 @@ export function GameScreen({ onOpenGames, onOpenShop, onOpenRoom, onOpenCar }: G
         {ownedAdultItems.includes('car') && (
           <button className={styles.carBtn} onClick={onOpenCar} title="Voiture">
             🚗 Voiture
+          </button>
+        )}
+        {ownedAdultItems.includes('boat') && (
+          <button className={styles.boatBtn} onClick={onOpenBoat} title="Bateau">
+            ⛵ Bateau
           </button>
         )}
         <ResetButton />

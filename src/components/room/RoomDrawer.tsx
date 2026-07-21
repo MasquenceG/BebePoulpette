@@ -355,7 +355,19 @@ function RoomDecor({ stage, decorRef }: { stage: LifeStage; decorRef: React.Ref<
           <span className={styles.decorItem} style={{ left: '40%', top: '4%' }}>💡</span>
           <span className={styles.decorItem} style={{ left: '20%', top: '22%' }}>☕</span>
           <span className={styles.decorItem} style={{ left: '72%', top: '20%' }}>📰</span>
-          <div className={styles.window}>🌇</div>
+          <div className={styles.window}>
+            <div className={styles.windowFrame}>
+              <div className={styles.windowPane}>
+                <div className={styles.windowSky}>
+                  <div className={styles.windowSun} />
+                  <div className={styles.windowSkyline} />
+                </div>
+              </div>
+              <div className={styles.windowCrossV} />
+              <div className={styles.windowCrossH} />
+            </div>
+            <div className={styles.windowSill} />
+          </div>
         </div>
       );
   }

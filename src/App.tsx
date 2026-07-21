@@ -6,10 +6,11 @@ import { GamesPage } from '@/components/minigames/GamesPage';
 import { ShopScreen } from '@/components/shop/ShopScreen';
 import { RoomDrawer } from '@/components/room/RoomDrawer';
 import { CarScene } from '@/components/car/CarScene';
+import { BoatScene } from '@/components/boat/BoatScene';
 import { DevPanel } from '@/components/dev/DevPanel';
 import styles from '@/App.module.scss';
 
-type AppView = 'main' | 'games' | 'shop' | 'room' | 'car';
+type AppView = 'main' | 'games' | 'shop' | 'room' | 'car' | 'boat';
 
 export default function App() {
   const [view, setView] = useState<AppView>('main');
@@ -23,11 +24,13 @@ export default function App() {
             onOpenShop={() => setView('shop')}
             onOpenRoom={() => setView('room')}
             onOpenCar={() => setView('car')}
+            onOpenBoat={() => setView('boat')}
           />
           {view === 'games' && <GamesPage onBack={() => setView('main')} />}
           {view === 'shop'  && <ShopScreen onClose={() => setView('main')} />}
           {view === 'room'  && <RoomDrawer onClose={() => setView('main')} />}
           {view === 'car'   && <CarScene onClose={() => setView('main')} />}
+          {view === 'boat'  && <BoatScene onClose={() => setView('main')} />}
           <DevPanel />
         </main>
       </GameProvider>
