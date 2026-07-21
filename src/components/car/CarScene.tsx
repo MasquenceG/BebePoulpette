@@ -73,19 +73,19 @@ export function CarScene({ onClose }: Props) {
             <div className={`${styles.palm} ${styles.palm1}`}>
               <div className={styles.palmTrunk} />
               <div className={styles.palmLeaves}>
-                <span /><span /><span /><span /><span />
+                <span /><span /><span /><span /><span /><span /><span />
               </div>
             </div>
             <div className={`${styles.palm} ${styles.palm2}`}>
               <div className={styles.palmTrunk} />
               <div className={styles.palmLeaves}>
-                <span /><span /><span /><span /><span />
+                <span /><span /><span /><span /><span /><span /><span />
               </div>
             </div>
             <div className={`${styles.palm} ${styles.palm3}`}>
               <div className={styles.palmTrunk} />
               <div className={styles.palmLeaves}>
-                <span /><span /><span /><span /><span />
+                <span /><span /><span /><span /><span /><span /><span />
               </div>
             </div>
           </div>

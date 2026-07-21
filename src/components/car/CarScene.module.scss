@@ -185,6 +185,8 @@
 .palm2 { left: 82%; bottom: 24%; transform: scale(1.05); }
 .palm3 { left: 20%; bottom: 34%; transform: scale(0.6); opacity: 0.85; }
 
+// Balancement du tronc au vent — durée/délai propres à chaque palmier pour
+// désynchroniser le mouvement (jamais deux arbres qui bougent pareil).
 .palmTrunk {
   position: absolute;
   bottom: 0;
@@ -193,7 +195,17 @@
   height: 70px;
   background: linear-gradient(180deg, #b98a4f, #8a6032);
   border-radius: 6px;
-  transform: translateX(-50%) rotate(-4deg);
+  transform-origin: 50% 100%;
+  animation: trunk-sway 4s ease-in-out infinite alternate;
+}
+
+.palm1 .palmTrunk { animation-duration: 3.6s; animation-delay: 0s; }
+.palm2 .palmTrunk { animation-duration: 4.4s; animation-delay: -1.2s; }
+.palm3 .palmTrunk { animation-duration: 3.9s; animation-delay: -2.4s; }
+
+@keyframes trunk-sway {
+  0%   { transform: translateX(-50%) rotate(-5deg); }
+  100% { transform: translateX(-50%) rotate(-1deg); }
 }
 
 .palmLeaves {
@@ -203,23 +215,36 @@
   transform: translateX(-50%);
   width: 0;
   height: 0;
+  transform-origin: 0 50%;
+  animation: leaves-sway 4s ease-in-out infinite alternate;
 
   span {
     position: absolute;
     top: 0;
     left: 0;
-    width: 46px;
-    height: 16px;
-    background: linear-gradient(90deg, #3fae52, #6bd66e);
+    width: 48px;
+    height: 17px;
+    background: linear-gradient(90deg, #349248, #5fc862);
     border-radius: 0 50% 50% 50%;
     transform-origin: 0 50%;
 
-    &:nth-child(1) { transform: rotate(-55deg); }
-    &:nth-child(2) { transform: rotate(-20deg); }
-    &:nth-child(3) { transform: rotate(15deg); }
-    &:nth-child(4) { transform: rotate(50deg); }
-    &:nth-child(5) { transform: rotate(85deg); }
+    &:nth-child(1) { transform: rotate(-80deg); width: 40px; }
+    &:nth-child(2) { transform: rotate(-52deg); }
+    &:nth-child(3) { transform: rotate(-24deg); }
+    &:nth-child(4) { transform: rotate(4deg);  width: 50px; }
+    &:nth-child(5) { transform: rotate(32deg); }
+    &:nth-child(6) { transform: rotate(60deg); }
+    &:nth-child(7) { transform: rotate(88deg); width: 40px; }
   }
+}
+
+.palm1 .palmLeaves { animation-duration: 3.6s; animation-delay: 0s; }
+.palm2 .palmLeaves { animation-duration: 4.4s; animation-delay: -1.2s; }
+.palm3 .palmLeaves { animation-duration: 3.9s; animation-delay: -2.4s; }
+
+@keyframes leaves-sway {
+  0%   { transform: translateX(-50%) rotate(-6deg) scale(1); }
+  100% { transform: translateX(-50%) rotate(4deg) scale(1.03); }
 }
 
 // ── Route ────────────────────────────────────────────────────────────────────
