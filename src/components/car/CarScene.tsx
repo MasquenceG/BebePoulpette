@@ -97,17 +97,17 @@ export function CarScene({ onClose }: Props) {
 
           {/* Voiture */}
           <div className={styles.car}>
+            <div className={styles.petSeat}>
+              <OctopusSvg
+                emotion={emotion}
+                stage="adult"
+                tier={tier}
+                equippedHat={equippedHat}
+                equippedColor={equippedColor}
+              />
+            </div>
             <div className={styles.carBody}>
               <div className={styles.windshield} />
-              <div className={styles.petSeat}>
-                <OctopusSvg
-                  emotion={emotion}
-                  stage="adult"
-                  tier={tier}
-                  equippedHat={equippedHat}
-                  equippedColor={equippedColor}
-                />
-              </div>
             </div>
             <div className={styles.carHood} />
             <div className={styles.carBumperFront} />

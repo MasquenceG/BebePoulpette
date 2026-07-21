@@ -295,6 +295,7 @@
   background: linear-gradient(180deg, #ff5252 0%, #e02f2f 55%, #b81f1f 100%);
   box-shadow: 0 10px 18px rgba(20, 10, 10, 0.3), inset 0 -8px 12px rgba(0, 0, 0, 0.15);
   overflow: visible;
+  z-index: 1;
 }
 
 .carHood {
@@ -306,6 +307,7 @@
   background: linear-gradient(180deg, #ff5252, #c92626);
   border-radius: 14px 4px 4px 14px;
   box-shadow: inset 0 -4px 8px rgba(0, 0, 0, 0.15);
+  z-index: 8;
 }
 
 .carBumperFront {
@@ -317,6 +319,7 @@
   background: #d8d8d8;
   border-radius: 6px;
   box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  z-index: 8;
 }
 
 .carBumperBack {
@@ -328,6 +331,7 @@
   background: #d8d8d8;
   border-radius: 6px;
   box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  z-index: 8;
 }
 
 .headlight {
@@ -339,6 +343,7 @@
   border-radius: 50%;
   background: radial-gradient(circle, #fff6c9, #ffd23f);
   box-shadow: 0 0 6px rgba(255, 210, 63, 0.7);
+  z-index: 8;
 }
 
 .taillight {
@@ -350,6 +355,7 @@
   border-radius: 50%;
   background: #ff8a8a;
   box-shadow: 0 0 5px rgba(255, 40, 40, 0.6);
+  z-index: 8;
 }
 
 // Pare-brise (décapotable : pas de toit, juste le pare-brise avant)
@@ -363,17 +369,19 @@
   border-radius: 10px 4px 0 0;
   clip-path: polygon(0% 100%, 18% 0%, 100% 0%, 100% 100%);
   box-shadow: inset -4px -4px 8px rgba(255, 255, 255, 0.35);
+  z-index: 2;
 }
 
-// Siège où la pieuvre est assise
+// Siège où la pieuvre est assise — DERRIÈRE la carrosserie/le pare-brise (z-index
+// inférieur), pour que seul son buste dépasse au-dessus du rebord de la portière.
 .petSeat {
   position: absolute;
   left: 50%;
-  bottom: 18px;
+  bottom: 40px; // aligné sur l'ancien bottom (22px carBody + 18px)
   width: 100px;
   height: 100px;
   transform: translateX(-50%);
-  z-index: 6;
+  z-index: 0;
   filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.25));
   animation: pet-sway 3s ease-in-out infinite;
 }
