@@ -110,3 +110,17 @@
   &:hover  { background: #c8e9fc; transform: translateY(-1px); }
   &:active { transform: scale(0.95); }
 }
+
+.rocketBtn {
+  @include tap-target;
+  font-size: 13px;
+  font-weight: 700;
+  color: #5a3fa8;
+  background: #ece3ff;
+  border: 2px solid #d3c2fb;
+  border-radius: $radius-pill;
+  padding: $space-1 $space-4;
+  transition: transform 0.12s, background 0.12s;
+  &:hover  { background: #ddccfc; transform: translateY(-1px); }
+  &:active { transform: scale(0.95); }
+}

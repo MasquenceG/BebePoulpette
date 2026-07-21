@@ -404,6 +404,139 @@
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
+// ── Maison à Audun — salon (après déménagement) ─────────────────────────────
+
+.tv {
+  position: absolute;
+  left: 6%;
+  bottom: 30%;
+  width: 66px;
+  z-index: 3;
+}
+
+.tvScreen {
+  position: relative;
+  width: 100%;
+  height: 42px;
+  background: #1a1a1a;
+  border: 3px solid #2b2b2b;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.tvGlow {
+  position: absolute;
+  inset: 3px;
+  border-radius: 3px;
+  background: linear-gradient(135deg, #6ecbff 0%, #3a8fd6 50%, #2a5f9e 100%);
+  opacity: 0.9;
+  animation: tv-flicker 3.4s ease-in-out infinite;
+}
+
+@keyframes tv-flicker {
+  0%, 100% { opacity: 0.85; }
+  45%       { opacity: 1; }
+  50%       { opacity: 0.6; }
+  55%       { opacity: 0.95; }
+}
+
+.tvStand {
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  width: 24px;
+  height: 10px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #4a3f38, #2e251f);
+  border-radius: 0 0 4px 4px;
+}
+
+.console {
+  position: absolute;
+  left: 6%;
+  bottom: 24%;
+  width: 46px;
+  z-index: 4;
+}
+
+.consoleBody {
+  width: 100%;
+  height: 14px;
+  background: linear-gradient(180deg, #3a3a3a, #1e1e1e);
+  border-radius: 4px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.consoleCartridge {
+  position: absolute;
+  top: -16px;
+  left: 8px;
+  width: 20px;
+  height: 18px;
+  background: linear-gradient(160deg, #f4d35e, #e0ad2a);
+  border-radius: 3px 3px 1px 1px;
+  border: 1.5px solid #b8871a;
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.25);
+}
+
+.sofa {
+  position: absolute;
+  right: 5%;
+  bottom: 22%;
+  width: 128px;
+  height: 60px;
+  z-index: 3;
+}
+
+.sofaBack {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 34px;
+  background: linear-gradient(180deg, #9a9fa6, #767b82);
+  border-radius: 14px 14px 5px 5px;
+}
+
+.sofaSeat {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  bottom: 8px;
+  height: 26px;
+  background: linear-gradient(180deg, #8a8f96, #666b72);
+  border-radius: 12px;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.22);
+}
+
+.sofaArm {
+  position: absolute;
+  bottom: 5px;
+  width: 20px;
+  height: 34px;
+  background: linear-gradient(180deg, #9a9fa6, #767b82);
+  border-radius: 10px;
+
+  &[data-side='left']  { left: -8px; }
+  &[data-side='right'] { right: -8px; }
+}
+
+.sofaCushion {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  width: 40px;
+  height: 18px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #b0b4ba, #9298a0);
+  border-radius: 8px;
+  opacity: 0.9;
+}
+
 // ── Étagère chapeaux ─────────────────────────────────────────────────────────
 
 .hatShelf {

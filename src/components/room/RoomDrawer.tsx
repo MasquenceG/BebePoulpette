@@ -51,6 +51,8 @@ const STAGE_LABELS: Record<LifeStage, string> = {
   adult: 'Appartement 🏙️',
 };
 
+const ADULT_LABEL_HOUSE = 'Maison à Audun 🏡';
+
 function isNightTime(): boolean {
   const h = new Date().getHours();
   return h >= 20 || h < 7;
@@ -99,7 +101,9 @@ export function RoomDrawer({ onClose }: Props) {
   const plushItems  = ownedPlushes.map((id) => SHOP_PLUSHES.find((p) => p.id === id)!).filter(Boolean);
   const toyItems    = ownedToys.map((id) => SHOP_TOYS.find((t) => t.id === id)!).filter(Boolean);
   const hatItems    = ownedHats.map((id) => SHOP_HATS.find((h) => h.id === id)!).filter(Boolean);
-  const adultItems  = ownedAdultItems.map((id) => SHOP_ADULT_ITEMS.find((i) => i.id === id)!).filter(Boolean);
+  const hasHouse    = ownedAdultItems.includes('house');
+  // La Maison à Audun est un déménagement (change le décor de la chambre), pas un objet affiché à part.
+  const adultItems  = ownedAdultItems.filter((id) => id !== 'house').map((id) => SHOP_ADULT_ITEMS.find((i) => i.id === id)!).filter(Boolean);
   const hasAnything = plushItems.length + toyItems.length + hatItems.length + adultItems.length > 0;
 
   // Animation d'entrée
@@ -185,7 +189,7 @@ export function RoomDrawer({ onClose }: Props) {
         </div>
 
         {/* Titre */}
-        <p className={styles.roomTitle}>{STAGE_LABELS[stage]}</p>
+        <p className={styles.roomTitle}>{stage === 'adult' && hasHouse ? ADULT_LABEL_HOUSE : STAGE_LABELS[stage]}</p>
 
         {/* G — Compteur de collection */}
         {hasAnything && (
@@ -193,7 +197,7 @@ export function RoomDrawer({ onClose }: Props) {
             {plushItems.length > 0  && <span>🧸 {plushItems.length}/{SHOP_PLUSHES.length}</span>}
             {toyItems.length > 0    && <span>🎮 {toyItems.length}/{SHOP_TOYS.length}</span>}
             {hatItems.length > 0    && <span>🎩 {hatItems.length}/{SHOP_HATS.length}</span>}
-            {adultItems.length > 0  && <span>🏠 {adultItems.length}/{SHOP_ADULT_ITEMS.length}</span>}
+            {adultItems.length > 0  && <span>🏠 {adultItems.length}/{SHOP_ADULT_ITEMS.length - 1}</span>}
           </div>
         )}
 
@@ -204,7 +208,7 @@ export function RoomDrawer({ onClose }: Props) {
           <RoomParticles stage={stage} />
 
           {/* Décor mural */}
-          <RoomDecor stage={stage} decorRef={decorRef} />
+          <RoomDecor stage={stage} decorRef={decorRef} hasHouse={hasHouse} />
 
           {/* Étagère à chapeaux */}
           {hatItems.length > 0 && (
@@ -302,7 +306,7 @@ export function RoomDrawer({ onClose }: Props) {
 }
 
 // Décor mural spécifique au stade
-function RoomDecor({ stage, decorRef }: { stage: LifeStage; decorRef: React.Ref<HTMLDivElement> }) {
+function RoomDecor({ stage, decorRef, hasHouse }: { stage: LifeStage; decorRef: React.Ref<HTMLDivElement>; hasHouse: boolean }) {
   switch (stage) {
     case 'egg':
       return (
@@ -368,6 +372,29 @@ function RoomDecor({ stage, decorRef }: { stage: LifeStage; decorRef: React.Ref<
             </div>
             <div className={styles.windowSill} />
           </div>
+
+          {/* Après déménagement : Maison à Audun — salon simple */}
+          {hasHouse && (
+            <>
+              <div className={styles.tv}>
+                <div className={styles.tvScreen}>
+                  <div className={styles.tvGlow} />
+                </div>
+                <div className={styles.tvStand} />
+              </div>
+              <div className={styles.console}>
+                <div className={styles.consoleBody} />
+                <div className={styles.consoleCartridge}>🧑‍🌾</div>
+              </div>
+              <div className={styles.sofa}>
+                <div className={styles.sofaBack} />
+                <div className={styles.sofaSeat} />
+                <div className={styles.sofaArm} data-side="left" />
+                <div className={styles.sofaArm} data-side="right" />
+                <div className={styles.sofaCushion} />
+              </div>
+            </>
+          )}
         </div>
       );
   }
@@ -417,6 +444,6 @@ function RoomParticles({ stage }: { stage: LifeStage }) {
 }
 
 function HatEmoji({ kind }: { kind: string }) {
-  const map: Record<string, string> = { straw: '👒', cowboy: '🤠', santa: '🎅', pirate: '🏴‍☠️', sunglasses: '🕶️' };
+  const map: Record<string, string> = { straw: '👒', cowboy: '🤠', santa: '🎅', pirate: '🏴‍☠️', sunglasses: '🕶️', astronaut: '🪖' };
   return <>{map[kind] ?? '🎩'}</>;
 }

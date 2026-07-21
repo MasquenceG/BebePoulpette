@@ -117,6 +117,65 @@ function SunglassesHat({ cx, cy }: HatProps) {
   );
 }
 
+function AstronautHelmet({ r, cx, cy }: HatProps) {
+  // Casque scaphandre : le dôme doit épouser la forme réelle du corps de la
+  // pieuvre pour l'englober en entier (pas la couper), pas juste un cercle
+  // générique. Le corps est dessiné dans OctopusSvg.tsx en
+  // `<ellipse cx={CX} cy={bodyY} rx={r} ry={r*0.88} />` — cx/cy reçus ici
+  // SONT CX/bodyY. On calque donc le dôme sur ce même centre, avec un rayon
+  // légèrement supérieur pour envelopper la tête sans la couper.
+  const domeRx = r * 1.08;
+  const domeRy = r * 0.98;
+  const domeCy = cy;
+  const domeBottom = domeCy + domeRy;
+  const glassId = `astro-glass-${cx}-${cy}`;
+
+  return (
+    <g>
+      <defs>
+        <radialGradient id={glassId} cx="38%" cy="30%" r="80%">
+          <stop offset="0%" stopColor="rgba(230, 245, 255, 0.35)" />
+          <stop offset="55%" stopColor="rgba(190, 225, 250, 0.22)" />
+          <stop offset="100%" stopColor="rgba(150, 195, 230, 0.18)" />
+        </radialGradient>
+      </defs>
+      {/* Col métallique — fine bande tout en bas du dôme, contre les tentacules */}
+      <ellipse cx={cx} cy={domeBottom - 2} rx={domeRx * 0.7} ry={domeRy * 0.1} fill="#9aa0a6" stroke="#5c6066" strokeWidth={1.5} />
+      <ellipse cx={cx} cy={domeBottom - 3} rx={domeRx * 0.7} ry={domeRy * 0.07} fill="#c4c9cf" opacity={0.7} />
+      {/* Petits boulons décoratifs sur le col */}
+      <circle cx={cx - domeRx * 0.55} cy={domeBottom - 2} r={1.6} fill="#6b6f75" />
+      <circle cx={cx + domeRx * 0.55} cy={domeBottom - 2} r={1.6} fill="#6b6f75" />
+      {/* Dôme de verre bombé — semi-transparent pour laisser voir le visage, calé sur la forme du corps */}
+      <ellipse
+        cx={cx}
+        cy={domeCy}
+        rx={domeRx}
+        ry={domeRy}
+        fill={`url(#${glassId})`}
+        stroke="#2b2b2b"
+        strokeWidth={2}
+      />
+      {/* Reflet lumineux façon verre bombé, en haut à gauche */}
+      <ellipse
+        cx={cx - domeRx * 0.4}
+        cy={domeCy - domeRy * 0.45}
+        rx={domeRx * 0.26}
+        ry={domeRy * 0.3}
+        fill="#ffffff"
+        opacity={0.55}
+      />
+      <ellipse
+        cx={cx + domeRx * 0.15}
+        cy={domeCy - domeRy * 0.6}
+        rx={domeRx * 0.09}
+        ry={domeRy * 0.11}
+        fill="#ffffff"
+        opacity={0.4}
+      />
+    </g>
+  );
+}
+
 export function Hat({ kind, r, cx, cy }: { kind: HatKind } & HatProps) {
   switch (kind) {
     case 'straw':  return <StrawHat  r={r} cx={cx} cy={cy} />;
@@ -124,5 +183,6 @@ export function Hat({ kind, r, cx, cy }: { kind: HatKind } & HatProps) {
     case 'santa':  return <SantaHat  r={r} cx={cx} cy={cy} />;
     case 'pirate': return <PirateHat r={r} cx={cx} cy={cy} />;
     case 'sunglasses': return <SunglassesHat r={r} cx={cx} cy={cy} />;
+    case 'astronaut': return <AstronautHelmet r={r} cx={cx} cy={cy} />;
   }
 }

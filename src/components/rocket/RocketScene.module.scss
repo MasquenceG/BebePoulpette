@@ -1,0 +1,437 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// ── Backdrop ─────────────────────────────────────────────────────────────────
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 30, 45, 0);
+  z-index: 100;
+  transition: background 0.35s ease;
+  pointer-events: none;
+}
+
+.backdropVisible {
+  background: rgba(10, 30, 45, 0.55);
+  pointer-events: all;
+}
+
+// ── Drawer ───────────────────────────────────────────────────────────────────
+
+.drawer {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) translateY(100%);
+  width: 100%;
+  max-width: $app-max-width;
+  height: 78dvh;
+  border-radius: 28px 28px 0 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.38s cubic-bezier(0.32, 0.72, 0, 1);
+  box-shadow: 0 -8px 40px rgba(10, 30, 45, 0.35);
+  will-change: transform;
+  background: linear-gradient(180deg, #1a1a3e 0%, #2d1b4e 55%, #120e28 100%);
+  color: #e8e0ff;
+}
+
+.drawerVisible {
+  transform: translateX(-50%) translateY(0);
+}
+
+// ── Poignée ──────────────────────────────────────────────────────────────────
+
+.handle {
+  @include flex-center;
+  padding: $space-2;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.handleBar {
+  width: 44px;
+  height: 5px;
+  border-radius: $radius-pill;
+  background: currentColor;
+  opacity: 0.25;
+}
+
+// ── Titre ────────────────────────────────────────────────────────────────────
+
+.sceneTitle {
+  text-align: center;
+  font-weight: 800;
+  font-size: 15px;
+  opacity: 0.85;
+  margin-bottom: $space-2;
+  flex-shrink: 0;
+}
+
+// ── Scène ────────────────────────────────────────────────────────────────────
+
+.scene {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  margin: 0 $space-3;
+  border-radius: $radius-lg $radius-lg 0 0;
+}
+
+// ── Cabine intérieure ────────────────────────────────────────────────────────
+
+.cabin {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #3a3550 0%, #2a2640 55%, #1c1830 100%);
+  overflow: hidden;
+
+  // Jointures des plaques métalliques du mur (grille de panneaux façon coque).
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-image:
+      repeating-linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.22) 0,
+        rgba(0, 0, 0, 0.22) 2px,
+        transparent 2px,
+        transparent 74px
+      ),
+      repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.18) 0,
+        rgba(0, 0, 0, 0.18) 2px,
+        transparent 2px,
+        transparent 68px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.05) 0,
+        rgba(255, 255, 255, 0.05) 1px,
+        transparent 1px,
+        transparent 74px
+      );
+    background-position: -1px 0, 0 -1px, 1px 0;
+  }
+
+  // Rangée de boulons — une seule ligne horizontale à mi-hauteur des murs.
+  // Chaque cellule fait 74px (même cadence que les plaques), le boulon (rond
+  // plein) n'occupe que ~6px au centre, le reste de la cellule est transparent.
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 6px;
+    transform: translateY(-50%);
+    z-index: 1;
+    pointer-events: none;
+    background-image: radial-gradient(
+      circle 3px at center,
+      #e8ecf0 0%,
+      #c2c8d0 55%,
+      #8a9098 85%,
+      #565b62 100%
+    );
+    background-size: 74px 6px;
+    background-repeat: repeat-x;
+    background-position: 37px 0;
+    filter: drop-shadow(0.5px 0.5px 0.5px rgba(0, 0, 0, 0.45));
+  }
+}
+
+.floorPanel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 16%;
+  background: linear-gradient(180deg, #4a4560, #2a2640);
+  box-shadow: inset 0 6px 10px rgba(0, 0, 0, 0.3);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.04) 0,
+      rgba(255, 255, 255, 0.04) 2px,
+      transparent 2px,
+      transparent 22px
+    );
+  }
+}
+
+// ── Hublot ───────────────────────────────────────────────────────────────────
+
+.porthole {
+  position: absolute;
+  left: 50%;
+  top: 4%;
+  width: 190px;
+  height: 190px;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.portholeGlass {
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.5);
+}
+
+.space {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 60% 35%, #1c2b52 0%, #0a0e24 70%, #05061a 100%);
+}
+
+.star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 4px 1px rgba(255, 255, 255, 0.8);
+  animation: star-blink 2.6s ease-in-out infinite;
+
+  &:nth-child(2) { animation-delay: 0.4s; }
+  &:nth-child(3) { animation-delay: 0.9s; }
+  &:nth-child(4) { animation-delay: 1.3s; }
+  &:nth-child(5) { animation-delay: 1.8s; }
+}
+
+@keyframes star-blink {
+  0%, 100% { opacity: 0.4; transform: scale(0.8); }
+  50%       { opacity: 1; transform: scale(1.2); }
+}
+
+.earth {
+  position: absolute;
+  right: -8%;
+  bottom: -12%;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #6ec4f0 0%, #2f7fc4 55%, #1a4f82 100%);
+  box-shadow: 0 0 16px 3px rgba(80, 160, 230, 0.5);
+  overflow: hidden;
+}
+
+.earthContinent1 {
+  position: absolute;
+  left: 10%;
+  top: 30%;
+  width: 30px;
+  height: 20px;
+  background: #4caf6a;
+  border-radius: 50% 60% 40% 50%;
+  opacity: 0.85;
+  transform: rotate(-12deg);
+}
+
+.earthContinent2 {
+  position: absolute;
+  right: 8%;
+  bottom: 12%;
+  width: 22px;
+  height: 16px;
+  background: #4caf6a;
+  border-radius: 50% 40% 60% 50%;
+  opacity: 0.85;
+  transform: rotate(10deg);
+}
+
+.portholeRing {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 8px solid #cfd4da;
+  background: transparent;
+  box-shadow:
+    0 6px 14px rgba(0, 0, 0, 0.4),
+    inset 0 2px 4px rgba(255, 255, 255, 0.6),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.25);
+}
+
+.portholeShine {
+  position: absolute;
+  left: 18%;
+  top: 14%;
+  width: 26px;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  filter: blur(2px);
+  transform: rotate(-25deg);
+}
+
+// ── Panneau de contrôle ──────────────────────────────────────────────────────
+
+.dashboard {
+  position: absolute;
+  left: 8%;
+  bottom: 20%;
+  width: 84px;
+  z-index: 3;
+}
+
+.screenPanel {
+  position: relative;
+  width: 100%;
+  height: 46px;
+  background: #0d1420;
+  border: 2px solid #3a4050;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+}
+
+.radarSweep {
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(
+    from 0deg,
+    rgba(90, 220, 140, 0.55) 0deg,
+    transparent 60deg,
+    transparent 360deg
+  );
+  animation: radar-spin 2.4s linear infinite;
+}
+
+@keyframes radar-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.blip {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #6bf0a0;
+  box-shadow: 0 0 4px 1px rgba(107, 240, 160, 0.8);
+  animation: blip-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes blip-pulse {
+  0%, 100% { opacity: 0.4; }
+  50%       { opacity: 1; }
+}
+
+.buttonRow {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.btn {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+
+.btnRed    { background: radial-gradient(circle at 35% 30%, #ff8a7a, #d9392a); }
+.btnYellow { background: radial-gradient(circle at 35% 30%, #ffe58a, #d9a92a); }
+.btnGreen  { background: radial-gradient(circle at 35% 30%, #a0f0a8, #3ab84e); }
+
+.lever {
+  position: absolute;
+  right: 6px;
+  bottom: 4px;
+  width: 6px;
+  height: 22px;
+  background: linear-gradient(180deg, #6a7080, #3a3f4c);
+  border-radius: 3px;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ff8a4f, #c9481a);
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
+  }
+}
+
+// ── Siège pilote ─────────────────────────────────────────────────────────────
+
+.seat {
+  position: absolute;
+  left: 50%;
+  bottom: 18%;
+  width: 110px;
+  height: 110px;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+.seatBack {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: 30px;
+  height: 46px;
+  background: linear-gradient(180deg, #5a5468, #3e394c);
+  border-radius: 14px 14px 4px 4px;
+  box-shadow: inset 0 4px 8px rgba(255, 255, 255, 0.06);
+}
+
+.seatBase {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 14px;
+  height: 20px;
+  background: linear-gradient(180deg, #4a4558, #322e40);
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.petSeat {
+  position: absolute;
+  left: 50%;
+  bottom: 30px;
+  width: 100px;
+  height: 100px;
+  transform: translateX(-50%);
+  z-index: 0;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+  animation: seat-float 3.2s ease-in-out infinite;
+}
+
+@keyframes seat-float {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(-4px); }
+}
+
+// ── Bouton fermer ─────────────────────────────────────────────────────────────
+
+.closeBtn {
+  @include tap-target;
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.6;
+  text-align: center;
+  padding: $space-2 $space-4 calc(#{$space-3} + env(safe-area-inset-bottom));
+  letter-spacing: 0.04em;
+  color: inherit;
+
+  &:hover { opacity: 0.95; }
+}

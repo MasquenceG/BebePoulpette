@@ -83,7 +83,7 @@ export interface PetState {
 
 export type EvolutionTier = 'normal' | 'good' | 'great';
 
-export type HatKind   = 'straw' | 'cowboy' | 'santa' | 'pirate' | 'sunglasses';
+export type HatKind   = 'straw' | 'cowboy' | 'santa' | 'pirate' | 'sunglasses' | 'astronaut';
 export type ColorKind = 'orange' | 'yellow' | 'blue' | 'green' | 'purple' | 'white';
 export type PlushKind = 'giraffe' | 'elephant' | 'penguin' | 'bear' | 'rabbit' | 'fox' | 'whale' | 'dragon' | 'hedgehog' | 'owl' | 'marmot';
 export type ToyKind   = 'yoyo' | 'balloon' | 'guitar' | 'skateboard' | 'kite' | 'rubik';
@@ -102,6 +102,7 @@ export const SHOP_HATS: ShopHat[] = [
   { kind: 'hat', id: 'santa',  name: 'Chapeau du Père Noël', price: 750,  unlockedAt: 'teen' },
   { kind: 'hat', id: 'pirate', name: 'Chapeau de pirate',    price: 675,  unlockedAt: 'teen' },
   { kind: 'hat', id: 'sunglasses', name: 'Lunettes de soleil', price: 450, unlockedAt: 'teen' },
+  { kind: 'hat', id: 'astronaut', name: 'Casque d\'astronaute', price: 800, unlockedAt: 'teen' },
 ];
 
 export const SHOP_COLORS: ShopColor[] = [
