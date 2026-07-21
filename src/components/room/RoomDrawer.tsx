@@ -405,6 +405,6 @@ function RoomParticles({ stage }: { stage: LifeStage }) {
 }
 
 function HatEmoji({ kind }: { kind: string }) {
-  const map: Record<string, string> = { straw: '👒', cowboy: '🤠', santa: '🎅', pirate: '🏴‍☠️' };
+  const map: Record<string, string> = { straw: '👒', cowboy: '🤠', santa: '🎅', pirate: '🏴‍☠️', sunglasses: '🕶️' };
   return <>{map[kind] ?? '🎩'}</>;
 }

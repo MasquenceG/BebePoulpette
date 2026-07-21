@@ -40,5 +40,15 @@ export function migrate(raw: unknown): GameState | null {
   if (!Array.isArray(s['ownedPlushes']))      s['ownedPlushes'] = [];
   if (!Array.isArray(s['ownedToys']))         s['ownedToys'] = [];
   if (!Array.isArray(s['ownedAdultItems']))   s['ownedAdultItems'] = [];
+  // Correctif rétroactif : un ancien bug (rattrapage offline) pouvait laisser des
+  // doudous/jouets sur une pieuvre déjà trop âgée pour les avoir (perdus au stade
+  // suivant). On les purge ici si l'incohérence est détectée à la relecture du save.
+  const stageIdx = ['egg', 'baby', 'child', 'teen', 'adult'].indexOf(pet['stage'] as string);
+  if (stageIdx >= 3 && Array.isArray(s['ownedPlushes']) && s['ownedPlushes'].length > 0) {
+    s['ownedPlushes'] = [];
+  }
+  if (stageIdx >= 4 && Array.isArray(s['ownedToys']) && s['ownedToys'].length > 0) {
+    s['ownedToys'] = [];
+  }
   return { ...state, version: SAVE_VERSION } as GameState;
 }

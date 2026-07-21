@@ -82,11 +82,47 @@ function PirateHat({ r, cx, cy }: HatProps) {
   );
 }
 
+function SunglassesHat({ cx, cy }: HatProps) {
+  // Les lunettes se posent sur les yeux, pas sur le crâne : les yeux sont
+  // dessinés par Face.tsx à EYE_Y=84 alors que Hat reçoit cy=bodyY=94,
+  // soit un offset fixe de -10 par rapport à cy (voir OctopusSvg.tsx).
+  const ey = cy - 10;
+  const leftX = cx - 22;
+  const rightX = cx + 22;
+  const lensRx = 11;
+  const lensRy = 10.5;
+  const gradId = `sunglass-lens-${cx}-${cy}`;
+
+  return (
+    <g>
+      <defs>
+        <radialGradient id={gradId} cx="35%" cy="30%" r="75%">
+          <stop offset="0%" stopColor="#4a4a4a" />
+          <stop offset="55%" stopColor="#222222" />
+          <stop offset="100%" stopColor="#111111" />
+        </radialGradient>
+      </defs>
+      {/* Branches courtes vers l'extérieur */}
+      <path d={`M${leftX - lensRx} ${ey - 1} L${leftX - lensRx - 9} ${ey - 4}`} stroke="#2b2b2b" strokeWidth={2.4} strokeLinecap="round" />
+      <path d={`M${rightX + lensRx} ${ey - 1} L${rightX + lensRx + 9} ${ey - 4}`} stroke="#2b2b2b" strokeWidth={2.4} strokeLinecap="round" />
+      {/* Pont central */}
+      <path d={`M${leftX + lensRx - 2} ${ey - 2} Q${cx} ${ey - 6} ${rightX - lensRx + 2} ${ey - 2}`} stroke="#2b2b2b" strokeWidth={2.6} fill="none" strokeLinecap="round" />
+      {/* Verre gauche */}
+      <ellipse cx={leftX} cy={ey} rx={lensRx} ry={lensRy} fill={`url(#${gradId})`} stroke="#2b2b2b" strokeWidth={1.5} />
+      <ellipse cx={leftX - 3.5} cy={ey - 3.5} rx={3} ry={1.8} fill="#ffffff" opacity={0.55} />
+      {/* Verre droit */}
+      <ellipse cx={rightX} cy={ey} rx={lensRx} ry={lensRy} fill={`url(#${gradId})`} stroke="#2b2b2b" strokeWidth={1.5} />
+      <ellipse cx={rightX - 3.5} cy={ey - 3.5} rx={3} ry={1.8} fill="#ffffff" opacity={0.55} />
+    </g>
+  );
+}
+
 export function Hat({ kind, r, cx, cy }: { kind: HatKind } & HatProps) {
   switch (kind) {
     case 'straw':  return <StrawHat  r={r} cx={cx} cy={cy} />;
     case 'cowboy': return <CowboyHat r={r} cx={cx} cy={cy} />;
     case 'santa':  return <SantaHat  r={r} cx={cx} cy={cy} />;
     case 'pirate': return <PirateHat r={r} cx={cx} cy={cy} />;
+    case 'sunglasses': return <SunglassesHat r={r} cx={cx} cy={cy} />;
   }
 }

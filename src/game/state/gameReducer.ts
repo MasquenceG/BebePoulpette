@@ -74,6 +74,25 @@ function heal(pet: PetState): PetState {
   };
 }
 
+const STAGE_IDX = (s: string) => ['egg', 'baby', 'child', 'teen', 'adult'].indexOf(s);
+
+/** Purge les doudous (→ ado) et jouets (→ adulte) au franchissement du stade, quel que soit le chemin (tick ou rattrapage offline). */
+function purgeStageItems(
+  state: GameState,
+  prevStage: string,
+  nextStageVal: string,
+): { ownedPlushes: GameState['ownedPlushes']; ownedToys: GameState['ownedToys'] } {
+  let ownedPlushes = state.ownedPlushes;
+  let ownedToys = state.ownedToys;
+  if (STAGE_IDX(prevStage) < STAGE_IDX('teen') && STAGE_IDX(nextStageVal) >= STAGE_IDX('teen')) {
+    ownedPlushes = [];
+  }
+  if (STAGE_IDX(prevStage) < STAGE_IDX('adult') && STAGE_IDX(nextStageVal) >= STAGE_IDX('adult')) {
+    ownedToys = [];
+  }
+  return { ownedPlushes, ownedToys };
+}
+
 function applyReward(state: GameState, reward: MinigameReward): GameState {
   return {
     ...state,
@@ -151,17 +170,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         null;
 
       // Perte d'items liés au stade (doudous à l'ado, jouets à l'adulte).
-      const prevStage = state.pet.stage;
-      const nextStageVal = petAfterWork.stage;
-      const stageIdx = (s: string) => ['egg','baby','child','teen','adult'].indexOf(s);
-      let ownedPlushes  = state.ownedPlushes;
-      let ownedToys     = state.ownedToys;
-      if (stageIdx(prevStage) < stageIdx('teen') && stageIdx(nextStageVal) >= stageIdx('teen')) {
-        ownedPlushes = [];
-      }
-      if (stageIdx(prevStage) < stageIdx('adult') && stageIdx(nextStageVal) >= stageIdx('adult')) {
-        ownedToys = [];
-      }
+      const { ownedPlushes, ownedToys } = purgeStageItems(state, state.pet.stage, petAfterWork.stage);
 
       return {
         ...state,
@@ -177,11 +186,15 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
 
     case 'APPLY_OFFLINE': {
       const gameElapsed = computeOfflineGameMs(state.lastSeenAt, action.now, state.timeScale);
+      const advancedPet = advancePet(state.pet, gameElapsed);
+      const { ownedPlushes, ownedToys } = purgeStageItems(state, state.pet.stage, advancedPet.stage);
       return {
         ...state,
-        pet: advancePet(state.pet, gameElapsed),
+        pet: advancedPet,
         lastSeenAt: action.now,
         lastTickAt: action.now,
+        ownedPlushes,
+        ownedToys,
       };
     }
 
@@ -351,13 +364,12 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       const order = ['egg', 'baby', 'child', 'teen', 'adult'] as const;
       const idx = order.indexOf(state.pet.stage as typeof order[number]);
       const next = order[Math.min(idx + 1, order.length - 1)] ?? state.pet.stage;
-      const goingTeen  = idx < 3 && order.indexOf(next) >= 3;
-      const goingAdult = idx < 4 && order.indexOf(next) >= 4;
+      const { ownedPlushes, ownedToys } = purgeStageItems(state, state.pet.stage, next);
       return {
         ...state,
         pet: { ...state.pet, stage: next, stageAgeMs: 0, happinessAccum: { sum: 0, samples: 0 } },
-        ownedPlushes:  goingTeen  ? [] : state.ownedPlushes,
-        ownedToys:     goingAdult ? [] : state.ownedToys,
+        ownedPlushes,
+        ownedToys,
       };
     }
 

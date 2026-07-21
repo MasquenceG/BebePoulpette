@@ -82,3 +82,17 @@
   &:hover  { background: $color-sea-200; transform: translateY(-1px); }
   &:active { transform: scale(0.95); }
 }
+
+.carBtn {
+  @include tap-target;
+  font-size: 13px;
+  font-weight: 700;
+  color: $color-danger;
+  background: #ffe3e3;
+  border: 2px solid #ffc2c2;
+  border-radius: $radius-pill;
+  padding: $space-1 $space-4;
+  transition: transform 0.12s, background 0.12s;
+  &:hover  { background: #ffcccc; transform: translateY(-1px); }
+  &:active { transform: scale(0.95); }
+}
