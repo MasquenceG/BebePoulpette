@@ -34,33 +34,33 @@ export function MemoryMatchGame({ onComplete, onCancel, onPetReact }: MinigamePr
   useEffect(() => {
     if (selected.length !== 2) return;
     const [a, b] = selected;
-    const cardA = cards[a!];
-    const cardB = cards[b!];
-    if (!cardA || !cardB) return;
 
     setLocked(true);
 
-    if (cardA.symbol === cardB.symbol) {
-      setCards((cs) =>
-        cs.map((c) => (c.id === a || c.id === b ? { ...c, matched: true } : c)),
-      );
+    const cardA = cards.find((c) => c.id === a);
+    const cardB = cards.find((c) => c.id === b);
+    const isMatch = !!cardA && !!cardB && cardA.symbol === cardB.symbol;
+
+    if (isMatch) {
+      setCards((cs) => cs.map((c) => (c.id === a || c.id === b ? { ...c, matched: true } : c)));
       const newPairs = pairs + 1;
       setPairs(newPairs);
       setSelected([]);
       setLocked(false);
       onPetReact?.('happy');
       checkComplete(newPairs);
-    } else {
-      onPetReact?.('sad');
-      setTimeout(() => {
-        setCards((cs) =>
-          cs.map((c) => (c.id === a || c.id === b ? { ...c, flipped: false } : c)),
-        );
-        setSelected([]);
-        setLocked(false);
-      }, 900);
+      return;
     }
-  }, [selected, cards, pairs, checkComplete]);
+
+    onPetReact?.('sad');
+    const timer = setTimeout(() => {
+      setCards((cs) => cs.map((c) => (c.id === a || c.id === b ? { ...c, flipped: false } : c)));
+      setSelected([]);
+      setLocked(false);
+    }, 900);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selected]);
 
   function flip(id: number) {
     if (locked) return;
