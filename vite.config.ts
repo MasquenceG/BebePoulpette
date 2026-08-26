@@ -12,6 +12,9 @@ export default defineConfig({
     host: true, // écoute 0.0.0.0 → accessible depuis l'hôte quand on tourne en container
     port: 5173,
     strictPort: true,
+    // Nom du service Docker Compose, utilisé quand un autre container (ex. Playwright)
+    // accède au serveur Vite via le réseau Docker plutôt que via localhost.
+    allowedHosts: ['bebepoulpette-dev'],
     watch: {
       // Le bind-mount Docker sur Windows ne propage pas les événements fs natifs → polling.
       usePolling: process.env.VITE_USE_POLLING === 'true',

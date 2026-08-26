@@ -74,10 +74,12 @@ export function MemoryMatchGame({ onComplete, onCancel, onPetReact }: MinigamePr
     <div className={styles.game}>
       <p className={styles.score}>Paires : {pairs}/{MAX_PAIRS}</p>
 
-      <div className={styles.grid}>
+      <div className={styles.grid} data-testid="memory-grid">
         {cards.map((card) => (
           <button
             key={card.id}
+            data-testid="memory-card"
+            data-state={card.matched ? 'matched' : card.flipped ? 'flipped' : 'hidden'}
             className={`${styles.card} ${card.flipped || card.matched ? styles.revealed : ''} ${card.matched ? styles.matched : ''}`}
             onClick={() => flip(card.id)}
             disabled={card.matched || locked}
