@@ -1,4 +1,4 @@
-const SOUND_URL = '/audio/nom-nom-nom.mp3';
+const SOUND_URL = `${import.meta.env.BASE_URL}audio/nom-nom-nom.mp3`;
 
 let template: HTMLAudioElement | null = null;
 

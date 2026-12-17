@@ -4,10 +4,10 @@ import { fileURLToPath, URL } from 'node:url';
 
 const stylesDir = fileURLToPath(new URL('./src/styles', import.meta.url));
 
-// Azure Static Web Apps sert depuis la racine → base par défaut '/'.
+// « / » en local, « /BebePoulpette/ » sur GitHub Pages (BASE_PATH posé par le workflow).
 export default defineConfig({
   plugins: [react()],
-  base: '/',
+  base: process.env.BASE_PATH ?? '/',
   server: {
     host: true, // écoute 0.0.0.0 → accessible depuis l'hôte quand on tourne en container
     port: 5173,
