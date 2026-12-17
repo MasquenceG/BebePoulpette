@@ -70,6 +70,6 @@ Variables to adapt at the top of each pipeline file: `azureServiceConnection`, `
 
 ### Deployment (GitHub Pages)
 
-Repo `MasquenceG/BebePoulpette` (public). `.github/workflows/deploy-pages.yml` builds on every push to `master` with `BASE_PATH=/BebePoulpette/` and publishes to https://masquenceg.github.io/BebePoulpette/ (`index.html` copied to `404.html` so `/debug` loads directly).
+Repo `MasquenceG/BebePoulpette` (public). `.github/workflows/deploy-pages.yml` builds on every push to `master` and publishes to https://bebepoulpette.masquence.fr/ (`index.html` copied to `404.html` so `/debug` loads directly).
 
-**Base path rule**: `vite.config.ts` reads `base` from `BASE_PATH` (default `/`). Never hardcode a root-absolute URL to a `public/` file in code: prefix with `import.meta.env.BASE_URL` (see `eatingSound.ts`). Every `masquenceg.github.io` project shares one origin, so `localStorage` keys stay namespaced (`bebepoulpette:*`) and storage is never cleared globally.
+**Base path rule**: `vite.config.ts` reads `base` from `BASE_PATH` (default `/`). Never hardcode a root-absolute URL to a `public/` file in code: prefix with `import.meta.env.BASE_URL` (see `eatingSound.ts`). Keep `localStorage` keys namespaced (`bebepoulpette:*`) and never clear storage globally.

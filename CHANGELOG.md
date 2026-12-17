@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17 — domaine perso
+
+- Site servi sur https://bebepoulpette.masquence.fr/ (domaine personnalisé GitHub Pages) : le workflow builde avec la base « / ».
+
 ## 2026-12-17
 
 - Dépôt migré d'Azure DevOps vers GitHub (`MasquenceG/BebePoulpette`, public, historique complet).

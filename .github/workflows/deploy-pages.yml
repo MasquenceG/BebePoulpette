@@ -1,6 +1,6 @@
 name: Deploy to GitHub Pages
 
-# Build Vite puis publication sur https://<owner>.github.io/<repo>/ à chaque push sur master.
+# Build Vite puis publication sur https://bebepoulpette.masquence.fr/ à chaque push sur master.
 on:
   push:
     branches: [master]
@@ -28,8 +28,6 @@ jobs:
 
       - run: npm ci
       - run: npm run build
-        env:
-          BASE_PATH: /${{ github.event.repository.name }}/
 
       # Pages n'a pas de réécriture SPA : 404.html = index.html pour que /debug charge l'app.
       - run: cp dist/index.html dist/404.html

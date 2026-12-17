@@ -4,7 +4,7 @@ import { fileURLToPath, URL } from 'node:url';
 
 const stylesDir = fileURLToPath(new URL('./src/styles', import.meta.url));
 
-// « / » en local, « /BebePoulpette/ » sur GitHub Pages (BASE_PATH posé par le workflow).
+// Base « / » partout (local, Azure, bebepoulpette.masquence.fr). BASE_PATH permet de servir le site sous un sous-chemin si besoin.
 export default defineConfig({
   plugins: [react()],
   base: process.env.BASE_PATH ?? '/',

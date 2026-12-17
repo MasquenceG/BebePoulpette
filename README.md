@@ -21,9 +21,9 @@ npm run build   # tsc -b && vite build  →  dist/
 
 ## Déploiement GitHub Pages
 
-En ligne sur **https://masquenceg.github.io/BebePoulpette/**, publié par `.github/workflows/deploy-pages.yml` à chaque push sur `master` : build Vite avec `BASE_PATH=/BebePoulpette/`, puis `index.html` copié en `404.html` pour que `/debug` fonctionne en accès direct.
+En ligne sur **https://bebepoulpette.masquence.fr/**, publié par `.github/workflows/deploy-pages.yml` à chaque push sur `master` : build Vite, puis `index.html` copié en `404.html` pour que `/debug` fonctionne en accès direct.
 
-Les fichiers de `public/` référencés en code passent par `import.meta.env.BASE_URL`, pour marcher à la racine (local, Azure) comme sous `/BebePoulpette/`.
+Les fichiers de `public/` référencés en code passent par `import.meta.env.BASE_URL`, pour rester valides si le site est un jour servi sous un sous-chemin (`BASE_PATH`).
 
 ## Déploiement (Azure DevOps)
 
